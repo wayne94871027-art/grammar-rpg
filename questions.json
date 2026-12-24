@@ -1,0 +1,56 @@
+{
+  "days": [
+    {
+      "id": "2026-12-24",
+      "title": "12/24 禮物文化與祝福句型",
+      "bossName": "節慶守衛",
+      "questions": [
+        {
+          "id": "1224-q1",
+          "subject": "English",
+          "grammar": "have to + V",
+          "prompt": "Thanks, Ivy. But you didn't have ______ that.",
+          "options": ["do", "does", "doing", "to do"],
+          "answer": "to do",
+          "hint": "didn't have 後面要接不定詞 to + 原形動詞喔！",
+          "explanation": "過去式否定用 didn't have to + 原形動詞，表示當時不必做某事。",
+          "twin": {
+            "prompt": "You don't have ______ early tomorrow.",
+            "options": ["get up", "gets up", "getting up", "to get up"],
+            "answer": "to get up"
+          }
+        },
+        {
+          "id": "1224-q2",
+          "subject": "English",
+          "grammar": "enjoy + V-ing",
+          "prompt": "People enjoy ______ hot chocolate in winter.",
+          "options": ["drink", "drinks", "drinking", "to drink"],
+          "answer": "drinking",
+          "hint": "enjoy 後面要接動名詞（V-ing）喔！",
+          "explanation": "enjoy + V-ing 表示喜歡做某事。",
+          "twin": {
+            "prompt": "My sister enjoys ______ novels before bed.",
+            "options": ["read", "reads", "reading", "to read"],
+            "answer": "reading"
+          }
+        },
+        {
+          "id": "1224-q3",
+          "subject": "English",
+          "grammar": "in the mountains",
+          "prompt": "My grandparents live ______ the mountains.",
+          "options": ["on", "at", "in", "over"],
+          "answer": "in",
+          "hint": "人在山區範圍內，介系詞要用哪一個？",
+          "explanation": "固定片語為 in the mountains。",
+          "twin": {
+            "prompt": "The farmer plants tea ______ the mountains.",
+            "options": ["on", "at", "in", "under"],
+            "answer": "in"
+          }
+        }
+      ]
+    }
+  ]
+}
