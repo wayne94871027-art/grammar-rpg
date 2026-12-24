@@ -3,212 +3,257 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>⚔️ 學習 RPG 雙人挑戰</title>
+  <title>墨韻奇譚・學習 RPG 雙人傳說</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 920px;
-      margin: 20px auto;
+      font-family: "Noto Serif TC", "STKaiti", "BiauKai", "PingFang TC", serif;
+      max-width: 1020px;
+      margin: 22px auto;
       padding: 0 14px;
-      background: #0f172a;
-      color: #e2e8f0;
+      color: #231f20;
+      background:
+        radial-gradient(circle at 14% 10%, rgba(76, 124, 138, 0.14), transparent 42%),
+        radial-gradient(circle at 88% 16%, rgba(181, 68, 52, 0.12), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(122, 138, 102, 0.16), transparent 55%),
+        linear-gradient(180deg, #f6f1e5 0%, #ece3cf 100%);
     }
     .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 18px;
+      background: rgba(252, 249, 241, 0.92);
+      border: 2px solid #2b2623;
+      border-radius: 6px 14px 8px 12px;
+      padding: 18px 20px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0,0,0,.28);
+      box-shadow: 0 8px 22px rgba(43, 38, 35, 0.12), inset 0 0 0 1px rgba(139, 115, 85, 0.25);
+      position: relative;
     }
-    h1, h2, h3 { margin: 0 0 10px; color: #f8fafc; }
+    h1, h2, h3 {
+      margin: 0 0 10px;
+      color: #1d1917;
+      letter-spacing: 0.06em;
+    }
+    h1::before {
+      content: "印";
+      display: inline-block;
+      font-size: 14px;
+      line-height: 1;
+      padding: 4px 5px;
+      margin-right: 8px;
+      color: #fbf6ec;
+      background: #a63429;
+      border-radius: 3px;
+      vertical-align: middle;
+    }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
     button {
-      padding: 9px 14px;
-      border: 0;
-      border-radius: 10px;
-      background: #3b82f6;
-      color: #fff;
+      padding: 9px 15px;
+      border: 1.5px solid #2b2623;
+      border-radius: 4px 9px 5px 8px;
+      background: #2f5d62;
+      color: #fbf7ee;
+      font-family: inherit;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 2px 2px 0 rgba(43, 38, 35, 0.25);
     }
-    button:hover:not(:disabled) { filter: brightness(1.08); }
-    button.secondary { background: #334155; color: #f1f5f9; }
-    button.gold { background: #d97706; color: #fff; }
-    button.danger { background: #dc2626; color: #fff; }
-    button.success { background: #16a34a; color: #fff; }
-    button:disabled { opacity: .45; cursor: not-allowed; }
-    input {
-      padding: 10px 12px;
-      border: 1px solid #475569;
-      border-radius: 10px;
-      background: #0f172a;
-      color: #fff;
-      font-size: 16px;
-      width: 150px;
+    button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-1px); }
+    button.secondary { background: #dfd5c0; color: #26211e; }
+    button.gold { background: #b47b2b; color: #fffaf0; }
+    button.success { background: #4c6b53; color: #f7fbf7; }
+    button.purple { background: #5a4b7c; color: #faf7ff; }
+    button.boss { background: #9e2a2b; color: #fff6f5; }
+    button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    input, select {
+      padding: 9px 12px;
+      border: 1.5px solid #5c5346;
+      border-radius: 6px;
+      background: #fbf8f1;
+      color: #231f20;
+      font-family: inherit;
+      font-size: 15px;
     }
     .badge {
       display: inline-block;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 3px 8px 4px 7px;
       font-size: 12px;
       font-weight: 700;
       margin-right: 6px;
       margin-bottom: 4px;
-      background: #1d4ed8;
-      color: #dbeafe;
+      background: #d8e5e6;
+      color: #204549;
+      border: 1px solid #52797d;
     }
-    .badge.gold { background: #78350f; color: #fde68a; }
-    .badge.revenge { background: #831843; color: #fbcfe8; }
-    .badge.subject { background: #14532d; color: #bbf7d0; }
-    .muted { color: #94a3b8; font-size: 13px; }
+    .badge.gold { background: #f3e2c1; color: #7a4b12; border-color: #b47b2b; }
+    .badge.revenge { background: #f4d6d2; color: #8c231e; border-color: #a63429; }
+    .badge.subject { background: #dce7d8; color: #2e4d34; border-color: #4c6b53; }
+    .badge.elite { background: #e4ddef; color: #473769; border-color: #5a4b7c; }
+    .muted { color: #665d52; font-size: 13px; }
     table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid #334155; text-align: left; font-size: 14px; }
-    th { color: #94a3b8; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #cfc3aa; text-align: left; font-size: 14px; }
+    th { color: #5c5346; }
 
-    /* 戰鬥舞台 */
     .arena {
-      background: linear-gradient(180deg, #1e1b4b 0%, #0f172a 100%);
-      border: 1px solid #4f46e5;
-      border-radius: 14px;
+      background:
+        radial-gradient(circle at 75% 15%, rgba(196, 154, 92, 0.25), transparent 45%),
+        linear-gradient(180deg, #dce6e3 0%, #ebe5d5 58%, #d7cfb9 100%);
+      border: 2px solid #2b2623;
+      border-radius: 8px 14px 8px 14px;
       padding: 16px;
-      position: relative;
-      overflow: hidden;
+    }
+    .arena.boss-mode {
+      background:
+        radial-gradient(circle at 72% 14%, rgba(166, 52, 41, 0.24), transparent 48%),
+        linear-gradient(180deg, #ead7cf 0%, #e5d2c4 60%, #d4beaa 100%);
+      border-color: #8c231e;
+    }
+    .story-box {
+      background: rgba(252, 249, 241, 0.86);
+      border-left: 4px solid #a63429;
+      padding: 10px 14px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .enrage-alert {
+      background: rgba(166, 52, 41, 0.14);
+      border: 1.5px solid #9e2a2b;
+      color: #7d1d1d;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
     }
     .battle-stage {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       gap: 12px;
       align-items: center;
-      margin: 10px 0 14px;
+      margin: 12px 0 14px;
     }
     .fighter {
-      background: rgba(15, 23, 42, .72);
-      border: 1px solid #334155;
-      border-radius: 12px;
+      background: rgba(252, 249, 241, 0.88);
+      border: 1.5px solid #3d3630;
+      border-radius: 10px;
       padding: 12px;
       text-align: center;
     }
-    .hp-bar {
-      height: 12px;
-      background: #334155;
+    .hp-bar, .mp-bar {
+      height: 10px;
+      background: #d8ceba;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 6px;
+      margin-top: 5px;
+      border: 1px solid #5c5346;
     }
-    .hp-fill { height: 100%; transition: width .35s ease; }
-    .hp-player { background: #22c55e; }
-    .hp-enemy { background: #ef4444; }
-    .vs { font-size: 20px; font-weight: 900; color: #fbbf24; }
+    .mp-bar { height: 7px; }
+    .hp-player { background: linear-gradient(90deg, #3e6b48, #6d9b74); height: 100%; transition: width .3s; }
+    .mp-player { background: linear-gradient(90deg, #2f6c78, #69a7b3); height: 100%; transition: width .3s; }
+    .hp-enemy { background: linear-gradient(90deg, #8c231e, #c85242); height: 100%; transition: width .3s; }
+    .vs { font-size: 20px; font-weight: 900; color: #9e2a2b; }
     .shake { animation: shake .35s ease; }
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
+      0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); }
     }
     .opt {
-      display: block;
-      width: 100%;
-      text-align: left;
-      margin: 8px 0;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #f8fafc;
-      font-size: 15px;
+      display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 14px;
+      border-radius: 6px; border: 1.5px solid #5c5346; background: #fbf8f1; color: #1f1b18; font-size: 15px;
+      box-shadow: none;
     }
-    .opt:hover:not(:disabled) { border-color: #60a5fa; background: #172554; }
-    .opt.correct { background: #14532d; border-color: #4ade80; }
-    .opt.wrong { background: #7f1d1d; border-color: #f87171; }
+    .opt:hover:not(:disabled) { border-color: #2f5d62; background: #e6f0ee; }
     .msg {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: #0f172a;
-      border-left: 4px solid #3b82f6;
-      line-height: 1.55;
+      margin-top: 12px; padding: 12px 14px; border-radius: 6px;
+      background: rgba(252, 249, 241, 0.92); border-left: 4px solid #2f5d62; line-height: 1.6;
     }
-    .msg.ok { border-left-color: #22c55e; }
-    .msg.err { border-left-color: #ef4444; }
-    .shop-item {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+    .msg.ok { border-left-color: #4c6b53; }
+    .msg.err { border-left-color: #9e2a2b; }
+    .box-card {
+      background: #fbf8f1; border: 1.5px solid #4e453a; border-radius: 10px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     }
-    .tabs button.active { background: #2563eb; outline: 2px solid #93c5fd; }
+    .tabs button.active { outline: 2px solid #a63429; outline-offset: 1px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>⚔️ 學習 RPG 雙人挑戰</h1>
+    <h1>墨韻奇譚・學習 RPG 雙人傳說</h1>
     <div id="loginBox" class="row">
       <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數密碼" />
-      <button id="loginBtn">進入冒險</button>
+      <button id="loginBtn">研墨入卷</button>
       <span class="muted">哈秋祐：0913 ／ 咚咚肥龍：0107</span>
     </div>
     <div id="playerBar" class="row" style="display:none; justify-content:space-between;">
       <div>
         <strong id="playerName" style="font-size:18px; margin-right:6px;"></strong>
-        <span class="badge" id="playerLv">Lv.1</span>
-        <span class="badge" id="playerScore">0 分</span>
-        <span class="badge gold" id="playerGold">0 金幣</span>
-        <span class="badge" id="playerStats">ATK 10 / DEF 0</span>
-        <span class="badge revenge" id="revengeBadge">待復仇 0</span>
+        <span class="badge" id="pLv">Lv.1</span>
+        <span class="badge" id="pScore">0 分</span>
+        <span class="badge gold" id="pGold">0 兩紋銀</span>
+        <span class="badge" id="pStats">ATK 10 / DEF 0</span>
+        <span class="badge revenge" id="pRev">待復仇 0</span>
       </div>
-      <button class="secondary" id="logoutBtn">切換角色</button>
+      <button class="secondary" id="logoutBtn">換卷登錄</button>
     </div>
   </div>
 
   <div class="card">
-    <h2>🏆 雙人積分榜</h2>
+    <h2>功名雙榜</h2>
     <table>
-      <thead>
-        <tr><th>勇者</th><th>等級</th><th>積分</th><th>金幣</th><th>已畢業</th><th>待復仇</th></tr>
-      </thead>
+      <thead><tr><th>俠客</th><th>境界</th><th>積分</th><th>紋銀</th><th>城鎮</th><th>已畢業</th><th>待復仇</th></tr></thead>
       <tbody id="leaderboardBody"></tbody>
     </table>
   </div>
 
   <div id="mainTabs" class="card tabs" style="display:none;">
     <div class="row">
-      <button data-tab="battle" class="active">⚔️ 戰鬥關卡</button>
-      <button data-tab="gear" class="secondary">🛡️ 裝備與背包</button>
-      <button data-tab="shop" class="secondary">🛒 冒險商店</button>
+      <button data-tab="battle" class="active">山水討伐</button>
+      <button data-tab="monsters" class="secondary">異獸圖譜</button>
+      <button data-tab="gear" class="secondary">兵甲行囊</button>
+      <button data-tab="town" class="secondary">墨城營建</button>
+      <button data-tab="shop" class="secondary">市集坊肆</button>
     </div>
   </div>
 
-  <!-- 分頁 1：戰鬥 -->
   <div class="card" id="tab-battle" style="display:none;">
+    <div class="row" style="margin-bottom:10px;">
+      <select id="daySelect"></select>
+      <button id="startDayBtn">討伐選定日</button>
+      <button class="boss" id="startBossBtn">假日總複習 Boss 戰</button>
+      <button class="purple" id="startRevengeBtn">菁英雙生題復仇</button>
+    </div>
     <div class="row" style="margin-bottom:12px;">
-      <button id="startDayBtn">▶ 討伐最新關卡</button>
-      <button class="secondary" id="startRevengeBtn">🔥 雙生題復仇戰</button>
-      <button class="success" id="healBtn">🧪 喝藥水 (+40 HP)</button>
-      <button class="gold" id="hintScrollBtn">📜 提示捲軸 (砍2錯項)</button>
-      <button class="secondary" id="doubleGoldBtn">✨ 雙倍金幣符</button>
+      <button class="purple" id="skillHeavyBtn">破墨斬 (15 氣)</button>
+      <button class="success" id="skillHealBtn">青囊回春 (20 氣)</button>
+      <button class="gold" id="skillInsightBtn">慧眼破障 (25 氣)</button>
+      <button class="secondary" id="usePotionBtn">丹丸</button>
     </div>
     <div id="battleArea" class="arena">
-      <p class="muted">選擇「討伐最新關卡」開始打怪！答對發動攻擊、賺金幣買裝備；答錯會被怪獸反擊，並排入 24 小時後的雙生題復仇池。</p>
+      <p class="muted">擇一日卷軸展開討伐，或於假日迎戰「總複習 Boss」，彙整本週錯題與雙生變體。</p>
     </div>
   </div>
 
-  <!-- 分頁 2：裝備與背包 -->
+  <div class="card" id="tab-monsters" style="display:none;">
+    <h2>彩墨異獸圖譜</h2>
+    <div id="monsterDex" class="grid-4"></div>
+  </div>
+
   <div class="card" id="tab-gear" style="display:none;">
-    <h2>🛡️ 裝備欄與背包</h2>
+    <h2>兵甲與丹丸</h2>
     <div id="gearContent" class="grid-2"></div>
   </div>
 
-  <!-- 分頁 3：商店 -->
+  <div class="card" id="tab-town" style="display:none;">
+    <h2>墨城營建（上限 Lv.6）</h2>
+    <p class="muted">採非線性耗費與遞減增益，於兵甲、丹丸與城鎮之間權衡配置。</p>
+    <div id="townContent" class="grid-4"></div>
+  </div>
+
   <div class="card" id="tab-shop" style="display:none;">
-    <h2>🛒 冒險商店</h2>
+    <h2>市集坊肆</h2>
     <div id="shopContent" class="grid-2"></div>
   </div>
 
@@ -231,14 +276,32 @@
       "0107": { id: "dong_dong_fei_long", name: "咚咚肥龍" }
     };
 
-    const ITEMS = {
-      wood_sword: { id: "wood_sword", name: "木劍", slot: "weapon", atk: 8, price: 40, desc: "攻擊 +8" },
-      grammar_wand: { id: "grammar_wand", name: "文法魔杖", slot: "weapon", atk: 18, price: 110, desc: "攻擊 +18" },
-      leather_armor: { id: "leather_armor", name: "皮甲", slot: "armor", def: 6, hp: 20, price: 50, desc: "防禦 +6、上限 HP +20" },
-      sage_robe: { id: "sage_robe", name: "智慧披風", slot: "armor", def: 14, hp: 45, price: 130, desc: "防禦 +14、上限 HP +45" },
-      potion: { id: "potion", name: "治療藥水", slot: "consumable", heal: 40, price: 25, desc: "戰鬥中恢復 40 HP" },
-      scroll: { id: "scroll", name: "提示捲軸", slot: "consumable", price: 30, desc: "移除 2 個錯誤選項" },
-      charm: { id: "charm", name: "雙倍金幣符", slot: "consumable", price: 35, desc: "本題答對金幣 x2" }
+    const MONSTERS = {
+      slime: { id: "slime", name: "青綠墨團", tier: "一般", atkMult: 0.95, hpPerQ: 26, goldBase: 14, desc: "山澗初生靈氣，招式平穩。" },
+      bat: { id: "bat", name: "雲煙夜蝠", tier: "一般", atkMult: 1.05, hpPerQ: 28, goldBase: 16, desc: "善擾時態句意，反擊略勁。" },
+      golem: { id: "golem", name: "雙生篆刻俑", tier: "菁英", atkMult: 1.25, hpPerQ: 34, goldBase: 24, desc: "復仇池菁英，鎮守雙生變體。" },
+      dragon: { id: "dragon", name: "朱砂赤霄龍", tier: "Boss", atkMult: 1.45, hpPerQ: 42, goldBase: 30, desc: "假日總複習首領，每三合狂嘯。" }
+    };
+
+    const GEAR = {
+      wood_sword: { id: "wood_sword", name: "桃木短劍", slot: "weapon", atk: 8, price: 45, desc: "ATK +8" },
+      grammar_wand: { id: "grammar_wand", name: "紫毫判官筆", slot: "weapon", atk: 18, price: 130, desc: "ATK +18" },
+      leather_armor: { id: "leather_armor", name: "藤甲護心", slot: "armor", def: 6, hp: 20, price: 55, desc: "DEF +6、HP +20" },
+      sage_robe: { id: "sage_robe", name: "青嵐鶴氅", slot: "armor", def: 13, hp: 42, price: 145, desc: "DEF +13、HP +42" },
+      twin_ring: { id: "twin_ring", name: "雙生玉玦", slot: "accessory", atk: 6, price: 85, desc: "ATK +6、會心 30%" },
+      crown_charm: { id: "crown_charm", name: "魁星硃砂佩", slot: "accessory", atk: 11, hp: 24, price: 165, desc: "ATK +11、HP +24" }
+    };
+
+    const CONSUMABLES = {
+      potion: { id: "potion", name: "回春靈丹", price: 25, desc: "恢復 45 HP" },
+      ether: { id: "ether", name: "凝氣松煙丸", price: 30, desc: "恢復 35 MP" }
+    };
+
+    const BUILDINGS = {
+      workshop: { id: "workshop", name: "刻字工坊", baseCost: 70, maxLv: 6, desc: "每級 ATK +2" },
+      wall: { id: "wall", name: "鎮岳城垣", baseCost: 75, maxLv: 6, desc: "每級 HP +12、DEF +2" },
+      guild: { id: "guild", name: "镖局商會", baseCost: 80, maxLv: 6, desc: "每級紋銀收益 +6%" },
+      altar: { id: "altar", name: "清心墨壇", baseCost: 75, maxLv: 6, desc: "每級 MP +8、開場回氣 +4" }
     };
 
     const DAY_MS = 24 * 60 * 60 * 1000;
@@ -250,63 +313,124 @@
     let currentUser = null;
     let queue = [];
     let totalInRun = 0;
+    let turnCount = 0;
     let currentItem = null;
     let currentSource = null;
     let currentOptions = [];
     let mode = "day";
-    let enemyMaxHp = 60;
-    let enemyHp = 60;
-    let doubleGoldActive = false;
+    let enemyMaxHp = 100;
+    let enemyHp = 100;
+    let enemyBaseAtk = 14;
+    let skillMult = 1;
+    let bonusGoldMult = 1;
     let shakeEnemy = false;
     let shakePlayer = false;
 
     const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
     const getLevel = (score = 0) => Math.floor((score || 0) / 100) + 1;
+    const buildingCost = (b, lv) => Math.round(b.baseCost * Math.pow(1.65, lv));
 
     function createDefaultProfile(id, name) {
       return {
-        name,
-        score: 0,
-        gold: 50,
-        hp: 100,
-        combo: 0,
-        equipped: { weapon: null, armor: null },
+        name, score: 0, gold: 90, hp: 100, mp: 50, combo: 0,
+        equipped: { weapon: null, armor: null, accessory: null },
         ownedGear: [],
-        inventory: { potion: 1, scroll: 1, charm: 0 },
-        mastered: {},
-        revenge: {}
+        inventory: { potion: 2, ether: 1 },
+        town: { workshop: 0, wall: 0, guild: 0, altar: 0 },
+        mastered: {}, revenge: {}
       };
     }
 
-    function getCombatStats(p) {
-      const w = ITEMS[p.equipped?.weapon];
-      const a = ITEMS[p.equipped?.armor];
-      const maxHp = 100 + (a?.hp || 0);
-      const atk = 10 + (w?.atk || 0) + Math.floor(getLevel(p.score) * 2);
-      const def = (a?.def || 0);
-      return { maxHp, atk, def };
+    function getStats(p) {
+      const lv = getLevel(p.score);
+      const w = GEAR[p.equipped?.weapon];
+      const a = GEAR[p.equipped?.armor];
+      const c = GEAR[p.equipped?.accessory];
+      const t = p.town || {};
+      const maxHp = 100 + (lv - 1) * 12 + (a?.hp || 0) + (c?.hp || 0) + (t.wall || 0) * 12;
+      const maxMp = 50 + (lv - 1) * 5 + (t.altar || 0) * 8;
+      const atk = 10 + (lv - 1) * 3 + (w?.atk || 0) + (c?.atk || 0) + (t.workshop || 0) * 2;
+      const def = Math.floor((lv - 1) * 1.2) + (a?.def || 0) + (t.wall || 0) * 2;
+      const goldRate = 1 + (t.guild || 0) * 0.06;
+      const critChance = p.equipped?.accessory === "twin_ring" ? 0.3 : 0.15;
+      return { lv, maxHp, maxMp, atk, def, goldRate, critChance };
     }
 
     function ensureProfile(id, name) {
       const base = createDefaultProfile(id, name);
       const raw = profiles[id] || {};
       const merged = {
-        ...base,
-        ...raw,
+        ...base, ...raw,
         equipped: { ...base.equipped, ...(raw.equipped || {}) },
         inventory: { ...base.inventory, ...(raw.inventory || {}) },
+        town: { ...base.town, ...(raw.town || {}) },
         mastered: raw.mastered || {},
         revenge: raw.revenge || {},
         ownedGear: Array.isArray(raw.ownedGear) ? raw.ownedGear : []
       };
-      const { maxHp } = getCombatStats(merged);
-      merged.hp = Math.min(maxHp, Math.max(10, merged.hp ?? maxHp));
+      const st = getStats(merged);
+      merged.hp = Math.min(st.maxHp, Math.max(15, merged.hp ?? st.maxHp));
+      merged.mp = Math.min(st.maxMp, Math.max(0, merged.mp ?? st.maxMp));
       return merged;
+    }
+
+    function inkDefs() {
+      return `
+        <defs>
+          <filter id="inkWash" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>`;
+    }
+
+    function monsterSvg(kind) {
+      if (kind === "dragon") {
+        return `<svg width="92" height="92" viewBox="0 0 92 92">
+          ${inkDefs()}
+          <g filter="url(#inkWash)">
+            <path d="M46,10 C64,14 78,28 74,52 C71,69 58,82 46,82 C34,82 21,69 18,52 C14,28 28,14 46,10 Z" fill="#a63429" fill-opacity="0.88" stroke="#231f20" stroke-width="3"/>
+            <path d="M24,26 L12,12 L34,20 Z M68,26 L80,12 L58,20 Z" fill="#c98a3b" stroke="#231f20" stroke-width="2.4"/>
+            <circle cx="34" cy="44" r="6" fill="#f6dfa0" stroke="#231f20" stroke-width="2"/>
+            <circle cx="58" cy="44" r="6" fill="#f6dfa0" stroke="#231f20" stroke-width="2"/>
+            <path d="M30,63 Q46,51 62,63" fill="none" stroke="#fbf4e4" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+      if (kind === "golem") {
+        return `<svg width="82" height="82" viewBox="0 0 82 82">
+          ${inkDefs()}
+          <g filter="url(#inkWash)">
+            <rect x="20" y="16" width="42" height="52" rx="8" fill="#8f6538" fill-opacity="0.88" stroke="#231f20" stroke-width="2.8"/>
+            <path d="M28,33 L38,33 M44,33 L54,33" stroke="#f6dfa0" stroke-width="4" stroke-linecap="round"/>
+            <path d="M30,52 L52,52" stroke="#231f20" stroke-width="3"/>
+          </g>
+        </svg>`;
+      }
+      if (kind === "bat") {
+        return `<svg width="80" height="80" viewBox="0 0 80 80">
+          ${inkDefs()}
+          <g filter="url(#inkWash)">
+            <path d="M8,40 Q24,22 40,36 Q56,22 72,40 Q58,56 40,52 Q22,56 8,40 Z" fill="#5a4b7c" fill-opacity="0.85" stroke="#231f20" stroke-width="2.6"/>
+            <circle cx="33" cy="42" r="4" fill="#f6dfa0"/><circle cx="47" cy="42" r="4" fill="#f6dfa0"/>
+          </g>
+        </svg>`;
+      }
+      return `<svg width="80" height="80" viewBox="0 0 80 80">
+        ${inkDefs()}
+        <g filter="url(#inkWash)">
+          <path d="M16,58 Q18,22 40,22 Q62,22 64,58 Q64,66 40,66 Q16,66 16,58 Z" fill="#4f7c78" fill-opacity="0.86" stroke="#231f20" stroke-width="2.6"/>
+          <circle cx="31" cy="46" r="4.5" fill="#231f20"/><circle cx="49" cy="46" r="4.5" fill="#231f20"/>
+        </g>
+      </svg>`;
     }
 
     async function loadQuestions() {
       const res = await fetch("./questions.json?t=" + Date.now());
       bank = await res.json();
+      const sel = document.getElementById("daySelect");
+      sel.innerHTML = (bank.days || []).map((d, idx) => `<option value="${idx}">${d.title || d.id}</option>`).join("");
+      if (sel.options.length) sel.selectedIndex = sel.options.length - 1;
     }
 
     async function saveProfile(p) {
@@ -318,15 +442,13 @@
       const list = Object.values(PLAYERS)
         .map(p => ensureProfile(p.id, p.name))
         .sort((a, b) => (b.score || 0) - (a.score || 0));
-
       tbody.innerHTML = list.map((p, i) => {
-        const crown = i === 0 && (p.score || 0) > 0 ? "👑 " : "";
+        const st = getStats(p);
+        const townLv = Object.values(p.town || {}).reduce((s, v) => s + (v || 0), 0);
         return `<tr>
-          <td><strong>${crown}${p.name}</strong></td>
-          <td>Lv.${getLevel(p.score)}</td>
-          <td>${p.score || 0}</td>
-          <td>${p.gold || 0}</td>
-          <td>${Object.keys(p.mastered || {}).length}</td>
+          <td><strong>${i === 0 && p.score > 0 ? "魁・" : ""}${p.name}</strong></td>
+          <td>Lv.${st.lv}</td><td>${p.score || 0}</td><td>${p.gold || 0}</td>
+          <td>Lv.${townLv}</td><td>${Object.keys(p.mastered || {}).length}</td>
           <td>${Object.keys(p.revenge || {}).length}</td>
         </tr>`;
       }).join("");
@@ -335,195 +457,118 @@
     function renderPlayerBar() {
       if (!currentUser) return;
       const p = ensureProfile(currentUser.id, currentUser.name);
-      const stats = getCombatStats(p);
+      const st = getStats(p);
       const now = Date.now();
       const due = Object.values(p.revenge || {}).filter(x => (x.unlockAt || 0) <= now).length;
-      const totalRev = Object.keys(p.revenge || {}).length;
-
       document.getElementById("playerName").textContent = p.name;
-      document.getElementById("playerLv").textContent = `Lv.${getLevel(p.score)}`;
-      document.getElementById("playerScore").textContent = `${p.score || 0} 分`;
-      document.getElementById("playerGold").textContent = `${p.gold || 0} 金幣`;
-      document.getElementById("playerStats").textContent = `ATK ${stats.atk} / DEF ${stats.def}`;
-      document.getElementById("revengeBadge").textContent = `待復仇 ${totalRev}（可打 ${due}）`;
+      document.getElementById("pLv").textContent = `Lv.${st.lv}`;
+      document.getElementById("pScore").textContent = `${p.score || 0} 分`;
+      document.getElementById("pGold").textContent = `${p.gold || 0} 兩紋銀`;
+      document.getElementById("pStats").textContent = `ATK ${st.atk} / DEF ${st.def}`;
+      document.getElementById("pRev").textContent = `待復仇 ${Object.keys(p.revenge || {}).length}（可打 ${due}）`;
 
-      document.getElementById("healBtn").textContent = `🧪 藥水 (${p.inventory.potion || 0})`;
-      document.getElementById("hintScrollBtn").textContent = `📜 捲軸 (${p.inventory.scroll || 0})`;
-      document.getElementById("doubleGoldBtn").textContent = doubleGoldActive ? "✨ 雙倍符已啟動" : `✨ 雙倍符 (${p.inventory.charm || 0})`;
-      document.getElementById("healBtn").disabled = !currentItem || (p.inventory.potion || 0) <= 0 || p.hp >= stats.maxHp;
-      document.getElementById("hintScrollBtn").disabled = !currentItem || (p.inventory.scroll || 0) <= 0;
-      document.getElementById("doubleGoldBtn").disabled = !currentItem || doubleGoldActive || (p.inventory.charm || 0) <= 0;
+      const hasQ = !!currentItem;
+      document.getElementById("skillHeavyBtn").disabled = !hasQ || p.mp < 15 || skillMult > 1;
+      document.getElementById("skillHealBtn").disabled = !hasQ || p.mp < 20 || p.hp >= st.maxHp;
+      document.getElementById("skillInsightBtn").disabled = !hasQ || p.mp < 25 || bonusGoldMult > 1;
+      document.getElementById("usePotionBtn").textContent = `丹丸 (${p.inventory.potion || 0})`;
+      document.getElementById("usePotionBtn").disabled = !hasQ || (p.inventory.potion || 0) <= 0 || p.hp >= st.maxHp;
     }
 
-    function renderGear() {
-      if (!currentUser) return;
-      const p = ensureProfile(currentUser.id, currentUser.name);
-      const wName = ITEMS[p.equipped.weapon]?.name || "無";
-      const aName = ITEMS[p.equipped.armor]?.name || "無";
-      const ownedHtml = p.ownedGear.length
-        ? p.ownedGear.map(id => {
-            const it = ITEMS[id];
-            if (!it) return "";
-            const isEq = p.equipped[it.slot] === id;
-            return `<div class="row" style="justify-content:space-between; margin:6px 0;">
-              <span>${it.name}（${it.desc}）</span>
-              <button class="${isEq ? "secondary" : "success"}" data-equip="${id}">${isEq ? "裝備中" : "穿戴"}</button>
-            </div>`;
-          }).join("")
-        : `<p class="muted">尚未購買裝備，去「冒險商店」逛逛吧！</p>`;
-
-      document.getElementById("gearContent").innerHTML = `
-        <div class="shop-item">
-          <div>
-            <h3>目前穿戴</h3>
-            <p>🗡️ 武器：<strong>${wName}</strong></p>
-            <p>🛡️ 防具：<strong>${aName}</strong></p>
-          </div>
-          <div>${ownedHtml}</div>
-        </div>
-        <div class="shop-item">
-          <div>
-            <h3>消耗品背包</h3>
-            <p>🧪 治療藥水：<strong>${p.inventory.potion || 0}</strong></p>
-            <p>📜 提示捲軸：<strong>${p.inventory.scroll || 0}</strong></p>
-            <p>✨ 雙倍金幣符：<strong>${p.inventory.charm || 0}</strong></p>
-          </div>
-        </div>
-      `;
-
-      document.querySelectorAll("[data-equip]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const id = btn.dataset.equip;
-          const it = ITEMS[id];
-          const prof = ensureProfile(currentUser.id, currentUser.name);
-          prof.equipped[it.slot] = id;
-          const { maxHp } = getCombatStats(prof);
-          prof.hp = Math.min(maxHp, prof.hp);
-          await saveProfile(prof);
-          renderGear();
-          renderPlayerBar();
-        });
-      });
-    }
-
-    function renderShop() {
-      if (!currentUser) return;
-      const p = ensureProfile(currentUser.id, currentUser.name);
-      document.getElementById("shopContent").innerHTML = Object.values(ITEMS).map(it => {
-        const isGear = it.slot === "weapon" || it.slot === "armor";
-        const alreadyOwned = isGear && p.ownedGear.includes(it.id);
-        const canAfford = (p.gold || 0) >= it.price;
-        return `
-          <div class="shop-item">
-            <div>
-              <strong>${it.name}</strong> <span class="badge gold">${it.price} 金幣</span>
-              <p class="muted" style="margin:6px 0 0;">${it.desc}</p>
-            </div>
-            <button data-buy="${it.id}" disabled="${alreadyOwned || !canAfford ? "true" : ""}" ${alreadyOwned || !canAfford ? "disabled" : ""}>
-              ${alreadyOwned ? "已擁有" : "購買"}
-            </button>
-          </div>
-        `;
-      }).join("");
-
-      document.querySelectorAll("[data-buy]").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          const it = ITEMS[btn.dataset.buy];
-          const prof = ensureProfile(currentUser.id, currentUser.name);
-          if ((prof.gold || 0) < it.price) return;
-          prof.gold -= it.price;
-          if (it.slot === "weapon" || it.slot === "armor") {
-            if (!prof.ownedGear.includes(it.id)) prof.ownedGear.push(it.id);
-            prof.equipped[it.slot] = it.id;
-          } else {
-            prof.inventory[it.id] = (prof.inventory[it.id] || 0) + 1;
-          }
-          await saveProfile(prof);
-          renderShop();
-          renderGear();
-          renderPlayerBar();
-        });
-      });
-    }
-
-    function buildQueue(selectedMode, feedbackHtml = "") {
+    async function buildQueue(selectedMode) {
       mode = selectedMode;
-      doubleGoldActive = false;
+      skillMult = 1; bonusGoldMult = 1; turnCount = 0;
       const p = ensureProfile(currentUser.id, currentUser.name);
-      const allQs = bank.days.flatMap(d => d.questions);
+      const st = getStats(p);
+      p.mp = Math.min(st.maxMp, p.mp + (p.town.altar || 0) * 4);
+      await saveProfile(p);
+
+      const allDays = bank.days || [];
+      const allQs = allDays.flatMap(d => d.questions || []);
 
       if (mode === "day") {
-        const latestDay = bank.days[bank.days.length - 1];
-        queue = (latestDay?.questions || []).map(q => ({ base: q, useTwin: false, bossName: latestDay.bossName || "文法魔物" }));
+        const idx = Number(document.getElementById("daySelect").value || allDays.length - 1);
+        const day = allDays[idx] || allDays[allDays.length - 1];
+        queue = (day?.questions || []).map((q, i) => {
+          const m = i % 2 === 0 ? MONSTERS.slime : MONSTERS.bat;
+          return { base: q, useTwin: false, story: `【卷軸】${day.title} — ${m.name} 攔路！`, monster: m };
+        });
+      } else if (mode === "boss") {
+        const pendingIds = new Set(Object.keys(p.revenge || {}));
+        let pool = allQs.filter(q => pendingIds.has(q.id));
+        if (!pool.length) pool = allDays.map(d => d.questions?.[0]).filter(Boolean);
+        queue = pool.slice(0, 8).map(q => ({
+          base: q, useTwin: true,
+          story: "【假日總複習】本週試煉化為朱砂赤霄龍，須以雙生題破陣！",
+          monster: MONSTERS.dragon
+        }));
       } else {
         const now = Date.now();
-        const dueIds = Object.entries(p.revenge || {})
-          .filter(([, item]) => (item.unlockAt || 0) <= now)
-          .map(([qid]) => qid);
-        queue = allQs
-          .filter(q => dueIds.includes(q.id))
-          .map(q => ({ base: q, useTwin: true, bossName: "雙生魅影" }));
+        const dueIds = Object.entries(p.revenge || {}).filter(([, x]) => (x.unlockAt || 0) <= now).map(([id]) => id);
+        queue = allQs.filter(q => dueIds.includes(q.id)).map(q => ({
+          base: q, useTwin: true,
+          story: "【菁英復仇】調息已畢，雙生篆刻俑現身！",
+          monster: MONSTERS.golem
+        }));
       }
+
       totalInRun = queue.length;
-      enemyMaxHp = Math.max(30, totalInRun * 25);
+      const lead = queue[0]?.monster || MONSTERS.slime;
+      enemyBaseAtk = Math.round((12 + st.lv * 2) * lead.atkMult);
+      enemyMaxHp = Math.max(45, totalInRun * lead.hpPerQ);
       enemyHp = enemyMaxHp;
-      nextQuestion(feedbackHtml);
+      nextQuestion("");
     }
 
     function renderBattle(feedbackHtml = "", lockOptions = false) {
       const area = document.getElementById("battleArea");
-      const p = ensureProfile(currentUser.id, currentUser.name);
-      const stats = getCombatStats(p);
-
+      area.classList.toggle("boss-mode", mode === "boss");
       if (!currentItem) {
-        area.innerHTML = feedbackHtml || `<p class="muted">關卡結束！</p>`;
+        area.innerHTML = feedbackHtml || `<p class="muted">卷軸已闔！</p>`;
         renderPlayerBar();
         return;
       }
-
-      const pPct = Math.max(0, Math.min(100, (p.hp / stats.maxHp) * 100));
-      const ePct = Math.max(0, Math.min(100, (enemyHp / enemyMaxHp) * 100));
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const st = getStats(p);
+      const m = currentItem.monster;
+      const isEnrageTurn = m.tier === "Boss" && (turnCount + 1) % 3 === 0;
+      const pHpPct = Math.max(0, Math.min(100, (p.hp / st.maxHp) * 100));
+      const pMpPct = Math.max(0, Math.min(100, (p.mp / st.maxMp) * 100));
+      const eHpPct = Math.max(0, Math.min(100, (enemyHp / enemyMaxHp) * 100));
       const idx = totalInRun - queue.length;
 
       area.innerHTML = `
+        <div class="story-box">${currentItem.story}</div>
+        ${isEnrageTurn ? `<div class="enrage-alert">赤霄龍即將狂嘯（反擊 1.4x），宜守勢或回春！</div>` : ""}
         <div class="row" style="justify-content:space-between;">
           <div>
-            <span class="badge ${mode === "revenge" ? "revenge" : ""}">${mode === "revenge" ? "🔥 雙生題復仇戰" : "⚔️ 討伐關卡"}</span>
+            <span class="badge ${m.tier === "Boss" ? "revenge" : m.tier === "菁英" ? "elite" : ""}">${m.tier}</span>
             <span class="badge subject">${currentItem.base.subject || "English"}</span>
             <span class="badge">${currentItem.base.grammar}</span>
           </div>
           <span class="muted">第 ${idx} / ${totalInRun} 題・連擊 ${p.combo || 0}</span>
         </div>
-
         <div class="battle-stage">
           <div class="fighter ${shakePlayer ? "shake" : ""}">
-            <div>🧙 ${p.name}</div>
-            <div class="muted">HP ${p.hp} / ${stats.maxHp}</div>
-            <div class="hp-bar"><div class="hp-fill hp-player" style="width:${pPct}%"></div></div>
+            <div>${p.name} (Lv.${st.lv})</div>
+            <div class="muted">氣血 ${p.hp}/${st.maxHp} ・ 墨氣 ${p.mp}/${st.maxMp}</div>
+            <div class="hp-bar"><div class="hp-player" style="width:${pHpPct}%"></div></div>
+            <div class="mp-bar"><div class="mp-player" style="width:${pMpPct}%"></div></div>
           </div>
-          <div class="vs">VS</div>
+          <div class="vs">交鋒</div>
           <div class="fighter ${shakeEnemy ? "shake" : ""}">
-            <div>👾 ${currentItem.bossName || "文法魔物"}</div>
-            <div class="muted">HP ${enemyHp} / ${enemyMaxHp}</div>
-            <div class="hp-bar"><div class="hp-fill hp-enemy" style="width:${ePct}%"></div></div>
+            ${monsterSvg(m.id)}
+            <div>${m.name}</div>
+            <div class="muted">氣血 ${enemyHp}/${enemyMaxHp}</div>
+            <div class="hp-bar"><div class="hp-enemy" style="width:${eHpPct}%"></div></div>
           </div>
         </div>
-
-        <p style="font-size:18px; font-weight:700; margin:12px 0;">${currentSource.prompt}</p>
-        <div id="optionsBox">
-          ${currentOptions.map(o => `<button class="opt" data-val="${o.replace(/"/g, "&quot;")}" ${lockOptions ? "disabled" : ""}>${o}</button>`).join("")}
-        </div>
+        <p style="font-size:18px;font-weight:700;">${currentSource.prompt}</p>
+        <div>${currentOptions.map(o => `<button class="opt" data-val="${o.replace(/"/g, "&quot;")}" ${lockOptions ? "disabled" : ""}>${o}</button>`).join("")}</div>
         <div id="feedback">${feedbackHtml}</div>
       `;
-
-      shakeEnemy = false;
-      shakePlayer = false;
-
-      if (!lockOptions) {
-        area.querySelectorAll(".opt").forEach(btn => {
-          btn.addEventListener("click", () => handleAnswer(btn.dataset.val));
-        });
-      }
+      shakeEnemy = false; shakePlayer = false;
+      if (!lockOptions) area.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => handleAnswer(b.dataset.val)));
       renderPlayerBar();
     }
 
@@ -531,8 +576,8 @@
       if (!queue.length) {
         currentItem = null;
         const msg = mode === "revenge" && totalInRun === 0
-          ? `<div class="msg">目前沒有已解鎖的雙生題復仇喔！答錯後需等 24 小時冷卻。</div>`
-          : `<div class="msg ok">🎉 討伐完成！戰利品與進度已同步到雲端。</div>`;
+          ? `<div class="msg">尚無已解鎖之雙生復仇題；錯題須待 24 小時調息。</div>`
+          : `<div class="msg ok">討伐圓滿！功名與城鎮已入雲端卷宗。</div>`;
         renderBattle(msg);
         return;
       }
@@ -544,140 +589,212 @@
 
     async function handleAnswer(choice) {
       const p = ensureProfile(currentUser.id, currentUser.name);
-      const stats = getCombatStats(p);
+      const st = getStats(p);
+      const m = currentItem.monster;
       const qid = currentItem.base.id;
       const answer = currentSource.answer;
-      const mult = doubleGoldActive ? 2 : 1;
-      doubleGoldActive = false;
+      const mult = skillMult;
+      const gMult = bonusGoldMult * st.goldRate;
+      skillMult = 1; bonusGoldMult = 1;
+      turnCount += 1;
 
-      let fbHtml = "";
+      let fb = "";
       if (choice === answer) {
-        const dmg = stats.atk + (p.combo || 0) * 3;
+        const isCrit = Math.random() < st.critChance;
+        const dmg = Math.round((st.atk * mult + (p.combo || 0) * 3) * (isCrit ? 1.5 : 1));
         enemyHp = Math.max(0, enemyHp - dmg);
         shakeEnemy = true;
         p.combo = (p.combo || 0) + 1;
+        p.mp = Math.min(st.maxMp, p.mp + 8);
+        const earnedGold = Math.round(m.goldBase * gMult);
 
-        if (mode === "revenge" && p.revenge[qid]) {
-          p.score += 20;
-          p.gold += 25 * mult;
+        if ((mode === "revenge" || mode === "boss") && p.revenge[qid]) {
+          p.score += 20; p.gold += earnedGold + 8;
           p.revenge[qid].streak = (p.revenge[qid].streak || 0) + 1;
           if (p.revenge[qid].streak >= 2) {
-            delete p.revenge[qid];
-            p.mastered[qid] = true;
-            fbHtml = `<div class="msg ok">💥 暴擊造成 ${dmg} 傷害！+20 分、+${25 * mult} 金幣，雙生題跨天連對 2 次正式畢業！<br/>${currentItem.base.explanation}</div>`;
+            delete p.revenge[qid]; p.mastered[qid] = true;
+            fb = `<div class="msg ok">${isCrit ? "會心一擊" : "破招"} ${dmg} 傷！+20 分、+${earnedGold + 8} 紋銀，雙生題畢業！<br/>${currentItem.base.explanation}</div>`;
           } else {
             p.revenge[qid].unlockAt = Date.now() + DAY_MS;
-            fbHtml = `<div class="msg ok">⚔️ 命中造成 ${dmg} 傷害！+20 分、+${25 * mult} 金幣，隔天再對一次畢業！<br/>${currentItem.base.explanation}</div>`;
+            fb = `<div class="msg ok">${isCrit ? "會心一擊" : "破招"} ${dmg} 傷！+20 分、+${earnedGold + 8} 紋銀，隔日再對一次畢業！<br/>${currentItem.base.explanation}</div>`;
           }
         } else {
-          p.score += 10;
-          p.gold += 15 * mult;
-          fbHtml = `<div class="msg ok">⚔️ 攻擊造成 ${dmg} 傷害！+10 分、+${15 * mult} 金幣。<br/>${currentItem.base.explanation}</div>`;
+          const pts = mode === "boss" ? 15 : 10;
+          p.score += pts; p.gold += earnedGold;
+          fb = `<div class="msg ok">${isCrit ? "會心一擊" : "破招"} ${dmg} 傷！+${pts} 分、+${earnedGold} 紋銀。<br/>${currentItem.base.explanation}</div>`;
         }
       } else {
-        const taken = Math.max(8, 22 - stats.def);
-        p.hp = Math.max(10, p.hp - taken);
-        shakePlayer = true;
-        p.combo = 0;
+        const enrageMult = (m.tier === "Boss" && turnCount % 3 === 0) ? 1.4 : 1;
+        const taken = Math.max(6, Math.round(enemyBaseAtk * enrageMult * (100 / (100 + st.def * 4))));
+        p.hp = Math.max(15, p.hp - taken);
+        shakePlayer = true; p.combo = 0;
         p.revenge[qid] = { streak: 0, unlockAt: Date.now() + DAY_MS };
-        fbHtml = `<div class="msg err">👾 魔物反擊造成 ${taken} 傷害！正確答案：<strong>${answer}</strong><br/>提示：${currentItem.base.hint}<br/>已排入 24 小時後的雙生題復仇池。</div>`;
+        fb = `<div class="msg err">${m.name} 反撲 ${taken} 傷！正解：<strong>${answer}</strong><br/>提示：${currentItem.base.hint}<br/>已入 24 小時雙生復仇池。</div>`;
       }
 
       await saveProfile(p);
-      const btnText = queue.length ? "下一回合 →" : "結算戰果";
-      fbHtml += `<button style="margin-top:10px;" id="nextTurnBtn">${btnText}</button>`;
-      renderBattle(fbHtml, true);
-      document.getElementById("nextTurnBtn").addEventListener("click", () => nextQuestion(""));
+      renderBattle(`${fb}<button style="margin-top:10px;" id="nextBtn">${queue.length ? "下一合 →" : "結算戰果"}</button>`, true);
+      document.getElementById("nextBtn").addEventListener("click", () => nextQuestion(""));
     }
 
-    // 戰鬥道具
-    document.getElementById("healBtn").addEventListener("click", async () => {
+    document.getElementById("skillHeavyBtn").addEventListener("click", async () => {
       const p = ensureProfile(currentUser.id, currentUser.name);
-      const stats = getCombatStats(p);
-      if ((p.inventory.potion || 0) <= 0) return;
-      p.inventory.potion -= 1;
-      p.hp = Math.min(stats.maxHp, p.hp + 40);
-      await saveProfile(p);
-      renderBattle(`<div class="msg ok">🧪 喝下治療藥水，恢復 40 HP！</div>`, false);
+      if (p.mp < 15) return; p.mp -= 15; skillMult = 1.6;
+      await saveProfile(p); renderBattle(`<div class="msg ok">破墨斬蓄勢！本題傷害 1.6 倍。</div>`, false);
     });
-
-    document.getElementById("hintScrollBtn").addEventListener("click", async () => {
+    document.getElementById("skillHealBtn").addEventListener("click", async () => {
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const st = getStats(p);
+      if (p.mp < 20) return; p.mp -= 20; p.hp = Math.min(st.maxHp, p.hp + Math.round(st.maxHp * 0.35));
+      await saveProfile(p); renderBattle(`<div class="msg ok">青囊回春，恢復 35% 氣血！</div>`, false);
+    });
+    document.getElementById("skillInsightBtn").addEventListener("click", async () => {
       if (!currentItem) return;
       const p = ensureProfile(currentUser.id, currentUser.name);
-      if ((p.inventory.scroll || 0) <= 0) return;
-      p.inventory.scroll -= 1;
-      const wrongOpts = currentOptions.filter(o => o !== currentSource.answer);
-      const toRemove = wrongOpts.slice(0, 2);
-      currentOptions = currentOptions.filter(o => !toRemove.includes(o));
-      await saveProfile(p);
-      renderBattle(`<div class="msg ok">📜 提示捲軸發動，已消除 2 個錯誤選項！</div>`, false);
+      if (p.mp < 25) return; p.mp -= 25; bonusGoldMult = 1.5;
+      const wrong = currentOptions.filter(o => o !== currentSource.answer).slice(0, 2);
+      currentOptions = currentOptions.filter(o => !wrong.includes(o));
+      await saveProfile(p); renderBattle(`<div class="msg ok">慧眼破障，去蕪存菁並增紋銀 50%！</div>`, false);
     });
-
-    document.getElementById("doubleGoldBtn").addEventListener("click", async () => {
+    document.getElementById("usePotionBtn").addEventListener("click", async () => {
       const p = ensureProfile(currentUser.id, currentUser.name);
-      if ((p.inventory.charm || 0) <= 0 || doubleGoldActive) return;
-      p.inventory.charm -= 1;
-      doubleGoldActive = true;
-      await saveProfile(p);
-      renderBattle(`<div class="msg ok">✨ 雙倍金幣符已啟動，本題答對金幣 x2！</div>`, false);
+      const st = getStats(p);
+      if ((p.inventory.potion || 0) <= 0) return;
+      p.inventory.potion -= 1; p.hp = Math.min(st.maxHp, p.hp + 45);
+      await saveProfile(p); renderBattle(`<div class="msg ok">服下回春靈丹，恢復 45 氣血！</div>`, false);
     });
 
-    // 分頁切換
+    function renderMonsters() {
+      document.getElementById("monsterDex").innerHTML = Object.values(MONSTERS).map(m => `
+        <div class="box-card">
+          <div style="text-align:center;">${monsterSvg(m.id)}</div>
+          <div><strong>${m.name}</strong> <span class="badge">${m.tier}</span>
+          <p class="muted" style="margin:6px 0 0;">${m.desc}</p></div>
+          <div class="muted">攻倍率 ${m.atkMult}x ・ 基礎紋銀 ${m.goldBase}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderGear() {
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const slotNames = { weapon: "兵刃", armor: "護甲", accessory: "玉佩" };
+      const eqHtml = ["weapon", "armor", "accessory"].map(s => `<p>${slotNames[s]}：<strong>${GEAR[p.equipped[s]]?.name || "無"}</strong></p>`).join("");
+      const ownedHtml = p.ownedGear.length ? p.ownedGear.map(id => {
+        const g = GEAR[id]; if (!g) return "";
+        const active = p.equipped[g.slot] === id;
+        return `<div class="row" style="justify-content:space-between;margin:6px 0;">
+          <span>${g.name}（${g.desc}）</span>
+          <button class="${active ? "secondary" : "success"}" data-eq="${id}">${active ? "佩帶中" : "佩帶"}</button>
+        </div>`;
+      }).join("") : `<p class="muted">尚無兵甲，可赴市集坊肆選購。</p>`;
+      document.getElementById("gearContent").innerHTML = `
+        <div class="box-card"><div><h3>現佩兵甲</h3>${eqHtml}</div><div>${ownedHtml}</div></div>
+        <div class="box-card"><div><h3>丹丸行囊</h3>
+          <p>回春靈丹：<strong>${p.inventory.potion || 0}</strong></p>
+          <p>凝氣松煙丸：<strong>${p.inventory.ether || 0}</strong></p>
+        </div></div>`;
+      document.querySelectorAll("[data-eq]").forEach(b => b.addEventListener("click", async () => {
+        const g = GEAR[b.dataset.eq];
+        const prof = ensureProfile(currentUser.id, currentUser.name);
+        prof.equipped[g.slot] = g.id; await saveProfile(prof);
+      }));
+    }
+
+    function renderTown() {
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      document.getElementById("townContent").innerHTML = Object.values(BUILDINGS).map(b => {
+        const lv = p.town[b.id] || 0;
+        const cost = buildingCost(b, lv);
+        return `<div class="box-card">
+          <div><strong>${b.name}</strong> <span class="badge">Lv.${lv}/${b.maxLv}</span>
+          <p class="muted" style="margin:6px 0 0;">${b.desc}</p></div>
+          <button class="gold" data-bld="${b.id}" ${lv >= b.maxLv || p.gold < cost ? "disabled" : ""}>
+            ${lv >= b.maxLv ? "已臻圓滿" : `營建（${cost} 紋銀）`}
+          </button>
+        </div>`;
+      }).join("");
+      document.querySelectorAll("[data-bld]").forEach(btn => btn.addEventListener("click", async () => {
+        const b = BUILDINGS[btn.dataset.bld];
+        const prof = ensureProfile(currentUser.id, currentUser.name);
+        const lv = prof.town[b.id] || 0;
+        const cost = buildingCost(b, lv);
+        if (lv >= b.maxLv || prof.gold < cost) return;
+        prof.gold -= cost; prof.town[b.id] = lv + 1; await saveProfile(prof);
+      }));
+    }
+
+    function renderShop() {
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const gearHtml = Object.values(GEAR).map(g => {
+        const owned = p.ownedGear.includes(g.id);
+        return `<div class="box-card">
+          <div><strong>${g.name}</strong> <span class="badge gold">${g.price} 紋銀</span>
+          <p class="muted" style="margin:6px 0 0;">${g.desc}</p></div>
+          <button data-buygear="${g.id}" ${owned || p.gold < g.price ? "disabled" : ""}>${owned ? "已收藏" : "購置並佩帶"}</button>
+        </div>`;
+      }).join("");
+      const consHtml = Object.values(CONSUMABLES).map(c => `<div class="box-card">
+        <div><strong>${c.name}</strong> <span class="badge gold">${c.price} 紋銀</span>
+        <p class="muted" style="margin:6px 0 0;">${c.desc}</p></div>
+        <button class="success" data-buycons="${c.id}" ${p.gold < c.price ? "disabled" : ""}>購置 +1</button>
+      </div>`).join("");
+      document.getElementById("shopContent").innerHTML = gearHtml + consHtml;
+      document.querySelectorAll("[data-buygear]").forEach(btn => btn.addEventListener("click", async () => {
+        const g = GEAR[btn.dataset.buygear];
+        const prof = ensureProfile(currentUser.id, currentUser.name);
+        if (prof.ownedGear.includes(g.id) || prof.gold < g.price) return;
+        prof.gold -= g.price; prof.ownedGear.push(g.id); prof.equipped[g.slot] = g.id; await saveProfile(prof);
+      }));
+      document.querySelectorAll("[data-buycons]").forEach(btn => btn.addEventListener("click", async () => {
+        const c = CONSUMABLES[btn.dataset.buycons];
+        const prof = ensureProfile(currentUser.id, currentUser.name);
+        if (prof.gold < c.price) return;
+        prof.gold -= c.price; prof.inventory[c.id] = (prof.inventory[c.id] || 0) + 1; await saveProfile(prof);
+      }));
+    }
+
     document.querySelectorAll("#mainTabs button[data-tab]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const tab = btn.dataset.tab;
-        document.querySelectorAll("#mainTabs button").forEach(b => {
-          b.classList.toggle("active", b === btn);
-          b.classList.toggle("secondary", b !== btn);
+        const t = btn.dataset.tab;
+        document.querySelectorAll("#mainTabs button").forEach(b => b.classList.toggle("secondary", b !== btn));
+        ["battle", "monsters", "gear", "town", "shop"].forEach(k => {
+          document.getElementById(`tab-${k}`).style.display = k === t ? "block" : "none";
         });
-        ["battle", "gear", "shop"].forEach(t => {
-          document.getElementById(`tab-${t}`).style.display = t === tab ? "block" : "none";
-        });
-        if (tab === "gear") renderGear();
-        if (tab === "shop") renderShop();
       });
     });
 
     async function doLogin() {
       const pin = document.getElementById("pinInput").value.trim();
-      if (!PLAYERS[pin]) return alert("密碼錯誤，請輸入 4 位數密碼");
+      if (!PLAYERS[pin]) return alert("密碼錯誤");
       currentUser = PLAYERS[pin];
       const snap = await get(ref(db, `players/${currentUser.id}`));
-      if (!snap.exists()) {
-        await set(ref(db, `players/${currentUser.id}`), createDefaultProfile(currentUser.id, currentUser.name));
-      }
+      if (!snap.exists()) await set(ref(db, `players/${currentUser.id}`), createDefaultProfile(currentUser.id, currentUser.name));
       document.getElementById("pinInput").value = "";
       document.getElementById("loginBox").style.display = "none";
-      document.getElementById("playerBar").style.display = "flex";
-      document.getElementById("mainTabs").style.display = "block";
-      document.getElementById("tab-battle").style.display = "block";
-      renderPlayerBar();
-      renderGear();
-      renderShop();
+      ["playerBar", "mainTabs", "tab-battle"].forEach(id => {
+        document.getElementById(id).style.display = id === "playerBar" ? "flex" : "block";
+      });
+      renderPlayerBar(); renderMonsters(); renderGear(); renderTown(); renderShop();
     }
 
     document.getElementById("loginBtn").addEventListener("click", doLogin);
     document.getElementById("pinInput").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentUser = null;
-      currentItem = null;
+      currentUser = null; currentItem = null;
       document.getElementById("loginBox").style.display = "flex";
-      ["playerBar", "mainTabs", "tab-battle", "tab-gear", "tab-shop"].forEach(id => {
+      ["playerBar", "mainTabs", "tab-battle", "tab-monsters", "tab-gear", "tab-town", "tab-shop"].forEach(id => {
         document.getElementById(id).style.display = "none";
       });
     });
 
     document.getElementById("startDayBtn").addEventListener("click", () => buildQueue("day"));
+    document.getElementById("startBossBtn").addEventListener("click", () => buildQueue("boss"));
     document.getElementById("startRevengeBtn").addEventListener("click", () => buildQueue("revenge"));
 
-    onValue(ref(db, "players"), (snap) => {
+    onValue(ref(db, "players"), snap => {
       profiles = snap.val() || {};
-      renderLeaderboard();
-      renderPlayerBar();
-      if (currentUser) {
-        renderGear();
-        renderShop();
-      }
+      renderLeaderboard(); renderPlayerBar();
+      if (currentUser) { renderMonsters(); renderGear(); renderTown(); renderShop(); }
     });
 
     await loadQuestions();
