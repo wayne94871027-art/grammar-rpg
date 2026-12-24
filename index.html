@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>⚔️ 學習 RPG 雙人挑戰</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; background: #f1f5f9; color: #1e293b; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+    h1 { margin: 0 0 12px; font-size: 24px; }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    button { padding: 10px 16px; border: 0; border-radius: 10px; background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .05s; }
+    button:active { transform: scale(0.98); }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.danger { background: #dc2626; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 16px; width: 150px; }
+    .opt { display: block; width: 100%; text-align: left; margin: 8px 0; background: #f8fafc; color: #0f172a; border: 1px solid #cbd5e1; padding: 12px 14px; font-weight: 500; }
+    .opt:hover:not(:disabled) { background: #e0f2fe; border-color: #38bdf8; }
+    .opt.correct { background: #dcfce7; border-color: #22c55e; color: #166534; }
+    .opt.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #dbeafe; color: #1d4ed8; font-size: 13px; font-weight: 600; margin-right: 6px; margin-bottom: 4px; }
+    .badge.revenge { background: #fce7f3; color: #be185d; }
+    .badge.subject { background: #fef3c7; color: #92400e; }
+    .msg { margin-top: 14px; padding: 14px; border-radius: 12px; background: #f8fafc; border-left: 4px solid #2563eb; line-height: 1.5; }
+    .msg.error { border-left-color: #ef4444; background: #fef2f2; }
+    .msg.ok { border-left-color: #22c55e; background: #f0fdf4; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { color: #64748b; font-size: 14px; }
+    .muted { color: #64748b; font-size: 14px; }
+    .progress { font-size: 14px; color: #475569; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>⚔️ 學習 RPG 雙人挑戰</h1>
+    <div id="loginBox" class="row">
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數密碼" />
+      <button id="loginBtn">登入遊戲</button>
+      <span class="muted">預設密碼：1111（玩家 A）／ 2222（玩家 B）</span>
+    </div>
+    <div id="playerBar" class="row" style="display:none; justify-content:space-between;">
+      <div>
+        <strong id="playerName" style="font-size:18px; margin-right:8px;"></strong>
+        <span class="badge" id="playerScore">0 分</span>
+        <span class="badge" id="playerLevel">Lv.1</span>
+        <span class="badge revenge" id="revengeCount">待復仇：0 題</span>
+      </div>
+      <button class="secondary" id="logoutBtn">切換帳號</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 即時雙人積分榜</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>玩家</th>
+          <th>總積分</th>
+          <th>等級</th>
+          <th>已畢業題數</th>
+          <th>待復仇</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboardBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card" id="gameCard" style="display:none;">
+    <div class="row" style="margin-bottom:14px;">
+      <button id="startDayBtn">▶ 開始最新關卡</button>
+      <button class="secondary" id="startRevengeBtn">🔥 挑戰雙生題復仇池</button>
+    </div>
+    <div id="battleArea"><p class="muted">點上方按鈕開始今日挑戰！答錯的題目會排入「隔天雙生題復仇池」，防止背答案。</p></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCq5VIfqz_FLRRkKNjMTxzm8aKUL-wkgN8",
+      authDomain: "grammar-rpg-e502c.firebaseapp.com",
+      databaseURL: "https://grammar-rpg-e502c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "grammar-rpg-e502c",
+      storageBucket: "grammar-rpg-e502c.firebasestorage.app",
+      messagingSenderId: "698534758191",
+      appId: "1:698534758191:web:6d3fe15019e468a5f343da"
+    };
+
+    // 可自由修改兩位孩子的暱稱與 4 位數密碼
+    const PLAYERS = {
+      "1111": { id: "player_a", name: "玩家 A" },
+      "2222": { id: "player_b", name: "玩家 B" }
+    };
+
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getDatabase(app);
+
+    let bank = { days: [] };
+    let currentUser = null;
+    let profiles = {};
+    let queue = [];
+    let totalInRun = 0;
+    let currentItem = null;
+    let mode = "day";
+
+    const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+    const getLevel = (score = 0) => Math.floor(score / 100) + 1;
+
+    async function loadQuestions() {
+      const res = await fetch("./questions.json?t=" + Date.now());
+      bank = await res.json();
+    }
+
+    function ensureProfile(id, name) {
+      return profiles[id] || { name, score: 0, mastered: {}, revenge: {} };
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById("leaderboardBody");
+      const list = Object.values(PLAYERS)
+        .map(p => ensureProfile(p.id, p.name))
+        .sort((a, b) => (b.score || 0) - (a.score || 0));
+
+      tbody.innerHTML = list.map((p, idx) => {
+        const crown = idx === 0 && (p.score || 0) > 0 ? "👑 " : "";
+        const masteredCount = Object.keys(p.mastered || {}).length;
+        const revengeCount = Object.keys(p.revenge || {}).length;
+        return `<tr>
+          <td><strong>${crown}${p.name}</strong></td>
+          <td>${p.score || 0}</td>
+          <td>Lv.${getLevel(p.score)}</td>
+          <td>${masteredCount}</td>
+          <td>${revengeCount}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function renderPlayerBar() {
+      if (!currentUser) return;
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const now = Date.now();
+      const dueCount = Object.values(p.revenge || {}).filter(x => (x.unlockAt || 0) <= now).length;
+      const totalRevenge = Object.keys(p.revenge || {}).length;
+      document.getElementById("playerName").textContent = p.name;
+      document.getElementById("playerScore").textContent = `${p.score || 0} 分`;
+      document.getElementById("playerLevel").textContent = `Lv.${getLevel(p.score)}`;
+      document.getElementById("revengeCount").textContent = `待復仇：${totalRevenge} 題（今日可打 ${dueCount}）`;
+    }
+
+    async function saveProfile(p) {
+      await set(ref(db, `players/${currentUser.id}`), p);
+    }
+
+    function buildQueue(selectedMode) {
+      mode = selectedMode;
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const allQs = bank.days.flatMap(d => d.questions);
+
+      if (mode === "day") {
+        const latestDay = bank.days[bank.days.length - 1];
+        queue = (latestDay?.questions || []).map(q => ({ base: q, useTwin: false }));
+      } else {
+        const now = Date.now();
+        const dueIds = Object.entries(p.revenge || {})
+          .filter(([, item]) => (item.unlockAt || 0) <= now)
+          .map(([qid]) => qid);
+        queue = allQs
+          .filter(q => dueIds.includes(q.id))
+          .map(q => ({ base: q, useTwin: true }));
+      }
+      totalInRun = queue.length;
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      const area = document.getElementById("battleArea");
+      if (!queue.length) {
+        if (mode === "revenge" && totalInRun === 0) {
+          area.innerHTML = `<div class="msg">目前沒有已解鎖的復仇題目喔！答錯的題目需要等待 24 小時冷卻後，才會出現雙生題讓你挑戰。</div>`;
+        } else {
+          area.innerHTML = `<div class="msg ok">🎉 本次關卡完成！積分與錯題紀錄已同步到雲端。</div>`;
+        }
+        return;
+      }
+
+      const index = totalInRun - queue.length + 1;
+      currentItem = queue.shift();
+      const source = currentItem.useTwin && currentItem.base.twin ? currentItem.base.twin : currentItem.base;
+      const opts = shuffle(source.options);
+
+      area.innerHTML = `
+        <div class="progress">進度：第 ${index} / ${totalInRun} 題</div>
+        <div>
+          <span class="badge ${mode === "revenge" ? "revenge" : ""}">${mode === "revenge" ? "🔥 雙生題復仇" : "⚔️ 今日關卡"}</span>
+          <span class="badge subject">${currentItem.base.subject || "English"}</span>
+          <span class="badge">${currentItem.base.grammar}</span>
+        </div>
+        <p style="font-size:19px; font-weight:600; margin:14px 0;">${source.prompt}</p>
+        <div id="optionsBox">
+          ${opts.map(o => `<button class="opt" data-val="${o.replace(/"/g, "&quot;")}">${o}</button>`).join("")}
+        </div>
+        <div id="feedback"></div>
+      `;
+
+      area.querySelectorAll(".opt").forEach(btn => {
+        btn.addEventListener("click", () => handleAnswer(btn, btn.dataset.val, source.answer));
+      });
+    }
+
+    async function handleAnswer(clickedBtn, choice, answer) {
+      document.querySelectorAll(".opt").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.val === answer) b.classList.add("correct");
+      });
+      if (choice !== answer) clickedBtn.classList.add("wrong");
+
+      const p = ensureProfile(currentUser.id, currentUser.name);
+      const qid = currentItem.base.id;
+      const fb = document.getElementById("feedback");
+      p.revenge = p.revenge || {};
+      p.mastered = p.mastered || {};
+
+      if (choice === answer) {
+        if (mode === "revenge" && p.revenge[qid]) {
+          p.score = (p.score || 0) + 20;
+          p.revenge[qid].streak = (p.revenge[qid].streak || 0) + 1;
+          if (p.revenge[qid].streak >= 2) {
+            delete p.revenge[qid];
+            p.mastered[qid] = true;
+            fb.innerHTML = `<div class="msg ok">✅ <strong>太強了！+20 分</strong>，雙生題跨天連對 2 次，正式畢業！<br/>${currentItem.base.explanation}</div>`;
+          } else {
+            p.revenge[qid].unlockAt = Date.now() + DAY_MS;
+            fb.innerHTML = `<div class="msg ok">✅ <strong>答對了！+20 分</strong>，再隔一天答對一次就正式畢業！<br/>${currentItem.base.explanation}</div>`;
+          }
+        } else {
+          p.score = (p.score || 0) + 10;
+          fb.innerHTML = `<div class="msg ok">✅ <strong>答對！+10 分</strong><br/>${currentItem.base.explanation}</div>`;
+        }
+      } else {
+        p.revenge[qid] = { streak: 0, unlockAt: Date.now() + DAY_MS };
+        fb.innerHTML = `<div class="msg error">❌ <strong>答錯囉！正確答案：${answer}</strong><br/>提示：${currentItem.base.hint}<br/>解析：${currentItem.base.explanation}<br/><span class="muted">已排入 24 小時後的雙生題復仇池。</span></div>`;
+      }
+
+      await saveProfile(p);
+      const nextBtn = document.createElement("button");
+      nextBtn.textContent = queue.length ? "下一題 →" : "查看結果";
+      nextBtn.style.marginTop = "12px";
+      nextBtn.onclick = nextQuestion;
+      fb.appendChild(nextBtn);
+    }
+
+    async function doLogin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (!PLAYERS[pin]) return alert("密碼錯誤，請重新輸入 4 位數密碼");
+      currentUser = PLAYERS[pin];
+      const snap = await get(ref(db, `players/${currentUser.id}`));
+      if (!snap.exists()) {
+        await set(ref(db, `players/${currentUser.id}`), ensureProfile(currentUser.id, currentUser.name));
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("playerBar").style.display = "flex";
+      document.getElementById("gameCard").style.display = "block";
+      renderPlayerBar();
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", doLogin);
+    document.getElementById("pinInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") doLogin();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentUser = null;
+      document.getElementById("loginBox").style.display = "flex";
+      document.getElementById("playerBar").style.display = "none";
+      document.getElementById("gameCard").style.display = "none";
+    });
+
+    document.getElementById("startDayBtn").addEventListener("click", () => buildQueue("day"));
+    document.getElementById("startRevengeBtn").addEventListener("click", () => buildQueue("revenge"));
+
+    onValue(ref(db, "players"), (snap) => {
+      profiles = snap.val() || {};
+      renderLeaderboard();
+      renderPlayerBar();
+    });
+
+    await loadQuestions();
+  </script>
+</body>
+</html>
