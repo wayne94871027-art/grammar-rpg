@@ -105,7 +105,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 <style>[hidden]{display:none!important}</style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 山海養成 v3.2</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 山海養成 v3.3</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -113,7 +113,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     <div class="hero-head"><div class="hero-copy"><div class="eyebrow">英語修行篇</div><h1>以字為劍，<br>走遍山海。</h1><p>修習英文、討伐異獸、鍛造法寶，與同伴共建山海家園。</p></div><div class="hero-art creature art-dragon" aria-hidden="true"></div></div>
     <div id="loginBox" class="row">
     <button id="parentOpenBtn" class="secondary" type="button">家長後台</button>
-    <div id="familyAuthBox" hidden><p>安全家庭登入（各裝置只需驗證身分）</p><div class="row"><button id="familyParentLogin" class="secondary">家長 Google 登入</button><input id="familyEmail" type="email" autocomplete="username" placeholder="孩子帳號"><input id="familyPassword" type="password" autocomplete="current-password" placeholder="帳號密碼"><button id="familyChildLogin">孩子登入</button><button id="familySignOut" class="secondary">登出驗證</button></div></div>
+    <div id="familyAuthBox" hidden><div class="row"><button id="familyParentLogin" class="secondary">家長 Google 登入</button><button id="familySignOut" class="secondary">登出驗證</button></div></div>
 
       <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數密碼" />
       <button id="loginBtn">開始冒險</button>
@@ -145,7 +145,12 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     <div class="row"><h2>家長後台</h2><button id="parentCloseBtn" class="secondary" type="button">關閉</button></div>
     <p id="parentStatus" role="status"></p>
     <div id="parentPinRow" class="row" hidden><input id="parentPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="家長密碼"><button id="parentUnlockBtn">解鎖</button></div>
-    <div id="parentControls" hidden><p>保留帳號、職業及初始生命。刪除所有學習及養成進度；會先備份，並要求確認。</p><div id="parentChildren" class="grid-2"></div><div class="row"><button data-parent-reset="all" style="background:#7e3b39;color:white">兩位孩子一鍵歸零</button><button id="parentBackupBtn" class="secondary">下載歸零前備份</button></div></div>
+    <div id="parentControls" hidden>
+    <div id="parentSetup" class="v3-panel" hidden><h3>孩子登入密碼設定</h3><p id="familySetupNote" class="muted"></p>
+       <div class="row"><strong>青鋒劍俠</strong><span id="setupStatus_ha_qiu_you"></span><input type="password" inputmode="numeric" maxlength="4" placeholder="孩子四位數密碼" id="setupPin_ha_qiu_you" autocomplete="off"><button id="setupSave_ha_qiu_you">設定密碼</button></div>
+       <div class="row"><strong>丹霞靈術師</strong><span id="setupStatus_dong_dong_fei_long"></span><input type="password" inputmode="numeric" maxlength="4" placeholder="孩子四位數密碼" id="setupPin_dong_dong_fei_long" autocomplete="off"><button id="setupSave_dong_dong_fei_long">設定密碼</button></div>
+       <button id="activateFamilyBtn" style="margin-top:12px">啟用安全家庭模式（保留所有存檔）</button>
+    </div><p>保留帳號、職業及初始生命。刪除所有學習及養成進度；會先備份，並要求確認。</p><div id="parentChildren" class="grid-2"></div><div class="row" id="parentResetActions"><button data-parent-reset="all" style="background:#7e3b39;color:white">兩位孩子一鍵歸零</button><button id="parentBackupBtn" class="secondary">下載歸零前備份</button></div></div>
   </section>
 
   <div id="mainTabs" class="card tabs" style="display:none;">
@@ -265,7 +270,8 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     const LOCAL_KEY = "ink-quest-local-v2";
     let firebase = null, cloudReady = false;
     // Set true ONLY after Firebase Authentication and the provided secure rules are installed and tested.
-    const SECURE_FAMILY = false;
+    const SECURE_FAMILY = true;
+    let familyActive=false,authBusy=false,childMappings={},provisionAuth=null;
     let authKit=null, secureRole=null, familyUnsub=null, parentUnlocked=false,parentBusy=false,parentFailures=0,parentWaitUntil=0;
     let localBank = null;
     function readLocal() { try { return JSON.parse(localStorage.getItem(LOCAL_KEY) || "{}") || {}; } catch(e) { return {}; } }
@@ -282,20 +288,15 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
         const [a,d] = await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")]);
         const app=a.initializeApp(FIREBASE_CONFIG),db=d.getDatabase(app);
         firebase={...d,db};
-        if(SECURE_FAMILY){
-          const k=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
-          authKit={...k,auth:k.getAuth(app)};
-          document.getElementById("familyAuthBox").hidden=false;
-          document.getElementById("connectionStatus").textContent="待身分驗證";
-          k.onAuthStateChanged(authKit.auth,u=>void handleFamilyAuth(u));
-          return;
-        }
-        const playersRef=d.ref(db,"players");
-        const initial=await d.get(playersRef);
-        profiles=initial.val()||{};
-        cloudReady=true;renderAll();
-        document.getElementById("connectionStatus").textContent="雲端已連線";
-        d.onValue(playersRef,snap=>{profiles=snap.val()||{};renderAll();document.getElementById("connectionStatus").textContent="雲端已連線"},err=>{cloudReady=false;document.getElementById("connectionStatus").textContent="雲端讀取失敗";console.error(err)});
+        const k=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
+        authKit={...k,auth:k.getAuth(app),appModule:a};
+        await k.setPersistence(authKit.auth,k.inMemoryPersistence);
+        familyActive=(await d.get(d.ref(db,"familyAccess/active"))).val()===true;
+        document.getElementById("familyAuthBox").hidden=false;
+        document.querySelector(".login-note").textContent=familyActive?"輸入角色四位數密碼即可開始，無需其他帳號。":"家庭安全設定準備中，原本密碼目前仍可登入。";
+        d.onValue(d.ref(db,"familyAccess/active"),snap=>{const next=snap.val()===true;if(next!==familyActive){familyActive=next;location.reload();}},()=>{cloudReady=false;$("connectionStatus").textContent="無法讀取家庭設定"});
+        if(!familyActive)await subscribeFamilyPlayers(null);
+        else {$("connectionStatus").textContent="請輸入角色密碼";renderAll();}
       } catch(e) { document.getElementById("connectionStatus").textContent="雲端連線失敗"; console.error(e); }
     }
 
@@ -904,7 +905,7 @@ async function action(act,key){
 
     async function loginAs(player) {
       if(!player||saving||inFlight)return;
-      if(cloudMode&&SECURE_FAMILY&&(secureRole?.kind!=='child'||secureRole.id!==player.id)){alert('請先登入該孩子的雲端帳號。');return;}
+      if(cloudMode&&familyActive&&(secureRole?.kind!=='child'||secureRole.id!==player.id)){alert('請先登入該孩子的雲端帳號。');return;}
       closeParent();
       if(cloudMode&&!cloudReady){alert("雲端尚未連線");return;}
       currentUser=player;
@@ -925,6 +926,17 @@ async function action(act,key){
        const pin=document.getElementById("pinInput").value.trim();
        if(!/^\d{4}$/.test(pin))return alert("請輸入四位數密碼");
        if(!crypto?.subtle)return alert("請使用 HTTPS 網站登入；離線版可直接試玩。");
+       if(cloudMode&&familyActive){
+         if(!authKit||authBusy)return;authBusy=true;$('loginBtn').disabled=true;$('pinInput').value='';
+         try{if(authKit.auth.currentUser)await clearFamilyAuth();const c=await childCredentials(pin);
+           const res=await authKit.signInWithEmailAndPassword(authKit.auth,c.email,c.password);
+           await handleFamilyAuth(res.user);
+           if(secureRole?.kind!=='child')throw Error('此密碼未獲家庭授權');
+           await loginAs(Object.values(PLAYERS).find(p=>p.id===secureRole.id));
+         }catch(e){await clearFamilyAuth();alert(e?.code==='auth/too-many-requests'?'嘗試過多，請稍候再試。':'角色密碼錯誤或尚未設定，請詢問家長。');}
+         finally{authBusy=false;$('loginBtn').disabled=false}return;
+       }
+       if(cloudMode&&authKit?.auth.currentUser){try{await clearFamilyAuth()}catch{return alert("請重新整理後再登入")}}
        const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("inkquest-v2-legacy:"+pin));
        const digest=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,"0")).join("");
        if(!PLAYERS[digest])return alert("密碼錯誤");
@@ -940,6 +952,7 @@ async function action(act,key){
       ["playerBar", "mainTabs", ...tabs.map(t=>"tab-"+t)].forEach(id => {
         document.getElementById(id).style.display = "none";
       });
+      if(cloudMode&&familyActive&&secureRole?.kind==='child')void clearFamilyAuth();
     });
 
 
@@ -950,34 +963,88 @@ $('startBossBtn').addEventListener('click',()=>startRun('raid'));
 $('startRevengeBtn').addEventListener('click',()=>startRun('revenge'));
 
 function isVerifiedParent(){return !cloudMode||(SECURE_FAMILY&&cloudReady&&secureRole?.kind==='parent'&&!!authKit?.auth.currentUser)}
+async function subscribeFamilyPlayers(uid){
+ familyUnsub?.();familyUnsub=null;
+ const ref=firebase.ref(firebase.db,'players'),snap=await firebase.get(ref);
+ if(uid&&authKit.auth.currentUser?.uid!==uid)throw Error('登入狀態已變更');
+ profiles=snap.val()||{};cloudReady=true;
+ familyUnsub=firebase.onValue(ref,s=>{if(uid&&authKit.auth.currentUser?.uid!==uid)return;profiles=s.val()||{};renderAll()},()=>{cloudReady=false;closeParent();$('connectionStatus').textContent='雲端讀取失敗'});
+ $('connectionStatus').textContent=secureRole?.kind==='parent'?'家長身分已驗證':secureRole?.kind==='child'?'雲端已連線':'雲端已連線';renderAll();
+}
+async function clearFamilyAuth(){
+ closeParent();familyUnsub?.();familyUnsub=null;secureRole=null;cloudReady=false;profiles={};childMappings={};
+ if(authKit?.auth.currentUser)await authKit.signOut(authKit.auth);
+ if(!familyActive)await subscribeFamilyPlayers(null);else{$('connectionStatus').textContent='請輸入角色密碼';renderAll();}
+}
 async function handleFamilyAuth(u){
-  familyUnsub?.();familyUnsub=null;cloudReady=false;secureRole=null;profiles={};closeParent();
-  if(currentUser&&!saving&&!inFlight)$('logoutBtn').click();
-  $('connectionStatus').textContent='待身分驗證';
-  if(!u)return;
-  try {
-    const read=async path=>{try{return (await firebase.get(firebase.ref(firebase.db,path))).val()}catch{return null}};
-    if(await read('familyAccess/parentUid')===u.uid)secureRole={kind:'parent'};
-    else for(const p of Object.values(PLAYERS))if(await read('familyAccess/children/'+p.id)===u.uid){secureRole={kind:'child',id:p.id};break}
-    if(authKit.auth.currentUser?.uid!==u.uid){secureRole=null;return}
-    if(!secureRole)throw Error('此帳號未獲家庭授權');
-    const ref=firebase.ref(firebase.db,'players'),snap=await firebase.get(ref);
-    if(authKit.auth.currentUser?.uid!==u.uid)return;
-    profiles=snap.val()||{};cloudReady=true;
-    $('connectionStatus').textContent=secureRole.kind==='parent'?'家長身分已驗證':'孩子帳號已驗證';
-    familyUnsub=firebase.onValue(ref,s=>{if(authKit.auth.currentUser?.uid!==u.uid)return;profiles=s.val()||{};renderAll()},()=>{cloudReady=false;closeParent();$('connectionStatus').textContent='雲端讀取失敗'});
-    renderAll();
-    if(secureRole.kind==='parent')await openParent();
-  }catch(e){secureRole=null;cloudReady=false;$('connectionStatus').textContent=e.message;console.warn(e)}
+ if(!u||authKit.auth.currentUser?.uid!==u.uid)throw Error('未登入');
+ familyUnsub?.();familyUnsub=null;cloudReady=false;secureRole=null;profiles={};closeParent();
+ const read=async path=>(await firebase.get(firebase.ref(firebase.db,path))).val();
+ try{
+  // The server only permits the approved Google parent to read this marker.
+  try{await read('familyAccess/parentMarker');if(u.emailVerified&&u.providerData.some(x=>x.providerId==='google.com'))secureRole={kind:'parent'};}catch{}
+  if(!secureRole)for(const p of Object.values(PLAYERS)){
+   try{if(await read('familyAccess/children/'+p.id)===u.uid){secureRole={kind:'child',id:p.id};break}}catch{}
+  }
+  if(!secureRole||authKit.auth.currentUser?.uid!==u.uid)throw Error('未獲家庭授權');
+  if(secureRole.kind==='parent')childMappings=(await read('familyAccess/children'))||{};
+  await subscribeFamilyPlayers(u.uid);
+  if(secureRole.kind==='parent')await openParent();
+ }catch(e){secureRole=null;cloudReady=false;throw e;}
+}
+async function childCredentials(pin){
+ if(!/^\d{4}$/.test(pin))throw Error('請輸入四位數密碼');
+ const hash=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),x=>x.toString(16).padStart(2,'0')).join('');
+ const tag=await hash('inkquest-child-id-v33:'+pin),pw=await hash('inkquest-child-password-v33:'+pin);
+ // These are application-internal Firebase account aliases, never real email addresses.
+ return {email:'role-'+tag.slice(0,40)+'@grammar-rpg.invalid',password:'Q!'+pw};
 }
 async function familyLogin(kind){
-  if(!SECURE_FAMILY||!authKit)return;
-  try{
-    if(kind==='parent')await authKit.signInWithPopup(authKit.auth,new authKit.GoogleAuthProvider());
-    else {await authKit.signInWithEmailAndPassword(authKit.auth,$('familyEmail').value.trim(),$('familyPassword').value);$('familyPassword').value=''}
-  }catch(e){$('connectionStatus').textContent='登入失敗，請核對帳號及設定。';console.warn(e)}
+ if(!authKit||authBusy||currentUser||parentBusy)return;authBusy=true;
+ try{
+  if(authKit.auth.currentUser)await clearFamilyAuth();
+  const res=await authKit.signInWithPopup(authKit.auth,new authKit.GoogleAuthProvider());
+  await handleFamilyAuth(res.user);
+  if(secureRole?.kind!=='parent')throw Error('非授權家長');
+ }catch(e){try{await clearFamilyAuth()}catch{};$('parentPanel').hidden=false;$('parentPinRow').hidden=true;$('parentStatus').textContent='家長登入未完成：'+(e?.code||e.message)+'。請確認使用授權的 Google 帳號。';}
+ finally{authBusy=false}
 }
-function closeParent(){parentUnlocked=false;$('parentPanel').hidden=true;$('parentControls').hidden=true;$('parentPinInput').value='';}
+async function provisionChild(id){
+ if(!parentUnlocked||!isVerifiedParent()||parentBusy||!Object.values(PLAYERS).some(u=>u.id===id))return;
+ const el=$('setupPin_'+id),pin=el.value.trim();el.value='';
+ if(!/^\d{4}$/.test(pin)){$('parentStatus').textContent='請輸入不同的四位數孩子密碼。';return;}
+ parentBusy=true;let created=null;const parentUid=authKit.auth.currentUser.uid;
+ try{
+  const meta=await readPinMeta();if(meta&&await pinHash(pin,meta.salt)===meta.hash)throw Error('孩子密碼不得與家長密碼相同');
+  if(childMappings[id]&&!confirm('確定更新此角色的登入密碼？不會清除遊戲資料。'))return;
+  if(!provisionAuth){const secondary=authKit.appModule.initializeApp(FIREBASE_CONFIG,'family-provision');provisionAuth=authKit.getAuth(secondary);await authKit.setPersistence(provisionAuth,authKit.inMemoryPersistence);}
+  const c=await childCredentials(pin);
+  created=(await authKit.createUserWithEmailAndPassword(provisionAuth,c.email,c.password)).user;
+  if(!parentUnlocked||!isVerifiedParent()||authKit.auth.currentUser?.uid!==parentUid)throw Error('家長驗證已失效');
+  // Readiness mapping only comes from the authorized parent; no child secret is stored here.
+  await firebase.set(firebase.ref(firebase.db,'familyAccess/children/'+id),created.uid);
+  childMappings[id]=created.uid;created=null;
+  $('parentStatus').textContent='已設定角色密碼，保留原有學習資料。';renderParent();
+ }catch(e){if(created)try{const saved=(await firebase.get(firebase.ref(firebase.db,'familyAccess/children/'+id))).val();if(saved!==created.uid)await authKit.deleteUser(created)}catch{};$('parentStatus').textContent=e.code==='auth/email-already-in-use'?'這組密碼已使用，請選擇另一組。':'設定未完成：'+(e.message||e.code);}
+ finally{if(provisionAuth?.currentUser)try{await authKit.signOut(provisionAuth)}catch{};parentBusy=false;}
+}
+async function activateFamily(){
+ if(!cloudMode||!parentUnlocked||!isVerifiedParent()||parentBusy||familyActive)return;
+ const ids=Object.values(PLAYERS).map(p=>p.id);
+ if(ids.some(id=>!childMappings[id])||new Set(ids.map(id=>childMappings[id])).size!==2){$('parentStatus').textContent='請先設定兩位孩子的不同密碼。';return;}
+ if(!confirm('啟用安全家庭模式？孩子仍然只輸入四位數密碼；舊版頁面請重新整理。會先備份完整存檔，不會重設任何資料。'))return;
+ parentBusy=true;
+ try{
+  const snap=await firebase.get(firebase.ref(firebase.db,'players'));
+  const backupId='migration_'+Date.now()+'_'+crypto.getRandomValues(new Uint32Array(1))[0];
+  await firebase.set(firebase.ref(firebase.db,'parentBackups/'+backupId),{when:new Date().toISOString(),players:snap.val()||{},reason:'安全家庭模式啟用前'});
+  const verifiedBackup=await firebase.get(firebase.ref(firebase.db,'parentBackups/'+backupId));if(!verifiedBackup.exists()||verifiedBackup.child('reason').val()!=='安全家庭模式啟用前')throw Error('備份確認失敗');
+  await firebase.set(firebase.ref(firebase.db,'familyAccess/migrationBackup'),backupId);
+  await firebase.set(firebase.ref(firebase.db,'familyAccess/active'),true);
+  $('parentStatus').textContent='已啟用安全家庭模式。重新整理後孩子只需輸入四位數密碼。';
+ }catch(e){$('parentStatus').textContent='啟用未完成，原登入仍可使用：'+e.message}finally{parentBusy=false}
+}
+function closeParent(){parentUnlocked=false;$('parentPanel').hidden=true;$('parentControls').hidden=true;$('parentPinInput').value='';for(const u of Object.values(PLAYERS))if($('setupPin_'+u.id))$('setupPin_'+u.id).value='';}
 async function pinHash(pin,salt){
   if(!globalThis.crypto?.subtle)throw Error('請在 HTTPS 網站或本機安全環境使用家長功能');
   const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);
@@ -993,7 +1060,7 @@ async function openParent(){
   closeParent();$('parentPanel').hidden=false;
   $('parentPinRow').hidden=true;
   if(cloudMode&&!SECURE_FAMILY){$('parentStatus').textContent='雲端家長歸零尚未啟用：請先完成 Firebase 家庭身分驗證與安全規則設定。原有孩子存檔及登入不變。';return}
-  if(!isVerifiedParent()){$('parentStatus').textContent='請先以授權的家長 Google 帳號登入。';return}
+  if(!isVerifiedParent()){$('parentStatus').textContent='請按登入區的「家長 Google 登入」。孩子仍直接輸入四位數密碼。';return}
   try{const meta=await readPinMeta();$('parentStatus').textContent=(cloudMode?'雲端家長模式。':'離線試玩：只會更動這台裝置的試玩存檔。')+(meta?' 請輸入家長密碼。':' 首次使用，請設定四位數家長密碼。');$('parentPinRow').hidden=false;$('parentPinInput').focus()}catch(e){$('parentStatus').textContent='家長設定讀取失敗：'+e.message}
 }
 async function unlockParent(){
@@ -1015,7 +1082,7 @@ async function unlockParent(){
     }
     if(!isVerifiedParent()||uid!==authKit?.auth.currentUser?.uid||$('parentPanel').hidden)return;
     parentFailures=0;parentUnlocked=true;$('parentPinRow').hidden=true;$('parentControls').hidden=false;
-    $('parentStatus').textContent=cloudMode?'家長已驗證。歸零前會備份。':'離線家長已解鎖：不會影響正式雲端存檔。';renderParent();
+    $('parentStatus').textContent=cloudMode?(familyActive?'家長已驗證。歸零前會備份。':'設定兩個孩子的密碼後，啟用安全模式。尚未變更存檔。'):'離線家長已解鎖：不會影響正式雲端存檔。';renderParent();
   }catch(e){$('parentStatus').textContent='無法解鎖：'+e.message}finally{parentBusy=false}
 }
 function resetProfile(user,old){
@@ -1026,16 +1093,24 @@ function resetProfile(user,old){
 }
 function renderParent(){
   if(!parentUnlocked||!isVerifiedParent())return;
+  $('parentSetup').hidden=!cloudMode;
+  $('parentResetActions').hidden=cloudMode&&!familyActive;
+  if(cloudMode){
+   for(const u of Object.values(PLAYERS)){$('setupStatus_'+u.id).textContent=childMappings[u.id]?'已設定':'尚未設定';$('setupSave_'+u.id).textContent=childMappings[u.id]?'更新密碼':'設定密碼';}
+   $('activateFamilyBtn').hidden=familyActive;
+   $('activateFamilyBtn').disabled=Object.values(PLAYERS).some(u=>!childMappings[u.id]);
+   $('familySetupNote').textContent=familyActive?'安全模式已啟用；孩子可在任何設備輸入密碼。':'設定兩個不同四位數密碼（建議換新密碼），再啟用。原角色與進度不變。';
+  }
   $('parentChildren').innerHTML=Object.values(PLAYERS).map(u=>{
     const p=copy(profiles[u.id]||createDefaultProfile(u.id,u.name)),a=adventure(p,u.id);
-    return '<article class="v3-panel"><h3>'+esc(u.name)+' · '+esc(V3_ROLES[u.id].name)+'</h3><p>Lv.'+vStats(p,u.id).lv+' · '+numText(p.score)+' 分 · '+numText(p.gold)+' 兩 · '+Object.keys(a.gear).length+' 件裝備 · '+Object.keys(a.pets).length+' 隻靈獸</p><button class="secondary" data-parent-reset="'+esc(u.id)+'">重設此角色</button></article>'
+    return '<article class="v3-panel"><h3>'+esc(u.name)+' · '+esc(V3_ROLES[u.id].name)+'</h3><p>Lv.'+vStats(p,u.id).lv+' · '+numText(p.score)+' 分 · '+numText(p.gold)+' 兩 · '+Object.keys(a.gear).length+' 件裝備 · '+Object.keys(a.pets).length+' 隻靈獸</p><button class="secondary" data-parent-reset="'+esc(u.id)+'" '+(cloudMode&&!familyActive?'disabled':'')+'>重設此角色</button></article>'
   }).join('');
 }
 function downloadParentBackup(data){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='英文學習遊戲_歸零前備份_'+TAIPEI_TODAY()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
 async function parentReset(key){
-  if(!parentUnlocked||!isVerifiedParent()||parentBusy||saving||inFlight)return;
+  if(!parentUnlocked||!isVerifiedParent()||parentBusy||saving||inFlight||(cloudMode&&!familyActive))return;
   const list=Object.values(PLAYERS).filter(u=>key==='all'||u.id===key);if(!list.length)return;
   if(!confirm('確定重設 '+list.map(u=>u.name).join('、')+'？學習紀錄、分數、銀兩、裝備、靈獸、建築、材料、首領與完成題目全部清除；保留帳號、職業與初始生命。歸零前將自動備份。'))return;
   parentBusy=true;$('parentStatus').textContent='備份及重設中…';
@@ -1075,8 +1150,9 @@ $('parentUnlockBtn').addEventListener('click',()=>void unlockParent());
 $('parentPinInput').addEventListener('keydown',e=>{if(e.key==='Enter')void unlockParent()});
 $('parentBackupBtn').addEventListener('click',()=>void parentBackup());
 $('familyParentLogin').addEventListener('click',()=>void familyLogin('parent'));
-$('familyChildLogin').addEventListener('click',()=>void familyLogin('child'));
-$('familySignOut').addEventListener('click',()=>{if(authKit&&!saving&&!inFlight&&!parentBusy){closeParent();void authKit.signOut(authKit.auth)}});
+$('activateFamilyBtn').addEventListener('click',()=>void activateFamily());
+for(const u of Object.values(PLAYERS))$('setupSave_'+u.id).addEventListener('click',()=>void provisionChild(u.id));
+$('familySignOut').addEventListener('click',()=>{if(authKit&&!saving&&!inFlight&&!parentBusy){closeParent();void clearFamilyAuth()}});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-parent-reset]');if(b&&!b.disabled)void parentReset(b.dataset.parentReset)});
 
 await initStorage();
