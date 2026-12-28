@@ -38,7 +38,7 @@ body.signed-in .leaderboard td:first-child{grid-column:1/-1;background:none;font
 body.signed-in .leaderboard td:nth-child(2):before{content:"境界"}
 body.signed-in .leaderboard td:nth-child(3):before{content:"積分"}
 body.signed-in .leaderboard td:nth-child(4):before{content:"紋銀"}
-body.signed-in .leaderboard td:nth-child(5):before{content:"城鎮"}
+body.signed-in .leaderboard td:nth-child(5):before{content:"城鎮升級"}
 body.signed-in .leaderboard td:nth-child(6):before{content:"已畢業"}
 body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 @media(max-width:950px){body.signed-in .leaderboard tbody{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
@@ -101,6 +101,38 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 .v3a13{background-position:33.33333% 100.00000%}
 .v3a14{background-position:66.66667% 100.00000%}
 .v3a15{background-position:100.00000% 100.00000%}
+
+/* v3.5: archive-like academy, same ink-and-paper visual language */
+.tabs .row{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tabs button{min-width:0;white-space:normal;padding:11px 5px}
+@media(max-width:750px){.tabs .row{grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;padding:10px 4px}}
+@media(max-width:430px){.tabs .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.academy-banner{background:linear-gradient(120deg,#214f48,#39746a);color:#fff8e6;border-radius:15px;padding:18px;margin-bottom:12px}
+.academy-banner h3{color:#fff8e6;font-weight:700;line-height:1.45;margin:0 0 7px;font-size:19px}
+.academy-banner p{margin:5px 0 12px;font-size:14px;line-height:1.65}
+.academy-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.academy-stats>div{border:1px solid #fff4ce42;background:#dbeacb17;border-radius:10px;padding:10px;min-width:0}
+.academy-stats small,.academy-stats strong{display:block}.academy-stats small{font-size:12px;color:#e0ecd7}.academy-stats strong{font-size:20px;margin-top:5px}
+.academy-days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.academy-days>div{background:#f2eee0;border:1px solid #dcd7c3;border-radius:10px;padding:10px 5px;text-align:center;min-width:0}.academy-days .academy-full{background:#e2efdd;border-color:#9cc3a5}.academy-days span,.academy-days small{display:block;margin-top:4px;font-size:12px}
+.academy-note{border-left:3px solid #bc9351;background:#f6edda;border-radius:9px;padding:12px;line-height:1.55;font-size:13px;margin:12px 0;color:#5f604d}.academy-note p{margin:5px 0}
+.academy-section{margin:20px 0}.academy-section>h3{font-size:18px;margin:0 0 10px}
+.academy-detail{background:#fffdf4;border:1px solid #d9e1d0;border-radius:12px;margin:9px 0;overflow:hidden}
+.academy-detail summary{cursor:pointer;padding:13px 12px;font-weight:800;color:#2a574d;line-height:1.55;overflow-wrap:anywhere;background:#edf1e4}
+.academy-detail summary .badge{white-space:normal}.academy-body{padding:12px;line-height:1.65;overflow-wrap:anywhere}.academy-body h3{margin:16px 0 7px}.academy-body h3:first-child{margin-top:0}
+.academy-item{padding:10px 0;border-top:1px solid #e7e6d7}.academy-item p{margin:6px 0}.academy-item strong{color:#28554b}
+.academy-en,.academy-example span{font-size:17px;font-weight:650;overflow-wrap:anywhere}.academy-example{background:#e6efdc;border-radius:7px;padding:7px 9px}.academy-example b{font-size:12px;color:#3a704e;margin-right:5px}.academy-wrong{background:#f5e1d7}.academy-wrong b{color:#95503f}.academy-voice button{min-height:42px}.academy-source{display:block;margin-top:5px;overflow-wrap:anywhere}
+@media(max-width:550px){.academy-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.academy-banner{padding:12px}.academy-days>div{padding:8px 2px}.academy-days small,.academy-days span{font-size:11px}.academy-body{padding:10px}.academy-detail summary{font-size:14px}.academy-en,.academy-example span{font-size:16px}}
+
+/* v3.6 weekend challenge: scoped, responsive and no new external assets */
+.wc-panel{border:1px solid #a7b6a0;border-radius:14px;padding:16px;background:#f8f7ec;overflow-wrap:anywhere}
+.wc-panel>h3{color:#28554b}.wc-panel>p{line-height:1.6}.wc-progress{background:#e7efde;border-radius:10px;padding:12px;margin:10px 0}
+.wc-progress small{display:block;line-height:1.5;margin-top:5px}.wc-question{background:#fffdf6;border:1px solid #d6dccd;border-radius:12px;padding:14px;margin-top:12px}
+.wc-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.wc-panel button{white-space:normal;overflow-wrap:anywhere;min-width:0;margin:4px 2px;min-height:42px}
+.wc-options button{margin:0;text-align:left}.wc-question input{width:100%;max-width:100%;box-sizing:border-box;margin:8px 0}.wc-question label{display:block;margin-top:12px}
+.wc-panel .listen-panel small{display:block}.wc-result h3{margin-top:15px}
+@media(max-width:550px){.wc-panel{padding:10px}.wc-question{padding:10px}.wc-options{grid-template-columns:1fr}}
 </style>
 <style>[hidden]{display:none!important}
 .journey-preview{margin:12px 0;border:1px solid #c7d8c8;background:linear-gradient(120deg,#eaf3e9,#fffaf0);border-radius:14px;padding:12px 16px}.journey-preview-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.journey-preview-inner>div{display:grid;gap:2px}.journey-preview-inner strong{font-size:1.1rem;color:#184b49}.journey-preview-inner small,.journey-preview-inner span{color:#526d60;font-size:.84rem}.journey-banner{display:grid;grid-template-columns:minmax(130px,230px) 1fr;align-items:center;gap:18px;padding:16px;border:1px solid #c7d8c8;border-radius:16px;background:#f4f7ed}.journey-banner .v3-land{min-height:140px;border-radius:10px}.journey-banner h3{margin:0 0 7px;color:#184b49}.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:10px 0 16px}.stance-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.journey-card{border:1px solid #d6dcd0;border-radius:13px;background:#fffefa;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}.journey-card h3{font-size:1.05rem;margin:0;color:#254b40}.journey-card p{margin:0;line-height:1.6;font-size:.94rem}.journey-card small{color:#64766e;line-height:1.4}.journey-label{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;color:#526d60}.journey-goal{font-weight:600}.journey-reward{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;font-size:.78rem;color:#68562d}.journey-done{background:#edf4e8;border-color:#b4d0ad}.journey-ready{border-color:#c3a760;box-shadow:0 2px 9px #bba66b40}.journey-selected{border:2px solid #40866a;background:#eaf6ec}.journey-locked{background:#efeee7;color:#68746e}.journey-chapter{margin:10px 0;padding:11px;background:#f6f4ea;border-radius:10px;border:1px solid #e0dfd4}.journey-chapter summary{cursor:pointer;font-weight:700;color:#315e50}.journey-chapter summary span{float:right;font-size:.85rem;color:#6f786a}.journey-region h3{color:#315e50;margin:14px 0 5px}.journey-choices{display:flex;flex-direction:column;gap:6px}.journey-choices button{text-align:left;white-space:normal}.journey-clue{background:#f4f1e5;padding:8px 10px;border-radius:8px}.journey-notice:not(:empty){background:#f5ebca;border-radius:8px;padding:10px;margin:8px 0;color:#54431e}.listen-panel{padding:12px;background:#eaf2ee;border-radius:12px;margin:10px 0}.listen-panel small{display:block;margin-top:6px;color:#526d60}.journey-stance{font-size:.85rem;color:#446b60;margin:6px 0}.journal-title{font-weight:700}.order-zone{border:1px dashed #93b5a0;border-radius:10px;padding:10px;min-height:54px;margin:8px 0;background:#f1f6ef;display:flex;gap:7px;flex-wrap:wrap;align-items:center}.order-pool{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.order-pool button,.order-zone button{width:auto;min-width:35px}.order-zone button{background:#246a58;color:white}.skill-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.skill-summary>div{border:1px solid #d7dfd4;border-radius:10px;padding:10px;flex:1 1 130px;background:#fcfdf7}.skill-summary small{display:block}
@@ -108,7 +140,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 山海志 v3.4</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -120,7 +152,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 
       <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="輸入 4 位數密碼" />
       <button id="loginBtn">開始冒險</button>
-      <div class="login-note">原版密碼登入；離線版可直接選擇下方角色。</div><div class="quick-login" id="quickLogin"><button class="secondary" data-local-player="ha_qiu_you">哈秋祐 · 試玩</button><button class="secondary" data-local-player="dong_dong_fei_long">咚咚肥龍 · 試玩</button></div>
+      <div class="login-note">原版密碼登入；離線版可直接選擇下方角色。</div><div class="quick-login" id="quickLogin"><button class="secondary" data-local-player="ha_qiu_you">哈秋祐 · 試玩</button><button class="secondary" data-local-player="dong_dong_fei_long">咚咚肥恩 · 試玩</button></div>
     </div>
     <div id="playerBar" class="row" style="display:none; justify-content:space-between;">
       <div>
@@ -132,13 +164,14 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
         <span class="badge revenge" id="pRev">待復仇 0</span><span class="badge subject" id="pDaily">每日進度</span>
       </div>
       <button class="secondary" id="logoutBtn">切換角色</button>
+      <div class="row" id="courseBar" style="width:100%;margin-top:8px"><label for="courseSelect"><strong>修行教材</strong></label><select id="courseSelect" aria-label="選擇教材"></select><span class="muted" id="courseProgress"></span></div>
     </div>
   </div>
 
   <div class="card leaderboard">
-    <div class="section-heading"><div><h2>俠客雙榜</h2><p class="muted">兩位冒險者的修行進度</p></div><span class="rank-emblem">🏆</span></div>
+    <div class="section-heading"><div><h2>俠客雙榜</h2><p class="muted" id="leaderSyncStatus">等待同步</p><button class="secondary" id="syncPlayersBtn" type="button" hidden>重新同步</button></div><span class="rank-emblem">🏆</span></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>俠客</th><th>境界</th><th>積分</th><th>紋銀</th><th>城鎮</th><th>已畢業</th><th>待復仇</th></tr></thead>
+      <thead><tr><th>俠客</th><th>境界</th><th>積分</th><th>紋銀</th><th>城鎮升級</th><th>已畢業</th><th>待復仇</th></tr></thead>
       <tbody id="leaderboardBody"></tbody>
     </table></div>
   </div>
@@ -158,11 +191,11 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 
   <div id="mainTabs" class="card tabs" style="display:none;">
     <div class="row">
-      <button data-tab="battle" class="active">出征</button><button data-tab="journal" class="secondary">山海志</button>
+      <button data-tab="battle" class="active">出征</button><button data-tab="academy" class="secondary">週末書院</button><button data-tab="journal" class="secondary">山海志</button>
       <button data-tab="map" class="secondary">世界</button><button data-tab="monsters" class="secondary">異獸</button>
       <button data-tab="gear" class="secondary">裝備</button>
       <button data-tab="town" class="secondary">城鎮</button>
-      <button data-tab="pets" class="secondary">靈獸</button><button data-tab="shop" class="secondary">商店</button><button data-tab="raid" class="secondary">雙俠首領</button><button data-tab="achievements" class="secondary">里程碑</button><button data-tab="report" class="secondary">學習報告</button>
+      <button data-tab="pets" class="secondary">靈獸</button><button data-tab="shop" class="secondary">商店</button><button data-tab="raid" class="secondary">雙俠首領</button><button data-tab="achievements" class="secondary">里程碑</button><button data-tab="report" class="secondary">學習報告</button><button data-tab="guide" class="secondary">使用說明</button>
     </div>
   </div>
 
@@ -191,6 +224,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     </div>
   </div>
 
+  <div class="card" id="tab-academy" style="display:none;"><h2>週末書院 <small id="academyCourse" class="muted"></small></h2><div id="academyContent"></div></div>
   <div class="card" id="tab-journal" style="display:none;">
     <h2>山海志</h2><div id="journeySummary"></div>
     <h3>英語修習圖鑑</h3><p class="muted">六種能力各自累積初次有效練習；能力徽章不影響金錢或戰鬥，沒有連續登入要求。</p><div id="skillAlbum" class="journey-grid stance-grid"></div><h3>修行流派</h3><p class="muted">兩個角色有不同流派名稱，各有利弊。正式任務完成後可免費更換。</p><div id="stanceContent" class="journey-grid stance-grid"></div>
@@ -222,6 +256,28 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
   <div class="card" id="tab-raid" style="display:none;"><h2>雙俠共同首領</h2><div id="raidContent"></div></div>
   <div class="card" id="tab-achievements" style="display:none;"><h2>山海里程碑</h2><p class="muted">深度養成與一次性挑戰。</p><div id="achievementContent" class="grid-2"></div></div>
   <div class="card" id="tab-report" style="display:none;"><h2>家長學習報告</h2><div id="reportContent"></div></div>
+  <div class="card" id="tab-guide" style="display:none;">
+  <div class="academy-banner"><h2>墨韻奇譚・英語冒險手冊</h2><p>今天的目標不是打最多怪，而是學會一點新英文。答錯沒有關係，知道為什麼錯就是進步。</p><p id="guideCourseNote" class="muted"></p><button class="gold" data-act="guide_finish">看完說明，開始冒險</button></div>
+  <div class="academy-section"><h3>每天的六個步驟</h3>
+   <div class="grid-2">
+    <article class="v3-panel"><h3>1｜選擇教材</h3><p>哈秋祐可選《大家說英語》和《空中英語教室》；咚咚肥恩只用《大家說英語》。在角色上方切換教材。先看當天課本，試著讀出重點句子。</p></article>
+    <article class="v3-panel"><h3>2｜挑戰今日十題</h3><p>按「出征」→「今日十題」。看清楚每個英文句子才選答案。兩套教材各自記錄進度，每人每天前十道正式題可以戰鬥，其後仍能學習及記錄錯題。</p></article>
+    <article class="v3-panel"><h3>3｜訂正錯題</h3><p>讀完正解及解析。可以選「純練習」再試；「錯題修行」會在到期後出現不同句子。重作不會重複發放獎勵。</p></article>
+    <article class="v3-panel"><h3>4｜選一種能力練習</h3><p>單字、拼字、閱讀、聽力、句子重組或聽寫，每次挑一種即可。聽力使用裝置免費英文語音；若沒有聲音，可以改做其他練習。</p></article>
+    <article class="v3-panel"><h3>5｜冒險與養成</h3><p>使用普通攻擊、破甲、守禦、靈術來打倒異獸；取得的素材可鍛造裝備、建設城鎮或培養靈獸。氣血不足就回家休養，打不完的怪物下次接續。</p></article>
+    <article class="v3-panel"><h3>6｜查看學習報告</h3><p>看看各教材首答、錯題與文法弱項。今天完成就可以休息，不必一直刷題或追求滿分。</p></article>
+   </div>
+  </div>
+  <div class="academy-section"><h3>打怪與合作的小技巧</h3><div class="grid-2">
+    <article class="v3-panel"><h3>破甲、守禦、靈術</h3><p>遇到有護甲的怪物先破甲；異獸蓄力時可以守禦減少受擊；墨氣充足時使用靈術。答對才能有效進攻。</p></article>
+    <article class="v3-panel"><h3>兄妹協力首領</h3><p>兩人使用自己的教材與帳號，分別累積戰果，不需要同時上線，也不要代答。兩人都參與才能合力完成。</p></article>
+    <article class="v3-panel"><h3>週末書院</h3><p>台灣週六、週日開放。複習本週教材重點、單字、句型、例句和個人錯題，可免費朗讀與跟讀。</p></article>
+    <article class="v3-panel"><h3>沒有今天的題目？</h3><p>先確認教材與日期。若課本照片尚未上傳，練習過去已解鎖題目；缺課不用補造，也不因沒有題目被扣分。</p></article>
+  </div></div>
+  <div class="academy-section"><h3>一週學習節奏</h3><div class="table-wrap"><table><thead><tr><th>星期</th><th>學習與冒險</th></tr></thead><tbody><tr><td>一</td><td>今日十題、單字</td></tr><tr><td>二</td><td>今日十題、句子重組</td></tr><tr><td>三</td><td>今日十題、聽力與跟讀</td></tr><tr><td>四</td><td>今日十題、閱讀</td></tr><tr><td>五</td><td>今日十題、聽寫</td></tr><tr><td>六</td><td>週末書院與錯題複習</td></tr><tr><td>日</td><td>兄妹協力首領與本週回顧</td></tr></tbody></table></div></div>
+  <button class="gold" data-act="guide_finish">看完說明，開始冒險</button>
+</div>
+
   </main><footer>墨韻奇譚 · 英文學習冒險</footer>
   <script type="module">
 
@@ -235,7 +291,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       appId: "1:698534758191:web:6d3fe15019e468a5f343da"
     };
 
-    const PLAYERS = {"53a84d2f072cac8e35e08453dbb23114f2fbbbfff37a0c94cda39dfa1c0ec54f": {"id": "ha_qiu_you", "name": "哈秋祐"}, "b1967c5b80436bb3e6a0f8d4cf4f6d750104584e54d4d3ca9df8e7e71ce985c0": {"id": "dong_dong_fei_long", "name": "咚咚肥龍"}};
+    const PLAYERS = {"53a84d2f072cac8e35e08453dbb23114f2fbbbfff37a0c94cda39dfa1c0ec54f": {"id": "ha_qiu_you", "name": "哈秋祐"}, "b1967c5b80436bb3e6a0f8d4cf4f6d750104584e54d4d3ca9df8e7e71ce985c0": {"id": "dong_dong_fei_long", "name": "咚咚肥恩"}};
 
     const MONSTERS = {
       slime:  { id: "slime",  name: "青嵐墨團", tier: "初階・寒水", atkMult: 0.90, hpPerQ: 24, goldBase: 14, desc: "山澗凝墨初靈，招式平穩。" },
@@ -280,7 +336,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     let fullBank = null, bankDescription = "", releaseDate = "", lastBankRefresh = 0, loadingBank = false;
     const isCalendarId = id=>/^\d{4}-\d{2}-\d{2}$/.test(id||"");
     const LOCAL_KEY = "ink-quest-local-v2";
-    let firebase = null, cloudReady = false;
+    let firebase = null, cloudReady = false, familyConnected=null, lastPlayersSync=0;
     // Set true ONLY after Firebase Authentication and the provided secure rules are installed and tested.
     const SECURE_FAMILY = true;
     let familyActive=false,authBusy=false,childMappings={},provisionAuth=null;
@@ -300,6 +356,11 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
         const [a,d] = await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")]);
         const app=a.initializeApp(FIREBASE_CONFIG),db=d.getDatabase(app);
         firebase={...d,db};
+        d.onValue(d.ref(db,".info/connected"),s=>{
+          familyConnected=s.val()===true;
+          if(!familyConnected){cloudReady=false;closeParent();$('connectionStatus').textContent='雲端連線中斷';renderAll();}
+          else if(secureRole||!familyActive)void refreshFamilyPlayers().catch(()=>{});
+        });
         const k=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
         authKit={...k,auth:k.getAuth(app),appModule:a};
         await k.setPersistence(authKit.auth,k.inMemoryPersistence);
@@ -383,6 +444,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       const raw = JSON.parse(JSON.stringify(profiles[id] || {}));
       const merged = {
         ...base, ...raw,
+        name: id==='dong_dong_fei_long'?'咚咚肥恩':(raw.name||name),
         equipped: { ...base.equipped, ...(raw.equipped || {}) },
         refine: raw.refine || {},
         inventory: { ...base.inventory, ...(raw.inventory || {}) },
@@ -403,23 +465,60 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     }
 
     const DEMO_BANK = {"days": [{"id": "demo-1", "title": "Day 1 · 現在簡單式", "questions": [{"id": "demo-1-1", "subject": "English", "grammar": "現在簡單式", "prompt": "She ___ breakfast every day.", "options": ["eat", "eats", "eating", "ate"], "answer": "eats", "explanation": "第三人稱單數現在簡單式動詞通常加 -s。", "hint": "主詞 She 是第三人稱單數。", "twin": {"prompt": "He ___ to school every morning.", "options": ["walk", "walks", "walking", "walked"], "answer": "walks"}}, {"id": "demo-1-2", "subject": "English", "grammar": "現在簡單式", "prompt": "They ___ basketball after school.", "options": ["play", "plays", "playing", "played"], "answer": "play", "explanation": "複數主詞 They 搭配原形動詞。", "hint": "They 是複數主詞。", "twin": {"prompt": "We ___ books every night.", "options": ["read", "reads", "reading", "readed"], "answer": "read"}}, {"id": "demo-1-3", "subject": "English", "grammar": "現在簡單式", "prompt": "My dog ___ very fast.", "options": ["run", "runs", "running", "ran"], "answer": "runs", "explanation": "單數主詞 My dog 搭配 runs。", "hint": "注意主詞是單數。", "twin": {"prompt": "The cat ___ milk.", "options": ["like", "likes", "liking", "liked"], "answer": "likes"}}, {"id": "demo-1-4", "subject": "English", "grammar": "現在簡單式", "prompt": "I ___ English on Mondays.", "options": ["study", "studies", "studying", "studied"], "answer": "study", "explanation": "I 搭配原形動詞 study。", "hint": "I 不加 -s。", "twin": {"prompt": "I ___ water in the morning.", "options": ["drink", "drinks", "drinking", "drank"], "answer": "drink"}}, {"id": "demo-1-5", "subject": "English", "grammar": "現在簡單式", "prompt": "Ben ___ not like rain.", "options": ["do", "does", "is", "are"], "answer": "does", "explanation": "第三人稱單數用 does not。", "hint": "Ben = he。", "twin": {"prompt": "Amy ___ not eat fish.", "options": ["do", "does", "is", "are"], "answer": "does"}}]}, {"id": "demo-2", "title": "Day 2 · 現在進行式", "questions": [{"id": "demo-2-1", "subject": "English", "grammar": "現在進行式", "prompt": "Look! The birds ___ singing.", "options": ["is", "are", "am", "be"], "answer": "are", "explanation": "複數主詞 birds 使用 are。", "hint": "birds 不只一隻。", "twin": {"prompt": "The children ___ running.", "options": ["is", "are", "am", "be"], "answer": "are"}}, {"id": "demo-2-2", "subject": "English", "grammar": "現在進行式", "prompt": "I am ___ a book now.", "options": ["read", "reads", "reading", "readed"], "answer": "reading", "explanation": "現在進行式：be + V-ing。", "hint": "now 表示正在做。", "twin": {"prompt": "I am ___ dinner now.", "options": ["eat", "eats", "eating", "ate"], "answer": "eating"}}, {"id": "demo-2-3", "subject": "English", "grammar": "現在進行式", "prompt": "She ___ drawing a dragon.", "options": ["am", "are", "is", "be"], "answer": "is", "explanation": "She 搭配 is。", "hint": "She 是單數。", "twin": {"prompt": "He ___ swimming.", "options": ["am", "are", "is", "be"], "answer": "is"}}, {"id": "demo-2-4", "subject": "English", "grammar": "現在進行式", "prompt": "We are ___ English together.", "options": ["learn", "learns", "learning", "learned"], "answer": "learning", "explanation": "are 後接 V-ing 表示正在進行。", "hint": "找 -ing 動詞。", "twin": {"prompt": "They are ___ a song.", "options": ["sing", "sings", "singing", "sang"], "answer": "singing"}}, {"id": "demo-2-5", "subject": "English", "grammar": "現在進行式", "prompt": "Listen! Someone is ___ at the door.", "options": ["knock", "knocks", "knocking", "knocked"], "answer": "knocking", "explanation": "is + knocking 是現在進行式。", "hint": "Listen 暗示正在發生。", "twin": {"prompt": "Look! It is ___ outside.", "options": ["rain", "rains", "raining", "rained"], "answer": "raining"}}]}, {"id": "demo-3", "title": "Day 3 · 過去簡單式", "questions": [{"id": "demo-3-1", "subject": "English", "grammar": "過去簡單式", "prompt": "Yesterday, I ___ to the park.", "options": ["go", "goes", "went", "going"], "answer": "went", "explanation": "go 的過去式是 went。", "hint": "Yesterday 表示過去。", "twin": {"prompt": "Last week, we ___ to the zoo.", "options": ["go", "went", "goes", "going"], "answer": "went"}}, {"id": "demo-3-2", "subject": "English", "grammar": "過去簡單式", "prompt": "She ___ a movie last night.", "options": ["watch", "watches", "watched", "watching"], "answer": "watched", "explanation": "規則動詞 watch 的過去式為 watched。", "hint": "last night 是過去。", "twin": {"prompt": "He ___ his room yesterday.", "options": ["clean", "cleans", "cleaned", "cleaning"], "answer": "cleaned"}}, {"id": "demo-3-3", "subject": "English", "grammar": "過去簡單式", "prompt": "They ___ pizza yesterday.", "options": ["eat", "eats", "ate", "eating"], "answer": "ate", "explanation": "eat 的過去式是 ate。", "hint": "注意不規則過去式。", "twin": {"prompt": "I ___ an apple this morning.", "options": ["eat", "ate", "eats", "eating"], "answer": "ate"}}, {"id": "demo-3-4", "subject": "English", "grammar": "過去簡單式", "prompt": "We ___ happy after the game.", "options": ["was", "were", "are", "is"], "answer": "were", "explanation": "We 的 be 動詞過去式使用 were。", "hint": "We 是複數。", "twin": {"prompt": "They ___ at home yesterday.", "options": ["was", "were", "are", "is"], "answer": "were"}}, {"id": "demo-3-5", "subject": "English", "grammar": "過去簡單式", "prompt": "He ___ not finish the homework yesterday.", "options": ["do", "does", "did", "is"], "answer": "did", "explanation": "過去式否定用 did not + 原形動詞。", "hint": "yesterday 代表過去。", "twin": {"prompt": "She ___ not play tennis last week.", "options": ["do", "does", "did", "is"], "answer": "did"}}]}]};
+    const COURSE_NAMES={lets_talk:"大家說英語",studio:"空中英語教室"};
+    const COURSE_ROLES={ha_qiu_you:["lets_talk","studio"],dong_dong_fei_long:["lets_talk"]};
+    let activeCourse="lets_talk";
+    const allowedCourses=(id=currentUser?.id)=>COURSE_ROLES[id]||["lets_talk"];
+    const courseDataset=(data,key)=>key==="studio"?{...(data?.tracks?.studio||{days:[]}),course:"studio"}:{days:data?.days||[],weeks:data?.weeks||{},course:"lets_talk"};
+    const courseTitle=()=>COURSE_NAMES[activeCourse];
+    function courseSummary(p,key,date=TAIPEI_TODAY()){
+      const d=courseDataset(fullBank,key).days.find(d=>d.id===date),rec=p.dailyProgress?.[date]?.answers||{};
+      return {total:d?.questions.length||0,done:d?.questions.filter(q=>rec[q.id]).length||0,correct:d?.questions.filter(q=>rec[q.id]?.firstCorrect).length||0};
+    }
+    function courseChanged(key){
+      if(!currentUser||saving||inFlight||!allowedCourses().includes(key)){if($("courseSelect"))$("courseSelect").value=activeCourse;return false;}
+      if(key===activeCourse)return true;
+      stopSpeech();activeCourse=key;currentItem=null;queue=[];practiceRun=null;blockedMode=null;feedback="";
+      if(fullBank)setBank(fullBank,bankDescription,false);
+      renderAll();return true;
+    }
+    function renderCourseBar(p){
+      const select=$("courseSelect"),keys=allowedCourses();
+      select.innerHTML=keys.map(k=>'<option value="'+k+'">'+COURSE_NAMES[k]+'</option>').join("");
+      select.value=activeCourse;select.disabled=keys.length<2||saving||inFlight;
+      $("courseProgress").textContent=keys.map(k=>{const x=courseSummary(p,k);return COURSE_NAMES[k]+" "+(x.total?x.done+"/"+x.total:"尚無今日題庫");}).join(" · ")+" · 每人每日前 10 道正式題有戰鬥獎勵，之後仍可記錄學習。";
+    }
+    document.getElementById("courseSelect").addEventListener("change",()=>courseChanged($("courseSelect").value));
     function validBank(data) {
+      if(cloudMode&&data?.test_only===true)return false;
       const seen=new Set();
-      return !!(data && Array.isArray(data.days) && data.days.length && data.days.every(d=>typeof d.id==="string" && !/[.#$\[\]\/]/.test(d.id) && Array.isArray(d.questions) && d.questions.length && d.questions.every(q=>{
-        if(typeof q.id!=="string" || /[.#$\[\]\/]/.test(q.id) || seen.has(q.id))return false;
-        seen.add(q.id);
-        return typeof q.prompt==="string" && Array.isArray(q.options) && q.options.length>=2 && q.options.every(o=>typeof o==="string") && q.options.includes(q.answer) && (!q.twin || (typeof q.twin.prompt==="string" && Array.isArray(q.twin.options) && q.twin.options.length>=2 && q.twin.options.every(o=>typeof o==="string") && q.twin.options.includes(q.twin.answer)));
-      })));
+      function datasetValid(ds,advanced=false){
+        if(!ds||!Array.isArray(ds.days)||(!advanced&&!ds.days.length))return false;
+        const dates=new Set();
+        return ds.days.every(d=>{
+          if(typeof d.id!=="string"||/[.#$\[\]\/]/.test(d.id)||dates.has(d.id)||!Array.isArray(d.questions)||!d.questions.length||(advanced&&(!isCalendarId(d.id)||d.questions.length!==10)))return false;
+          dates.add(d.id);
+          return d.questions.every(q=>{
+            if(typeof q.id!=="string"||/[.#$\[\]\/]/.test(q.id)||seen.has(q.id)||(advanced&&!/^studio-\d{8}-q\d{2}$/.test(q.id)))return false;
+            if(advanced&&!q.id.startsWith("studio-"+d.id.replaceAll("-","")+"-"))return false;
+            seen.add(q.id);
+            return typeof q.prompt==="string"&&Array.isArray(q.options)&&q.options.length>=2&&q.options.every(o=>typeof o==="string")&&q.options.includes(q.answer)&&(!q.twin||(typeof q.twin.prompt==="string"&&Array.isArray(q.twin.options)&&q.twin.options.length>=2&&q.twin.options.every(o=>typeof o==="string")&&q.twin.options.includes(q.twin.answer)));
+          });
+        });
+      }
+      return datasetValid(data)&&(!data.tracks?.studio||datasetValid(data.tracks.studio,true));
     }
     function setBank(data,label, preserve = false) {
       fullBank=data;bankDescription=label;
+      if(!allowedCourses().includes(activeCourse))activeCourse="lets_talk";
+      const dataset=courseDataset(data,activeCourse);
       const today=TAIPEI_TODAY();releaseDate=today;
       // Upcoming dated lessons are excluded from every game mode until Taiwan's calendar date arrives.
-      const visible=data.days.filter(d=>isCalendarId(d.id)?d.id<=today:!cloudMode);
-      const future=data.days.filter(d=>isCalendarId(d.id)&&d.id>today).length;
+      const visible=dataset.days.filter(d=>isCalendarId(d.id)?d.id<=today:!cloudMode);
+      const future=dataset.days.filter(d=>isCalendarId(d.id)&&d.id>today).length;
       const sel=document.getElementById("daySelect");
       const previous=bank.days?.[Number(sel.value)]?.id;
-      bank={...data,days:visible};
+      bank={days:visible,weeks:academyReleasedWeeks(dataset,today),course:activeCourse};
       sel.innerHTML=visible.map((d,i)=>`<option value="${i}">${esc(d.title||d.id)} · ${d.questions.length} 題</option>`).join("");
       if(!visible.length)sel.innerHTML='<option value="">今日尚無可用題庫</option>';
       const todayIndex=visible.findIndex(d=>d.id===today);
@@ -428,11 +527,12 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       sel.selectedIndex=preserve&&prevIndex>=0?prevIndex:todayIndex>=0?todayIndex:(dated[0]?.i??0);
       const count=visible.reduce((n,d)=>n+d.questions.length,0);
       const todayCount=todayIndex>=0?visible[todayIndex].questions.length:0;
-      const status=cloudMode?`台灣日期 ${today} · 今日 ${todayCount} 題 · 可練習 ${visible.length} 天${future?" · "+future+" 天待解鎖":""}`:label;
+      const status=courseTitle()+" · "+(cloudMode?`台灣日期 ${today} · 今日 ${todayCount} 題 · 可練習 ${visible.length} 天${future?" · "+future+" 天待解鎖":""}`:label)+(activeCourse==="studio"&&!visible.length?" · 等待空中英語教室教材照片":"");
       document.getElementById("bankLabel").textContent=status;
       ["startDayBtn","startBossBtn","startRevengeBtn"].forEach(id=>document.getElementById(id).disabled=!visible.length);
       renderPlayerBar();
       if(currentUser&&activeTab==="battle"&&!inFlight)renderBattle();
+      if(currentUser&&activeTab==="academy"&&!inFlight){stopSpeech();renderAcademy();}
     }
     document.getElementById("daySelect").addEventListener("change",renderPlayerBar);
     async function loadQuestions({preserve=false,quiet=false}={}) {
@@ -455,11 +555,11 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     }
     function refreshReleasedLessons(){
       const today=TAIPEI_TODAY();
-      if(fullBank&&today!==releaseDate){setBank(fullBank,bankDescription,!!currentItem);if(cloudMode)void loadQuestions({preserve:!!currentItem,quiet:true});}
+      if(fullBank&&today!==releaseDate){stopSpeech();setBank(fullBank,bankDescription,!!currentItem);if(cloudMode)void loadQuestions({preserve:!!currentItem,quiet:true});}
     }
     // Midnight rollover and returning to a suspended device use the same Taiwan-date release gate.
+    setInterval(refreshReleasedLessons,30000);
     if(cloudMode){
-      setInterval(refreshReleasedLessons,30000);
       document.addEventListener("visibilitychange",()=>{
         if(document.visibilityState==="visible"){
           refreshReleasedLessons();
@@ -471,7 +571,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       try { const data=JSON.parse(await e.target.files[0].text()); if(!validBank(data))throw Error("題庫格式不符");setBank(data,"已匯入自訂題庫");currentItem=null;queue=[];feedback="題庫已匯入，選擇日期開始任務！";renderBattle(); }
       catch(err){alert("無法匯入："+err.message)}
     });
-    async function saveProfile(p) {
+    async function saveProfile(p,{strictLocal=false}={}) {
       if(!currentUser)throw new Error("請先登入");
       if(saving)throw new Error("前一筆存檔尚未完成");
       const playerId=currentUser.id;
@@ -486,11 +586,11 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
             return next;
           },{applyLocally:false});
           if(!result.committed){
-            if(result.snapshot.exists())profiles[playerId]=result.snapshot.val();
+            if(result.snapshot.exists())applyPlayersSnapshot({...profiles,[playerId]:result.snapshot.val()});
             throw Error("另一台裝置已更新角色，已同步最新紀錄，請重新確認。");
           }
-          profiles[playerId]=result.snapshot.val();
-        } else {p._rev=Number(p._rev||0)+1;profiles[playerId]=p;commitLocal();}
+          applyPlayersSnapshot({...profiles,[playerId]:result.snapshot.val()});
+        } else {p._rev=Number(p._rev||0)+1;if(strictLocal){const next={...profiles,[playerId]:p};localStorage.setItem(LOCAL_KEY,JSON.stringify(next));profiles=next;}else{profiles[playerId]=p;commitLocal();}}
         renderAll();
       } finally {saving=false;renderPlayerBar();}
     }
@@ -666,6 +766,9 @@ function findItem(ref){const d=bank.days.find(x=>x.id===ref.day),q=d?.questions.
 const questionKey=it=>it.q.id+'_'+it.ref.variant;
 const MODE_NAMES={daily:'今日十題',review:'探索複習',revenge:'錯題修行',raid:'協力首領',spell:'拼字訓練',vocab:'單字挑戰',reading:'閱讀挑戰',listening:'聽力挑戰',order:'句子重組',dictation:'英文聽寫'};
 const isBattleMode=m=>['daily','review','raid'].includes(m);
+const DAILY_BATTLE_CAP=10;
+const dailyBattleAvailable=p=>Object.keys(p.dailyProgress?.[TAIPEI_TODAY()]?.answers||{}).length<DAILY_BATTLE_CAP;
+const isRewardBattle=(mode,p)=>isBattleMode(mode)&&(mode!=='daily'||dailyBattleAvailable(p));
 const isExtraBattle=m=>m==='review'||m==='raid';
 const selectedLesson=()=>bank.days[Number($('daySelect').value)];
 const officialLesson=()=>cloudMode?bank.days.find(d=>d.id===TAIPEI_TODAY()):selectedLesson();
@@ -683,7 +786,7 @@ function attemptLedger(p){
   // is evidence that the extra variant was already used. Err conservatively, not in favor of extra rewards.
   const later=Number(rev.unlockAt||0)-DAY_MS>Number(original?.lastAt||0)+1000;
   if(!original||rev.streak>0||later){
-   const q=bank.days.flatMap(d=>d.questions).find(q=>q.id===id),variant=q&&!q.twin?'base':'twin';
+   const q=[...courseDataset(fullBank,'lets_talk').days,...courseDataset(fullBank,'studio').days].flatMap(d=>d.questions).find(q=>q.id===id),variant=q&&!q.twin?'base':'twin';
    ledger[id+'_'+variant]=ledger[id+'_'+variant]||true;
   }
  }
@@ -738,7 +841,7 @@ function logAnswer(p,it,mode,correct,skill){
  const a=adventure(p),ledger=attemptLedger(p);
  // Never modify the profile or fight state when a previously attempted question is submitted.
  if(!canAttempt(p,it,mode,ledger))return {blocked:true,text:'此題已完成或正式戰鬥資格已用完。請使用純練習。',damage:0,taken:0,broken:0,won:false,battle:false};
- const battle=isBattleMode(mode),daily=mode==='daily',extra=isExtraBattle(mode);
+ const battle=isRewardBattle(mode,p),daily=mode==='daily',extra=isExtraBattle(mode);
  if(battle&&a.health<=0)return {blocked:true,text:'請先回城休養，再接續尚未作答的正式題目。',damage:0,taken:0,broken:0,won:false,battle:false};
  const dr=dayRecord(a),key=questionKey(it),earnKey=daily?it.q.id+'_daily':key;
  // Lock on the first submission even when wrong, with global question identity shared across battle modes.
@@ -746,12 +849,12 @@ function logAnswer(p,it,mode,correct,skill){
  if(daily){
   const rec=p.dailyProgress[it.d.id]||(p.dailyProgress[it.d.id]={attempts:0,correct:0,answers:{}});
   rec.answers||={};
-  rec.answers[it.q.id]={firstCorrect:correct,attempts:1,correct:correct?1:0,lastAt:Date.now()};
+  rec.answers[it.q.id]={firstCorrect:correct,attempts:1,correct:correct?1:0,lastAt:Date.now(),course:activeCourse};
   rec.attempts=(rec.attempts||0)+1;rec.correct=(rec.correct||0)+(correct?1:0);rec.updatedAt=Date.now();
  }
  dr.attempts++;dr.correct+=correct?1:0;const skillRec=dr.skills[mode]||(dr.skills[mode]={attempts:0,correct:0});skillRec.attempts++;skillRec.correct+=correct?1:0;
  const grammar=String(it.q.grammar||'其他文法').replace(/[.#$\[\]\/]/g,'_').slice(0,80),g=dr.study[grammar]||(dr.study[grammar]={attempts:0,correct:0});g.attempts++;g.correct+=correct?1:0;
- if(!correct&&(battle||mode==='revenge')&&!p.mastered[it.q.id])p.revenge[it.q.id]={...(p.revenge[it.q.id]||{}),streak:0,unlockAt:Date.now()+DAY_MS,day:it.d.id};
+ if(!correct&&(daily||battle||mode==='revenge')&&!p.mastered[it.q.id])p.revenge[it.q.id]={...(p.revenge[it.q.id]||{}),streak:0,unlockAt:Date.now()+DAY_MS,day:it.d.id};
  if(correct&&mode==='revenge'&&p.revenge[it.q.id]&&(p.revenge[it.q.id].unlockAt||0)<=Date.now()){
   const rev=p.revenge[it.q.id];rev.streak=(rev.streak||0)+1;if(rev.streak>=2){delete p.revenge[it.q.id];p.mastered[it.q.id]=true;}else rev.unlockAt=Date.now()+DAY_MS;
  }
@@ -764,14 +867,14 @@ function logAnswer(p,it,mode,correct,skill){
   if(daily)addMats(a,{[['wood','ore','silk','herb'][Object.keys(dr.earned).length%4]]:1});
   if(a.activePet&&a.pets[a.activePet])a.pets[a.activePet].bond=(a.pets[a.activePet].bond||0)+1;
  }
- if(daily&&!dr.dailyBonus&&it.d.questions.length>=10&&it.d.questions.slice(0,10).every(q=>dr.earned[q.id+'_daily'])){
+ if(daily&&battle&&!dr.dailyBonus&&it.d.questions.length>=10&&it.d.questions.slice(0,10).every(q=>dr.earned[q.id+'_daily'])){
   dr.dailyBonus=true;addMats(a,{wood:2,ore:2,herb:2});p.gold+=25;a.xp+=20;result.text+=' · 今日十題全數首答正確：修行寶箱！';
  }
  return result;
 }
 function getRunContext(p){
  const a=adventure(p),run=practiceRun||(!blockedMode?a.run:null);
- if(!run||!Array.isArray(run.refs))return {run:null,it:null,index:-1,token:''};
+ if(!run||!Array.isArray(run.refs)||(run.course||'lets_talk')!==activeCourse)return {run:null,it:null,index:-1,token:''};
  if(!practiceRun&&isBattleMode(run.mode)&&run.started!==TAIPEI_TODAY())return {run:null,it:null,index:-1,token:''};
  // A stale saved daily run may point to an already-attempted question. Skip it instead of replaying.
  const ledger=attemptLedger(p);
@@ -786,24 +889,29 @@ function getRunContext(p){
 }
 function renderMissionStatus(p){
  const set=(el,m,base)=>{if(!el)return;const st=missionState(m,p);el.textContent=base+(st.label?' · '+st.label:'');el.title=st.message||'尚有 '+st.refs.length+' 道可用題目';};
- set($('startDayBtn'),'daily','今日十題');set($('startBossBtn'),'raid','協力首領');set($('startRevengeBtn'),'revenge','錯題修行');
+ set($('startDayBtn'),'daily',dailyBattleAvailable(p)?'今日十題':'今日十題（學習紀錄）');set($('startBossBtn'),'raid','協力首領');set($('startRevengeBtn'),'revenge','錯題修行');
  document.querySelectorAll('[data-act="start"]').forEach(b=>{const m=b.dataset.key;if(MODE_NAMES[m]&&b.closest('.mission-row'))set(b,m,({review:'探索複習',vocab:'單字',spell:'拼字',reading:'閱讀',listening:'聽力',order:'句子重組',dictation:'聽寫'})[m]||MODE_NAMES[m])});
 }
 
 let activeTab='battle',skillChoice='attack',feedback='',anim='',inFlight=false,practiceRun=null,blockedMode=null;
-const tabs=['battle','journal','map','monsters','gear','town','pets','shop','raid','achievements','report'];
-function renderAllV3(){renderLeaderboard();renderPlayerBar();if(parentUnlocked&&!$("parentPanel").hidden)renderParent();if(!currentUser)return;const f={battle:renderBattle,journal:renderJourney,map:renderMap,monsters:renderMonsters,gear:renderGear,town:renderTown,pets:renderPets,shop:renderShop,raid:renderRaid,achievements:renderAchievements,report:renderReport}[activeTab];if(f&&!inFlight)f()}
+const tabs=['battle','academy','journal','map','monsters','gear','town','pets','shop','raid','achievements','report','guide'];
+function guideSeen(){try{return localStorage.getItem('inkquest-guide-v36-'+currentUser?.id)==='read';}catch{return false;}}
+function renderGuide(){if(currentUser)$('guideCourseNote').textContent=currentUser.name+' · 可用教材：'+allowedCourses().map(k=>COURSE_NAMES[k]).join('、');}
+function finishGuide(){if(!currentUser)return;try{localStorage.setItem('inkquest-guide-v36-'+currentUser.id,'read');}catch{}switchTab('battle');}
+function renderAllV3(){renderLeaderboard();if(cloudMode&&currentUser&&!cloudReady){$('pScore').textContent='同步中';$('pGold').textContent='同步中';$('battleArea').innerHTML='<div class="v3-empty"><strong>雲端資料尚未同步</strong><p>請重新連線或按雙榜重新同步；目前不保存正式作答。</p></div>';return;}renderPlayerBar();if(parentUnlocked&&!$("parentPanel").hidden)renderParent();if(!currentUser)return;const f={battle:renderBattle,academy:renderAcademy,journal:renderJourney,map:renderMap,monsters:renderMonsters,gear:renderGear,town:renderTown,pets:renderPets,shop:renderShop,raid:renderRaid,achievements:renderAchievements,report:renderReport,guide:renderGuide}[activeTab];if(f&&!inFlight)f()}
 function renderLeaderboard(){
- if(cloudMode&&familyActive&&!secureRole){$('leaderboardBody').innerHTML='<tr><td colspan="7" class="muted">登入後顯示兩位角色的實際存檔進度</td></tr>';return;}
- $('leaderboardBody').innerHTML=Object.values(PLAYERS).map(u=>{const p=ensureProfile(u.id,u.name),a=adventure(p,u.id),s=vStats(p,u.id);return '<tr><td><strong>'+esc(p.name)+'</strong> <small>'+esc(V3_ROLES[u.id]?.name)+'</small></td><td>Lv.'+s.lv+'</td><td>'+numText(p.score)+'</td><td>'+numText(p.gold)+'</td><td>Lv.'+Object.values(a.town).reduce((s,v)=>s+v,0)+'</td><td>'+Object.keys(p.mastered).length+'</td><td>'+Object.keys(p.revenge).length+'</td></tr>'}).join('')
+ $('syncPlayersBtn').hidden=!cloudMode||!secureRole;
+ $('leaderSyncStatus').textContent=!cloudMode?'離線試玩 · 不影響正式存檔':cloudReady&&lastPlayersSync?'雲端資料 · '+new Date(lastPlayersSync).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei'}):'等待雲端同步';
+ if(cloudMode&&(!cloudReady||familyActive&&!secureRole)){$('leaderboardBody').innerHTML='<tr><td colspan="7" class="muted">登入後顯示兩位角色的實際存檔進度</td></tr>';return;}
+ $('leaderboardBody').innerHTML=Object.values(PLAYERS).map(u=>{if(cloudMode&&!profiles[u.id])return '<tr><td colspan="7">'+esc(u.name)+' · 尚無已同步存檔</td></tr>';const p=ensureProfile(u.id,u.name),a=adventure(p,u.id),s=vStats(p,u.id);return '<tr><td><strong>'+esc(p.name)+'</strong> <small>'+esc(V3_ROLES[u.id]?.name)+'</small></td><td>Lv.'+s.lv+'</td><td>'+numText(p.score)+'</td><td>'+numText(p.gold)+'</td><td>'+Object.values(a.town).reduce((s,v)=>s+Math.max(0,Number(v)-1),0)+' 次</td><td>'+Object.keys(p.mastered).length+'</td><td>'+Object.keys(p.revenge).length+'</td></tr>'}).join('')
 }
 function renderPlayerBar(){if(!currentUser)return;const p=getP(),a=adventure(p),s=vStats(p),r=V3_ROLES[currentUser.id],d=cloudMode?bank.days.find(d=>d.id===TAIPEI_TODAY()):bank.days[Number($('daySelect').value)],rec=d?p.dailyProgress[d.id]?.answers||{}:{},seen=d?d.questions.filter(q=>rec[q.id]):[];
- $('playerName').textContent=p.name+' · '+r.name+' · '+titleFor(a);$('playerName').title=r.bonus;$('pLv').textContent='Lv.'+s.lv;$('pScore').textContent=p.score+' 分';$('pGold').textContent=p.gold+' 兩紋銀';$('pStats').textContent='攻 '+s.atk+' / 防 '+s.def;$('pRev').textContent='待複習 '+Object.keys(p.revenge).length;$('pDaily').textContent=d?'今日 '+seen.length+'/'+d.questions.length+' · 首答 '+seen.filter(q=>rec[q.id].firstCorrect).length+'/'+seen.length:'今日尚無題庫';
- renderMissionStatus(p);renderJourneyPreview(p,a);
+ $('playerName').textContent=p.name+' · '+r.name+' · '+titleFor(a);$('playerName').title=r.bonus;$('pLv').textContent='Lv.'+s.lv;$('pScore').textContent=p.score+' 分';$('pGold').textContent=p.gold+' 兩紋銀';$('pStats').textContent='攻 '+s.atk+' / 防 '+s.def;$('pRev').textContent='待複習 '+Object.keys(p.revenge).length;$('pDaily').textContent=d?courseTitle()+' 今日 '+seen.length+'/'+d.questions.length+' · 首答 '+seen.filter(q=>rec[q.id].firstCorrect).length+'/'+seen.length:'今日尚無題庫';
+ renderCourseBar(p);renderMissionStatus(p);renderJourneyPreview(p,a);
 }
-function switchTab(t){if(!tabs.includes(t)||!currentUser||inFlight)return;stopSpeech();activeTab=t;for(const name of tabs)$('tab-'+name).style.display=name===t?'block':'none';document.querySelectorAll('#mainTabs button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.classList.toggle('secondary',b.dataset.tab!==t)});renderAllV3()}
+function switchTab(t){if(!tabs.includes(t)||!currentUser||inFlight)return;stopSpeech();refreshReleasedLessons();activeTab=t;for(const name of tabs)$('tab-'+name).style.display=name===t?'block':'none';document.querySelectorAll('#mainTabs button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.classList.toggle('secondary',b.dataset.tab!==t)});renderAllV3()}
 function renderBattle(){
- if(!currentUser)return;const p=getP(),a=adventure(p),s=vStats(p),r=V3_ROLES[currentUser.id],ctx=getRunContext(p),run=ctx.run,it=ctx.it,practice=!!practiceRun,showBattle=!practice&&!blockedMode&&(!run||isBattleMode(run.mode)),raid=showBattle&&run?.mode==='raid',m=raid?V3_BEAST.dragon:enemyStats(a.hunt.id,!!a.hunt.elite),e=raid?{id:'dragon',hp:Math.max(0,RAID_HP-raidStatus(p).total),armor:0,turn:getRaid(p).turns,phase:1}:a.hunt,region=V3_REGIONS.find(x=>x.id===a.region),dr=dayRecord(a);
+ if(!currentUser)return;const p=getP(),a=adventure(p),s=vStats(p),r=V3_ROLES[currentUser.id],ctx=getRunContext(p),run=ctx.run,it=ctx.it,practice=!!practiceRun,showBattle=!practice&&!blockedMode&&(!run||isRewardBattle(run.mode,p)),raid=showBattle&&run?.mode==='raid',m=raid?V3_BEAST.dragon:enemyStats(a.hunt.id,!!a.hunt.elite),e=raid?{id:'dragon',hp:Math.max(0,RAID_HP-raidStatus(p).total),armor:0,turn:getRaid(p).turns,phase:1}:a.hunt,region=V3_REGIONS.find(x=>x.id===a.region),dr=dayRecord(a);
  currentItem=it||null;const st=stanceInfo(a);
  const title=raid?'雙俠·赤霄龍王':(e.elite?'精英 · ':'')+MONSTERS[e.id].name,max=raid?RAID_HP:m.hp;
  $('battleArea').innerHTML='<div class="v3-questline"><div><strong>'+esc(showBattle?(raid?'週任務 · '+weekKey():region.name):'學習修行')+'</strong><p class="muted">'+esc(showBattle?(raid?'雙人累積戰果':m.lore):'此模式不攻擊怪物、不消耗生命與墨氣、不發放戰利品。')+'</p></div><span class="badge">'+esc(run?(practice?'純練習 · ':'')+MODE_NAMES[run.mode]+' '+Math.min(ctx.index+1,run.refs.length)+'/'+run.refs.length:blockedMode?'正式挑戰已結束':'等待出征')+'</span></div>'+
@@ -827,21 +935,21 @@ function renderPets(){const p=getP(),a=adventure(p);$('petContent').innerHTML=Ob
 function renderShop(){const p=getP(),a=adventure(p),d=dayRecord(a);$('materials').innerHTML=Object.keys(V3_MATS).map(k=>'<div class="v3-material"><span>'+V3_MATS[k]+'</span><strong>'+numText(a.mats[k])+'</strong></div>').join('');const offers=[['wood','靈木',12],['ore','墨鐵',16],['silk','雲絲',15],['herb','青藥',12]];$('shopContent').innerHTML=offers.map(([k,name,c])=>'<article class="v3-panel"><h3>'+name+' ×1</h3><p>'+c+' 兩 · 今日剩餘 '+(3-(d.supply[k]||0))+'/3</p>'+btn('購買','buy',k,p.gold<c||(d.supply[k]||0)>=3,'')+'</article>').join('')+'<article class="v3-panel"><h3>回春丹</h3><p>每顆補 30 氣血 · 今日限購 1 次</p>'+btn('購買 30 兩','buy','potion',p.gold<30||!!d.supply.potion,'')+' '+btn('使用丹丸 ('+(p.inventory.potion||0)+')','potion','',!(p.inventory.potion>0))+'</article><article class="v3-panel"><h3>聚墨露</h3><p>恢復 25 墨氣 · 每日限購一次</p>'+btn('購買 25 兩','buy','ether',p.gold<25||!!d.supply.ether,'')+' '+btn('使用聚墨露 ('+(p.inventory.ether||0)+')','ether','',!(p.inventory.ether>0))+'</article><article class="v3-panel"><h3>素材交換</h3><p>3 靈木換 1 墨鐵、雲絲或青藥。每日 2 次。</p>'+['ore','silk','herb'].map(k=>btn('換取 '+V3_MATS[k],'trade',k,(a.mats.wood||0)<3||(d.supply.trade||0)>=2)).join('')+'</article><article class="v3-panel"><h3>商會收購</h3><p>僅收普通素材，出售 3 塊靈木可換 11 兩。每日限 2 次。</p>'+btn('出售靈木','sell','wood',(a.mats.wood||0)<3||(d.supply.sell||0)>=2)+'</article>'}
 function renderAchievements(){const p=getP(),a=adventure(p);$('achievementContent').innerHTML=ACHIEVEMENTS.map(q=>'<article class="v3-panel"><h3>'+esc(q.name)+'</h3><p>'+esc(q.desc)+'</p><p>任務獎勵 '+q.gold+' 兩 · '+matText(q.mats)+'</p>'+btn(a.achievements[q.id]?'已領取':q.ready(a)?'領取里程碑':'尚未達成','achievement',q.id,!!a.achievements[q.id]||!q.ready(a),'gold')+'</article>').join('')+'<p class="muted">里程碑獎勵每角色只能領取一次，不能刷題重領。</p>'}
 function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML='<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
-function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=bank.days.flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'}
+function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'}
 async function mutate(f,msg=''){if(!currentUser||saving||inFlight)return;inFlight=true;try{const p=getP();f(p,adventure(p));await saveProfile(p);if(msg)feedback=esc(msg);}catch(e){feedback='<span class="v3-error">'+esc(e.message)+'</span>';alert(e.message)}finally{inFlight=false;renderAllV3()}}
 function practiceButton(mode){
  return '<div class="row" style="margin-top:10px">'+btn('純練習此主題','practice',mode,false,'secondary')+'</div>';
 }
 async function startRun(m){
- if(!currentUser||saving||inFlight||!MODE_NAMES[m])return;
+ if(!currentUser||saving||inFlight||cloudMode&&!cloudReady||!MODE_NAMES[m])return;
  practiceRun=null;blockedMode=null;const p=getP(),a=adventure(p),state=missionState(m,p);
  if(!state.refs.length){blockedMode=m;feedback='<strong>'+esc(state.message)+'</strong>'+practiceButton(m);switchTab('battle');return}
- if(isBattleMode(m)&&a.health<=0){feedback='先回城休養，尚未作答的題目仍然保留。';switchTab('battle');return}
+ if(isRewardBattle(m,p)&&a.health<=0){feedback='先回城休養，尚未作答的題目仍然保留。';switchTab('battle');return}
  const ctx=getRunContext(p);
  if(ctx.run?.mode===m&&ctx.it&&(!LESSON_VARIANTS[m]||ctx.it.d.id===selectedLesson()?.id)){feedback='接續尚未作答的正式任務。';switchTab('battle');return}
  await mutate((p,a)=>{
   const refs=refsFor(m,p);if(!refs.length)throw Error('此主題已完成或沒有未作答的新題目');
-  a.run={mode:m,refs,index:0,started:TAIPEI_TODAY(),uid:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+  a.run={mode:m,course:activeCourse,refs,index:0,started:TAIPEI_TODAY(),uid:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
  },isBattleMode(m)?'正式挑戰開始；每道題僅首次作答有效。':'學習任務開始；不造成戰鬥傷害。');switchTab('battle');
 }
 function startPractice(m){
@@ -850,12 +958,12 @@ function startPractice(m){
  const p=getP(),refs=candidateRefs(m,p,true).filter(r=>findItem(r)).slice(0,LESSON_VARIANTS[m]?5:10);
  blockedMode=m;practiceRun=null;
  if(!refs.length){feedback='此主題目前沒有可供練習的題目。';switchTab('battle');return}
- practiceRun={mode:m,refs,index:0,started:TAIPEI_TODAY(),uid:'practice'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+ practiceRun={mode:m,course:activeCourse,refs,index:0,started:TAIPEI_TODAY(),uid:'practice'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
  feedback='<strong>純練習模式</strong>：只提供正誤及解析，不改變任何怪物、獎勵或首答紀錄。';
  switchTab('battle');
 }
 async function answerChoice(value,expectedToken){
- if(!currentUser||saving||inFlight)return;stopSpeech();
+ if(!currentUser||saving||inFlight||cloudMode&&!cloudReady)return;stopSpeech();
  const p=getP(),a=adventure(p),ctx=getRunContext(p),{run,it,index,token}=ctx;
  if(!it||expectedToken&&expectedToken!==token){feedback='此題已作答或任務已更新，請確認目前題目。';renderAllV3();return}
  const norm=x=>String(x).trim().replace(/\s+/g,' ').toLowerCase(),ok=['order','dictation'].includes(it.ref.variant)?normalizeSentence(value)===normalizeSentence(it.src.answer):it.ref.variant==='spell'?norm(value)===norm(it.src.answer):value===it.src.answer;
@@ -866,7 +974,7 @@ async function answerChoice(value,expectedToken){
   anim='';feedback='<strong class="'+(ok?'v3-good':'v3-error')+'">'+(ok?'答對！':'答錯，請看解析')+'</strong> · 純練習，沒有戰鬥傷害或獎勵。'+explanation+(done?'<strong>純練習完成。</strong>'+practiceButton(mode):'');
   renderAllV3();return;
  }
- if(isBattleMode(run.mode)&&a.health<=0){feedback='請先回城休養；本題尚未計入作答。';renderAllV3();return}
+ if(isRewardBattle(run.mode,p)&&a.health<=0){feedback='請先回城休養；本題尚未計入作答。';renderAllV3();return}
  inFlight=true;try{
   const result=logAnswer(p,it,run.mode,ok,skillChoice);
   if(result.blocked){feedback=esc(result.text);return;}
@@ -881,9 +989,12 @@ async function answerChoice(value,expectedToken){
  }catch(e){feedback='<span class="v3-error">未完成存檔：'+esc(e.message)+'。請依最新進度重新作答。</span>'}finally{inFlight=false;renderAllV3()}
 }
 
-function exportReport(){const p=getP(),rows=[['教材日期','題目ID','首答正確','作答數','正確數']];for(const [d,r] of Object.entries(p.dailyProgress))for(const [k,v] of Object.entries(r.answers||{}))rows.push([d,k,v.firstCorrect?'是':'否',v.attempts||0,v.correct||0]);const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='學習紀錄_'+TAIPEI_TODAY()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportReport(){const p=getP(),rows=[['教材日期','教材','題目ID','首答正確','作答數','正確數']];for(const [d,r] of Object.entries(p.dailyProgress))for(const [k,v] of Object.entries(r.answers||{}))rows.push([d,COURSE_NAMES[v.course||(k.startsWith('studio-')?'studio':'lets_talk')],k,v.firstCorrect?'是':'否',v.attempts||0,v.correct||0]);const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='學習紀錄_'+TAIPEI_TODAY()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function action(act,key){
  if(!currentUser||saving||inFlight)return;
+ if(act==='guide_finish'){finishGuide();return;}
+ if(act.startsWith('wc_')){await weekendAction(act,key);return;}
+ if(act==='academy_speak'){academySpeak(key);return;}
  if(act==='listen'){const i=key.indexOf('|');if(i>=0)playbackListening(key.slice(0,i)==='slow'?.75:.95,key.slice(i+1));return}
  if(act.startsWith('order_')){await wordOrderAction(act,key);return;}
  stopSpeech();
@@ -936,10 +1047,11 @@ async function action(act,key){
       if(cloudMode&&familyActive&&(secureRole?.kind!=='child'||secureRole.id!==player.id)){alert('請先登入該孩子的雲端帳號。');return;}
       closeParent();
       if(cloudMode&&!cloudReady){alert("雲端尚未連線");return;}
-      currentUser=player;
+      currentUser=player;activeCourse="lets_talk";
       if(cloudMode) {
-        const snap=await firebase.get(firebase.ref(firebase.db,`players/${currentUser.id}`));
-        if(snap.exists())profiles[currentUser.id]=snap.val();else await saveProfile(createDefaultProfile(currentUser.id,currentUser.name));
+        await refreshFamilyPlayers();
+        if(!cloudReady){currentUser=null;throw Error("雲端尚未同步");}
+        if(!profiles[currentUser.id])await saveProfile(createDefaultProfile(currentUser.id,currentUser.name));
       } else if(!profiles[currentUser.id]) { profiles[currentUser.id]=createDefaultProfile(currentUser.id,currentUser.name);commitLocal(); }
       document.body.classList.add("signed-in");
       document.getElementById("pinInput").value="";
@@ -947,8 +1059,10 @@ async function action(act,key){
       ["playerBar","mainTabs","tab-battle"].forEach(id=>document.getElementById(id).style.display=id==="playerBar"?"flex":"block");
       document.querySelectorAll("#mainTabs button").forEach(b=>{b.classList.toggle("active",b.dataset.tab==="battle");b.classList.toggle("secondary",b.dataset.tab!=="battle")});
       currentItem=null; queue=[]; answerLocked=false; feedback=""; skillChoice="attack";activeTab="battle";practiceRun=null;blockedMode=null;
+      if(fullBank)setBank(fullBank,bankDescription,false);
       renderBattle(`<div class="idle-scene"><div class="creature art-hero"></div><div class="idle-text"><h2>歡迎，${esc(currentUser.name)}！</h2><p>選擇任務，開始今天的英文修行。</p></div><div class="creature art-fox"></div></div>`);
       renderAll();
+      if(!guideSeen())switchTab('guide');
     }
     async function doLogin() {
        const pin=document.getElementById("pinInput").value.trim();
@@ -961,7 +1075,7 @@ async function action(act,key){
            await handleFamilyAuth(res.user);
            if(secureRole?.kind!=='child')throw Error('此密碼未獲家庭授權');
            await loginAs(Object.values(PLAYERS).find(p=>p.id===secureRole.id));
-         }catch(e){await clearFamilyAuth();alert(e?.code==='auth/too-many-requests'?'嘗試過多，請稍候再試。':'角色密碼錯誤或尚未設定，請詢問家長。');}
+         }catch(e){await clearFamilyAuth();alert(e?.code==='auth/too-many-requests'?'嘗試過多，請稍候再試。':/同步|連線/.test(e?.message||'')?'角色驗證成功，但雲端尚未同步，請重新連線再試。':'角色密碼錯誤或尚未設定，請詢問家長。');}
          finally{authBusy=false;$('loginBtn').disabled=false}return;
        }
        if(cloudMode&&authKit?.auth.currentUser){try{await clearFamilyAuth()}catch{return alert("請重新整理後再登入")}}
@@ -992,16 +1106,41 @@ $('startBossBtn').addEventListener('click',()=>startRun('raid'));
 $('startRevengeBtn').addEventListener('click',()=>startRun('revenge'));
 
 function isVerifiedParent(){return !cloudMode||(SECURE_FAMILY&&cloudReady&&secureRole?.kind==='parent'&&!!authKit?.auth.currentUser)}
+function applyPlayersSnapshot(incoming){
+ const old=profiles||{},next={...(incoming||{})};let reset=false;
+ for(const u of Object.values(PLAYERS)){
+  const a=old[u.id],b=next[u.id];if(!a||!b)continue;
+  const ea=Number(a._resetEpoch||0),eb=Number(b._resetEpoch||0),ra=Number(a._rev||0),rb=Number(b._rev||0);
+  if(eb<ea||(eb===ea&&rb<ra)){next[u.id]=a;continue;}
+  if(currentUser?.id===u.id&&eb>ea)reset=true;
+ }
+ profiles=next;lastPlayersSync=Date.now();
+ if(reset){stopSpeech();currentItem=null;queue=[];practiceRun=null;blockedMode=null;answerLocked=false;feedback='家長已重設角色，已同步新的修行進度。';}
+}
+async function refreshFamilyPlayers(){
+ if(!cloudMode||!firebase||!authKit||familyActive&&!secureRole||familyConnected===false)return false;
+ const uid=authKit.auth.currentUser?.uid||null;
+ try{
+  const s=await firebase.get(firebase.ref(firebase.db,'players'));
+  if((authKit.auth.currentUser?.uid||null)!==uid||familyConnected===false)return false;
+  applyPlayersSnapshot(s.val()||{});cloudReady=true;
+  $('connectionStatus').textContent=secureRole?.kind==='parent'?'家長身分已驗證':'雲端已連線';
+  renderAll();return true;
+ }catch(e){cloudReady=false;closeParent();$('connectionStatus').textContent='雲端同步失敗，請重新連線';renderAll();return false;}
+}
 async function subscribeFamilyPlayers(uid){
  familyUnsub?.();familyUnsub=null;
- const ref=firebase.ref(firebase.db,'players'),snap=await firebase.get(ref);
- if(uid&&authKit.auth.currentUser?.uid!==uid)throw Error('登入狀態已變更');
- profiles=snap.val()||{};cloudReady=true;
- familyUnsub=firebase.onValue(ref,s=>{if(uid&&authKit.auth.currentUser?.uid!==uid)return;profiles=s.val()||{};renderAll()},()=>{cloudReady=false;closeParent();$('connectionStatus').textContent='雲端讀取失敗'});
- $('connectionStatus').textContent=secureRole?.kind==='parent'?'家長身分已驗證':secureRole?.kind==='child'?'雲端已連線':'雲端已連線';renderAll();
+ if(!await refreshFamilyPlayers())throw Error('雲端資料尚未同步');
+ const ref=firebase.ref(firebase.db,'players');
+ familyUnsub=firebase.onValue(ref,s=>{
+   if(uid&&authKit.auth.currentUser?.uid!==uid||familyConnected===false)return;
+   applyPlayersSnapshot(s.val()||{});cloudReady=true;renderAll();
+ },()=>{cloudReady=false;closeParent();$('connectionStatus').textContent='雲端讀取失敗';renderAll();});
 }
+$('syncPlayersBtn').addEventListener('click',()=>void refreshFamilyPlayers());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cloudMode&&secureRole)void refreshFamilyPlayers();});
 async function clearFamilyAuth(){
- closeParent();familyUnsub?.();familyUnsub=null;secureRole=null;cloudReady=false;profiles={};childMappings={};
+ closeParent();familyUnsub?.();familyUnsub=null;secureRole=null;cloudReady=false;profiles={};childMappings={};lastPlayersSync=0;
  if(authKit?.auth.currentUser)await authKit.signOut(authKit.auth);
  if(!familyActive)await subscribeFamilyPlayers(null);else{$('connectionStatus').textContent='請輸入角色密碼';renderAll();}
 }
@@ -1131,8 +1270,8 @@ function renderParent(){
    $('familySetupNote').textContent=familyActive?'安全模式已啟用；孩子可在任何設備輸入密碼。':'設定兩個不同四位數密碼（建議換新密碼），再啟用。原角色與進度不變。';
   }
   $('parentChildren').innerHTML=Object.values(PLAYERS).map(u=>{
-    const p=copy(profiles[u.id]||createDefaultProfile(u.id,u.name)),a=adventure(p,u.id);
-    return '<article class="v3-panel"><h3>'+esc(u.name)+' · '+esc(V3_ROLES[u.id].name)+'</h3><p>Lv.'+vStats(p,u.id).lv+' · '+numText(p.score)+' 分 · '+numText(p.gold)+' 兩 · '+Object.keys(a.gear).length+' 件裝備 · '+Object.keys(a.pets).length+' 隻靈獸</p><button class="secondary" data-parent-reset="'+esc(u.id)+'" '+(cloudMode&&!familyActive?'disabled':'')+'>重設此角色</button></article>'
+    if(cloudMode&&!profiles[u.id])return '<article class="v3-panel"><h3>'+esc(u.name)+'</h3><p>尚無已同步存檔</p></article>';const p=copy(profiles[u.id]||createDefaultProfile(u.id,u.name)),a=adventure(p,u.id);
+    return '<article class="v3-panel"><h3>'+esc(u.name)+' · '+esc(V3_ROLES[u.id].name)+'</h3><p>Lv.'+vStats(p,u.id).lv+' · '+numText(p.score)+' 分 · '+numText(p.gold)+' 兩 · '+Object.keys(a.gear).length+' 件裝備 · '+Object.keys(a.pets).length+' 隻靈獸</p><p>'+allowedCourses(u.id).map(k=>COURSE_NAMES[k]).join('、')+' · '+(p._resetAt?'最近歸零 '+new Date(p._resetAt).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):'尚無歸零記錄')+'</p><button class="secondary" data-parent-reset="'+esc(u.id)+'" '+(cloudMode&&!familyActive?'disabled':'')+'>重設此角色</button></article>'
   }).join('');
 }
 function downloadParentBackup(data){
@@ -1142,7 +1281,7 @@ async function parentReset(key){
   if(!parentUnlocked||!isVerifiedParent()||parentBusy||saving||inFlight||(cloudMode&&!familyActive))return;
   const list=Object.values(PLAYERS).filter(u=>key==='all'||u.id===key);if(!list.length)return;
   if(!confirm('確定重設 '+list.map(u=>u.name).join('、')+'？學習紀錄、分數、銀兩、裝備、靈獸、建築、材料、首領與完成題目全部清除；保留帳號、職業與初始生命。歸零前將自動備份。'))return;
-  parentBusy=true;$('parentStatus').textContent='備份及重設中…';
+  parentBusy=true;let committed=false,verifiedAdvanced=false;$('parentStatus').textContent='備份及重設中…';
   const check=()=>{if(!parentUnlocked||!isVerifiedParent())throw Error('家長驗證已失效')};
   try{
     check();const ref=cloudMode?firebase.ref(firebase.db,'players'):null,old=cloudMode?(await firebase.get(ref)).val()||{}:copy(profiles);
@@ -1151,6 +1290,8 @@ async function parentReset(key){
     if(cloudMode){
       const backupId='r'+Date.now()+'_'+crypto.getRandomValues(new Uint32Array(1))[0];
       await firebase.set(firebase.ref(firebase.db,'parentBackups/'+backupId),backup);
+      const savedBackup=(await firebase.get(firebase.ref(firebase.db,'parentBackups/'+backupId))).val();
+      if(!savedBackup||savedBackup.when!==backup.when||!savedBackup.players)throw Error('備份讀回驗證失敗');
       check();
       const result=await firebase.runTransaction(ref,prev=>{
         prev=prev||{};
@@ -1158,7 +1299,17 @@ async function parentReset(key){
         const next=copy(prev);for(const u of list)next[u.id]=resetProfile(u,prev[u.id]);return next;
       },{applyLocally:false});
       if(!result.committed)throw Error('其他裝置正在變更存檔，未執行歸零；請重試');
-      profiles=result.snapshot.val()||{};
+      committed=true;
+      const expected=result.snapshot.val()||{};
+      const readback=(await firebase.get(ref)).val()||{};
+      if(familyConnected===false)throw Error('連線中斷，尚未確認讀回');
+      for(const u of list){
+        const e=expected[u.id],v=readback[u.id];
+        if(!v||Number(v._resetEpoch||0)!==Number(e._resetEpoch||0)||Number(v._rev||0)<Number(e._rev||0))throw Error('伺服器讀回版本不一致');
+        if(Number(v._rev||0)===Number(e._rev||0)&&((v.score||0)!==0||(v.gold||0)!==0||Object.keys(v.dailyProgress||{}).length||Object.keys(v.revenge||{}).length||Object.keys(v.mastered||{}).length))throw Error('伺服器讀回未歸零');
+        if(Number(v._rev||0)>Number(e._rev||0))verifiedAdvanced=true;
+      }
+      applyPlayersSnapshot(readback);cloudReady=true;
     }else{
       // Backup must succeed before changing anything; never call Firebase from demo.
       localStorage.setItem(DEMO_BACKUP_KEY,JSON.stringify(backup));
@@ -1166,8 +1317,8 @@ async function parentReset(key){
       localStorage.setItem(LOCAL_KEY,JSON.stringify(next));profiles=next;
     }
     if(currentUser&&list.some(u=>u.id===currentUser.id)){$('logoutBtn').click()}
-    $('parentStatus').textContent='已備份並重設 '+list.map(u=>u.name).join('、')+'。';renderAll();
-  }catch(e){$('parentStatus').textContent='重設未完成：'+e.message}finally{parentBusy=false}
+    $('parentStatus').textContent=(cloudMode?'已備份、重設並讀回雲端確認 ':'離線試玩已備份並重設 ')+list.map(u=>u.name).join('、')+'。'+(verifiedAdvanced?' 有裝置已在新進度上繼續學習，顯示最新存檔。':'');renderAll();
+  }catch(e){$('parentStatus').textContent=(committed?'重設已送出，但尚未確認讀回；請按重新同步，不要再次歸零：':'重設未完成：')+e.message}finally{parentBusy=false}
 }
 async function parentBackup(){
   if(!parentUnlocked||!isVerifiedParent()||parentBusy)return;
@@ -1335,7 +1486,305 @@ function renderListening(it,token){const src=it.src;
  return '<div class="listen-panel"><div class="row">'+btn('▶ 播放英文','listen','normal|'+token,false,'')+btn('慢速聆聽','listen','slow|'+token,false,'secondary')+'</div><small id="listenStatus" aria-live="polite">使用裝置英文語音，遊戲不需語音 API。可以反覆聽並先跟讀一次。</small></div>';
 }
 
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopSpeech()});
+// v3.5 — 週末書院：唯讀、台灣週期、來源可追溯。此段與候選 index.html 內嵌程式一致。
+function academyDateShift(date,offset){
+ const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);return d.toISOString().slice(0,10);
+}
+function academyCalendarDate(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ const d=new Date(s+'T12:00:00Z');return !Number.isNaN(+d)&&d.toISOString().slice(0,10)===s;
+}
+function academyWeek(date=TAIPEI_TODAY()){
+ if(!academyCalendarDate(date))throw Error('無效的台灣日期');
+ const monday=weekKey(date),dates=Array.from({length:5},(_,i)=>academyDateShift(monday,i)),saturday=academyDateShift(monday,5),sunday=academyDateShift(monday,6);
+ return {monday,dates,saturday,sunday,open:date>=saturday&&date<=sunday};
+}
+function academySourceDays(data,week,date){
+ const source=Array.isArray(data?.days)?data.days:[];
+ return week.dates.filter(d=>d<=date).map(id=>{
+  const matching=source.filter(d=>d?.id===id),questions=matching.flatMap(d=>Array.isArray(d.questions)?d.questions:[]);
+  return {id,title:matching[0]?.title||id,questions};
+ });
+}
+function academyText(x,max=500){return typeof x==='string'&&x.trim()&&x.trim().length<=max?x.trim():''}
+function academyEnglish(x){const s=academyText(x,220);return s&&/[A-Za-z]/.test(s)&&!/[\u3400-\u9fff]/.test(s)?s:''}
+function academyList(x,converter){return Array.isArray(x)?x.map(converter).filter(Boolean):[]}
+// Optional extensions never invalidate the unchanged legacy days bank.
+// Only verified references to already released Monday–Friday questions are exposed.
+// Unknown future challenge/boss fields are deliberately not put into the visible bank.
+function academyReleasedWeeks(data,date=TAIPEI_TODAY()){
+ const w=academyWeek(date);if(!w.open)return {};
+ const root=data?.weeks;if(!root||typeof root!=='object'||Array.isArray(root)||!Object.hasOwn(root,w.monday))return {};
+ const raw=Array.isArray(root[w.monday]?.summary)?root[w.monday].summary:[];
+ const days=academySourceDays(data,w,date),entries=[];
+ for(const e of raw){
+  if(!e||typeof e!=='object'||!Array.isArray(e.sourceIds)||!e.sourceIds.length||new Set(e.sourceIds).size!==e.sourceIds.length)continue;
+  const day=days.find(d=>d.id===e.sourceDate);
+  if(!day||!e.sourceIds.every(id=>typeof id==='string'&&day.questions.some(q=>q.id===id)))continue;
+  const grammar=academyList(e.grammar,g=>{
+   const title=academyText(g?.title,120),explanation=academyText(g?.explanation),correct=academyEnglish(g?.correct),incorrect=academyEnglish(g?.incorrect);
+   return title&&explanation?{title,explanation,correct,incorrect}:null;
+  });
+  const vocabulary=academyList(e.vocabulary,v=>{
+   const term=academyText(v?.term,120),meaning=academyText(v?.meaning,220),example=academyEnglish(v?.example);
+   return term&&meaning?{term,meaning,example}:null;
+  });
+  const sentences=academyList(e.sentences,s=>{
+   const text=academyEnglish(s?.text),meaning=academyText(s?.meaning,220);return text?{text,meaning}:null;
+  });
+  if(grammar.length||vocabulary.length||sentences.length)entries.push({sourceDate:e.sourceDate,sourceIds:[...e.sourceIds],grammar,vocabulary,sentences});
+ }
+ const challenge=wcReleasedChallenge(data,w,date);
+ return entries.length||challenge?{[w.monday]:{summary:entries,...(challenge?{challenge}:{})}}:{};
+}
+function academyModel(data,profile,date=TAIPEI_TODAY()){
+ const week=academyWeek(date);if(!week.open)return {...week,days:[],wrong:[],speech:[],available:0,questionCount:0,answered:0};
+ const enrich=academyReleasedWeeks(data,date)[week.monday]?.summary||[],speech=[],wrong=[];
+ const addSpeech=(text,day)=>{
+  if(!text)return '';const existing=speech.find(x=>x.text===text&&x.day===day);
+  if(existing)return existing.key;
+  const key=week.monday+'|'+day+'|'+speech.length;speech.push({key,text,day});return key;
+ };
+ const days=academySourceDays(data,week,date).map(d=>{
+  const records=profile?.dailyProgress?.[d.id]?.answers||{},extra=enrich.filter(e=>e.sourceDate===d.id),legends=[],vocab=[],sentences=[];
+  const addSentence=(text,meaning,sourceIds)=>{
+   if(!text||sentences.some(s=>s.text===text))return;
+   sentences.push({text,meaning,sourceIds,key:addSpeech(text,d.id)});
+  };
+  for(const q of d.questions){
+   const title=academyText(q.grammar,120)||'句型應用',explanation=academyText(q.explanation)||academyText(q.hint)||'請參照原題正確答案。';
+   // Only fill the original verified single blank, not generate a new lesson.
+   const correct=academyEnglish(lessonSentence(q)),twin=academyEnglish(q.twin?lessonSentence(q.twin):'');
+   const distractor=correct&&q.options.find(o=>o!==q.answer&&academyEnglish(o)),incorrect=distractor?academyEnglish(q.prompt.replace(/_{2,}/,distractor)):'';
+   legends.push({title,explanation,correct,incorrect,sourceIds:[q.id],prompt:q.prompt,answer:q.answer,derived:true});
+   addSentence(correct,'原題完整句',[q.id]);addSentence(twin,'雙生題完整句',[q.id]);
+   addSentence(academyEnglish(q.listening?.text||q.listening?.speechText),'教材附加聽力句',[q.id]);
+   addSentence(academyEnglish(q.order?.text),'教材附加組句',[q.id]);
+   addSentence(academyEnglish(q.dictation?.text),'教材附加聽寫句',[q.id]);
+   const v=q.vocab||EXTRAS[q.id]?.vocab;
+   if(v&&typeof v.prompt==='string'&&Array.isArray(v.options)&&v.options.includes(v.answer)){
+    const term=v.prompt.match(/[“"]([^”"]+)[”"]/)?.[1]||v.prompt;
+    if(!vocab.some(x=>x.term===term&&x.meaning===v.answer))vocab.push({term,meaning:v.answer,example:'',sourceIds:[q.id]});
+   }
+   const rec=records[q.id],waiting=profile?.revenge?.[q.id],mastered=!!profile?.mastered?.[q.id];
+   if(rec?.firstCorrect===false||(waiting&&(!waiting.day||waiting.day===d.id))){
+    wrong.push({day:d.id,id:q.id,title,prompt:q.prompt,answer:q.answer,explanation,firstWrong:rec?.firstCorrect===false,mastered,correct,key:addSpeech(correct,d.id)});
+   }
+  }
+  for(const e of extra){
+   for(const g of e.grammar){legends.push({...g,sourceIds:e.sourceIds,derived:false});addSentence(g.correct,'補充句型',e.sourceIds);}
+   for(const v of e.vocabulary){if(!vocab.some(x=>x.term===v.term&&x.meaning===v.meaning))vocab.push({...v,sourceIds:e.sourceIds});addSentence(v.example,'詞彙例句',e.sourceIds);}
+   for(const s of e.sentences)addSentence(s.text,s.meaning,e.sourceIds);
+  }
+  return {...d,legends,vocab,sentences,answered:d.questions.filter(q=>Object.hasOwn(records,q.id)&&!!records[q.id]).length};
+ });
+ return {...week,days,wrong,speech,available:days.filter(d=>d.questions.length).length,questionCount:days.reduce((n,d)=>n+d.questions.length,0),answered:days.reduce((n,d)=>n+d.answered,0)};
+}
+function academySpeechButtons(key){
+ if(!key)return '';return '<div class="row academy-voice">'+btn('▶ 朗讀','academy_speak','normal|'+key,false,'secondary')+btn('慢速','academy_speak','slow|'+key,false,'secondary')+'</div>';
+}
+function academySourceLabel(ids){return '<small class="muted academy-source">來源題號：'+esc(ids.join('、'))+'</small>'}
+function renderAcademy(){
+ if(!currentUser)return;
+ const p=getP(),m=academyModel(bank,p),el=$('academyContent');$('academyCourse').textContent=courseTitle();
+ if(!fullBank){el.innerHTML='<div class="academy-note">題庫尚未載入，暫時無法確認本週教材。請稍後重新整理；不會自動補造課文。</div>';return;}
+ if(!m.open){el.innerHTML='<div class="academy-banner"><h3>本週書院尚未開課</h3><p>台灣日期 '+esc(m.saturday)+'（六）至 '+esc(m.sunday)+'（日）開放當週教材整理及個人錯題。</p><p>平日照常修行；不必補上缺席的日期。</p></div>';return;}
+ const labels=['一','二','三','四','五'];
+ const heading='<div class="academy-banner"><h3>'+esc(m.monday)+' ～ '+esc(m.dates[4])+' · 本週書院</h3><p>先看重點，再把不熟悉的句子朗讀、跟讀及看解析。不計分、不扣資源、不需要麥克風。</p><div class="academy-stats"><div><small>已有教材題庫</small><strong>'+m.available+'/5 日</strong></div><div><small>已收錄正式題</small><strong>'+m.questionCount+'/50</strong></div><div><small>個人首答紀錄</small><strong>'+m.answered+'/'+m.questionCount+'</strong></div><div><small>個人錯題</small><strong>'+m.wrong.length+' 題</strong></div></div></div>';
+ const coverage='<div class="academy-days">'+m.days.map((d,i)=>'<div class="'+(d.questions.length>=10?'academy-full':'')+'"><strong>週'+labels[i]+'</strong><span>'+esc(d.id.slice(5))+'</span><small>'+(!d.questions.length?'未收錄':d.questions.length+'/10 題')+'</small></div>').join('')+'</div>';
+ const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速使用裝置本機英文語音；沒有英文語音仍可看句子與解析，不會鎖住複習。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+(hasFreeSpeech()?'按句子旁的朗讀鍵，不會啟動錄音。':'此裝置不支援本機朗讀，請直接閱讀英文句子。')+'</p></div>';
+ const personal='<section class="academy-section"><h3>我的錯題 · '+esc(p.name)+'</h3>'+(m.wrong.length?m.wrong.map(q=>'<details class="academy-detail"><summary>'+esc(q.title)+' <span class="badge">'+(q.mastered?'已掌握':'待複習')+'</span></summary><div class="academy-body"><small>'+esc(q.day)+' · '+esc(q.id)+(q.firstWrong?' · 首答錯誤':' · 錯題池')+'</small><p class="academy-en" lang="en" translate="no">'+esc(q.prompt)+'</p><p>正確答案：<strong>'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+(!q.correct?'':'<p class="academy-en" lang="en" translate="no">'+esc(q.correct)+'</p>'+academySpeechButtons(q.key))+'</div></details>').join(''):'<p class="muted">本週現有教材沒有你的錯題紀錄。未作答的題目不列入錯題，也不要求補課。</p>')+'</section>';
+ const lesson='<section class="academy-section"><h3>每日教材重點</h3>'+(m.available?m.days.filter(d=>d.questions.length).map((d,i)=>'<details class="academy-detail academy-lesson" '+(i===0?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">'+d.questions.length+'/10 題</span></summary><div class="academy-body"><h3>文法、句型與正反對照</h3>'+d.legends.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p>'+(g.correct?'<p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>':'<p>'+esc(g.prompt||'')+' → '+esc(g.answer||'')+'</p>')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ '+(g.derived?'此題干擾':'常見錯誤')+'</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+'<h3>重點單字與片語</h3>'+(d.vocab.length?d.vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+(v.example?'<p class="academy-en" lang="en" translate="no">'+esc(v.example)+'</p>':'')+academySourceLabel(v.sourceIds)+'</article>').join(''):'<p class="muted">尚無已核對的單字／片語附註；不額外編造教材。</p>')+'<h3>朗讀與跟讀句子</h3>'+(d.sentences.length?d.sentences.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p class="muted">'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join(''):'<p class="muted">尚無適合朗讀的完整英文句子。</p>')+'</div></details>').join(''):'<p class="muted">本週尚無已核對的平日教材。收到照片並完成正式題庫後，書院會自動顯示；不會以示範題冒充本週課文。</p>')+'</section>';
+ el.innerHTML=heading+coverage+(m.questionCount<50?'<p class="academy-note">只複習已收錄的內容。缺少的日期與不足十題的日期不會補造題目，也沒有補課處罰。</p>':'')+renderWeekendChallenge(p)+'<div id="academyReview">'+personal+audio+lesson+'<p><a href="#weekendChallenge">回到週末綜合修行</a></p></div>';
+}
+function academySpeak(key){
+ if(!currentUser||activeTab!=='academy')return;
+ const sep=key.indexOf('|'),rate=key.slice(0,sep),id=key.slice(sep+1);
+ if(!['normal','slow'].includes(rate))return;
+ const m=academyModel(bank,getP()),entry=m.speech.find(e=>e.key===id),status=$('academySpeechStatus');
+ if(!m.open||!entry||!status)return;
+ stopSpeech();
+ if(!hasFreeSpeech()){status.textContent='此裝置不支援本機朗讀；仍可看句子及解析。';return;}
+ try{
+  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)),voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+  if(!voice){status.textContent='沒有可用的本機英文語音；可在裝置設定免費新增，或直接閱讀句子。';return;}
+  const u=new SpeechSynthesisUtterance(entry.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
+  status.textContent='正在朗讀…';
+  u.onend=()=>{if($('academySpeechStatus')===status)status.textContent='朗讀完成，可以再聽或自行跟讀。'};
+  u.onerror=()=>{if($('academySpeechStatus')===status)status.textContent='本機朗讀失敗；可直接閱讀句子。'};
+  window.speechSynthesis.speak(u);
+ }catch{status.textContent='本機朗讀暫不可用；可以直接看句子，不影響複習。';}
+}
+
+
+// v3.6 — source-linked independent weekend challenge. No combat or economic reward.
+const WC_TYPES={grammar:'文法',vocab:'單字片語',reading:'閱讀',listening:'聽力',order:'句子重組',dictation:'聽寫'};
+const WC_COUNTS={grammar:4,vocab:2,reading:1,listening:1,order:1,dictation:1};
+function wcTextKey(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function wcReleasedChallenge(data,w,date){
+ if(!w.open||!Object.hasOwn(data?.weeks||{},w.monday))return null;
+ const raw=data.weeks[w.monday]?.challenge;
+ if(!raw||raw.schema!==1||!Array.isArray(raw.questions)||raw.questions.length!==10)return null;
+ const days=academySourceDays(data,w,date),dailyIds=new Set((data.days||[]).flatMap(d=>(d.questions||[]).map(q=>q.id)));
+ const oldTexts=new Set(),seen=new Set(),counts={},questions=[];
+ for(const d of days)for(const q of d.questions)for(const s of [q,q.twin,q.vocab,q.reading,q.listening,q.order,q.dictation]){
+  if(!s)continue;for(const x of [s.prompt,s.passage,s.text,s.speechText,lessonSentence(s)]){const k=wcTextKey(x);if(k)oldTexts.add(k)}
+ }
+ for(let i=0;i<raw.questions.length;i++){
+  const q=raw.questions[i],id=(data?.course==='studio'?'studio-':'')+w.monday.replaceAll('-','')+'-wc'+String(i+1).padStart(2,'0');
+  if(!q||q.id!==id||dailyIds.has(id)||!Object.hasOwn(WC_COUNTS,q.type))return null;
+  const day=days.find(d=>d.id===q.sourceDate);
+  if(!day||!Array.isArray(q.sourceIds)||q.sourceIds.length<1||q.sourceIds.length>10||new Set(q.sourceIds).size!==q.sourceIds.length||!q.sourceIds.every(id=>typeof id==='string'&&day.questions.some(s=>s.id===id)))return null;
+  const prompt=academyText(q.prompt,400),explanation=academyText(q.explanation,800);
+  if(!prompt||!explanation)return null;
+  const item={id,type:q.type,sourceDate:q.sourceDate,sourceIds:[...q.sourceIds],prompt,explanation};
+  if(q.type==='reading'){item.passage=academyEnglish(q.passage);if(!item.passage)return null}
+  if(['listening','order','dictation'].includes(q.type)){item.text=academyEnglish(q.text);if(!item.text)return null}
+  if(q.type==='order'||q.type==='dictation'){
+   const words=item.text.split(/\s+/);if(words.length<3||words.length>22||!normalizeSentence(item.text))return null;
+   item.answer=item.text;
+  }else{
+   if(!Array.isArray(q.options)||q.options.length!==4||!q.options.every(x=>academyText(x,220)===x)||!q.options.every(x=>wcTextKey(x))||new Set(q.options.map(wcTextKey)).size!==4||!q.options.includes(q.answer))return null;
+   item.options=[...q.options];item.answer=q.answer;
+  }
+  // The author must also verify new semantics manually; reject exact/reformatted reuse here.
+  const contexts=[...new Set([wcTextKey(item.text||item.passage||item.prompt),wcTextKey(lessonSentence(item))].filter(Boolean))];
+  if(!contexts.length||contexts.some(context=>seen.has(context)||oldTexts.has(context))||(['grammar','vocab','reading'].includes(q.type)&&oldTexts.has(wcTextKey(prompt))))return null;
+  for(const context of contexts)seen.add(context);counts[q.type]=(counts[q.type]||0)+1;questions.push(item);
+ }
+ if(!Object.entries(WC_COUNTS).every(([type,count])=>counts[type]===count))return null;
+ return {schema:1,questions};
+}
+// Stable change detector, not an authorization mechanism. Never discard a child's record if the bank changes.
+function wcSignature(challenge){
+ let a=2166136261,b=5381;for(const c of JSON.stringify(challenge)){a=Math.imul(a^c.codePointAt(0),16777619);b=Math.imul(b,33)^c.codePointAt(0)}
+ return (a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0');
+}
+function weekendModel(data,p,date=TAIPEI_TODAY()){
+ const week=academyWeek(date),challenge=wcReleasedChallenge(data,week,date),recordKey=(data?.course==='studio'?'studio_':'')+week.monday,rec=p?.v3?.weekendChallenges?.[recordKey];
+ const signature=challenge?wcSignature(challenge):'';
+ const conflict=!!(rec&&challenge&&rec.signature!==signature);
+ const answers=conflict?{}:rec?.answers||{},questions=challenge?.questions||[];
+ const answered=questions.filter(q=>typeof answers[q.id]?.firstCorrect==='boolean');
+ const wrong=answered.filter(q=>!answers[q.id].firstCorrect);
+ const reviewed=!!(challenge&&!conflict&&rec?.reviewedOn);
+ const unlocked=!!(reviewed&&answered.length===10&&rec?.unlockedOn);
+ return {week,recordKey,challenge,signature,conflict,rec,answers,questions,answered,wrong,reviewed,unlocked,next:reviewed&&!unlocked?questions.find(q=>!answered.includes(q)):null};
+}
+// Future boss uses this gate; no boss/loot is created in v3.6.
+function weekendQualified(data,p,date=TAIPEI_TODAY()){return weekendModel(data,p,date).unlocked}
+function wcTransition(data,p,date,kind,payload={}){
+ const m=weekendModel(data,p,date);
+ if(!m.week.open||!m.challenge||m.conflict||payload.signature!==m.signature)return false;
+ if(kind==='review'){
+  if(m.rec)return false;
+  const a=adventure(p);a.weekendChallenges||={};a.weekendChallenges[m.recordKey]={signature:m.signature,reviewedOn:date,answers:{}};return true;
+ }
+ if(!m.reviewed||m.unlocked)return false;
+ const rec=m.rec;
+ if(kind==='finish'){
+  if(m.answered.length!==10)return false;
+  rec.unlockedOn=date;return true;
+ }
+ if(kind!=='answer'||!m.next||payload.id!==m.next.id)return false;
+ const q=m.next,value=academyText(payload.value,400);
+ if(!value)return false;
+ const audio=['listening','dictation'].includes(q.type),mode=payload.mode;
+ if(audio?!['local-audio','text-alternative'].includes(mode):mode!==q.type)return false;
+ if(q.options&&!q.options.includes(value))return false;
+ const firstCorrect=q.options?value===q.answer:normalizeSentence(value)===normalizeSentence(q.answer);
+ rec.answers||={};rec.answers[q.id]={firstCorrect,value,mode,date};
+ return true;
+}
+let wcUI={token:'',fallback:false,hidden:false,heard:false,pool:[],chosen:[]},wcNotice={token:'',text:''};
+function wcRunToken(m,p){return [currentUser?.id,Number(p._resetEpoch||0),m.recordKey,m.signature,m.next?.id||'gate'].join('|')}
+function wcLocalState(token,q){
+ if(wcUI.token!==token)wcUI={token,fallback:false,hidden:false,heard:false,pool:q?.type==='order'?orderPool(q.text.split(/\s+/),token):[],chosen:[]};
+ return wcUI;
+}
+function wcEnglish(text){return '<p class="academy-en" lang="en" translate="no">'+esc(text)+'</p>'}
+function wcResultHtml(m){
+ return '<div class="wc-result"><h3>綜合修行錯題解析</h3><p>首答答對 '+(m.answered.length-m.wrong.length)+' / 10。完成並看過解析即可取得資格，不要求滿分。</p>'+
+ (m.wrong.length?m.wrong.map(q=>'<details class="academy-detail" open><summary>'+esc(WC_TYPES[q.type])+' · '+esc(q.id)+'</summary><div class="academy-body">'+wcEnglish(q.prompt)+(q.passage?wcEnglish(q.passage):'')+(q.text&&q.text!==q.answer?wcEnglish(q.text):'')+'<p>你的答案：<span lang="en" translate="no">'+esc(m.answers[q.id].value)+'</span></p><p>正確答案：<strong lang="en" translate="no">'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+academySourceLabel(q.sourceIds)+'</div></details>').join(''):'<p>本次沒有答錯的題目。</p>')+'</div>';
+}
+function renderWeekendChallenge(p){
+ const m=weekendModel(bank,p),token=wcRunToken(m,p),q=m.next,st=wcLocalState(token,q);
+ const note='<p class="muted" id="wcNotice" aria-live="polite">'+esc(wcNotice.token===token?wcNotice.text:'')+'</p>';
+ const frame=(body)=>'<section class="academy-section wc-panel" id="weekendChallenge"><h3>週末綜合修行</h3><p>4 文法 · 2 單字 · 1 閱讀 · 1 聽力 · 1 組句 · 1 聽寫</p>'+body+note+'</section>';
+ if(!m.challenge)return frame('<p class="academy-note">本週尚無通過核對的獨立綜合題組。先自由複習已收錄教材；不補造題目，也不要求補課。</p>');
+ if(m.conflict)return frame('<p class="academy-note">本週題組有變更，已保存的修行紀錄保留。請待題庫核對後繼續；不會清除或重新給予資格。</p>');
+ if(!m.reviewed)return frame('<p>先看下方的個人錯題解析與每日教材重點。缺課或沒做過平日題也能參加。</p><p><a href="#academyReview">前往本週重點及錯題</a></p>'+btn('已閱讀重點及個人錯題解析','wc_review',token,false,''));
+ const progress='<div class="wc-progress"><strong>已完成 '+m.answered.length+' / 10</strong>'+bar(m.answered.length,10)+'<small>逐題保存，可在星期六、日分次進行。不消耗氣血或銀兩。</small></div>';
+ if(m.unlocked)return frame(progress+'<div class="academy-note"><strong>本週綜合修行已完成 · 週末活動資格已取得</strong><p>本週資格只取得一次；不發放戰鬥獎勵。四階段共同首領尚未開放。</p></div>'+wcResultHtml(m));
+ if(!q)return frame(progress+wcResultHtml(m)+btn('已看完錯題解析，完成本週修行','wc_finish',token,false,''));
+ let controls='',audio='';
+ const aud=['listening','dictation'].includes(q.type);
+ if(aud){
+  if(!st.fallback){
+   audio='<div class="listen-panel">'+btn('▶ 播放英文','wc_speak','normal|'+token,false,'')+btn('慢速','wc_speak','slow|'+token)+btn('改用無音替代','wc_fallback',token)+'<small id="wcAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答或再聽。':'僅用裝置本機免費英文語音；沒有語音時可改用無音替代。')+'</small></div>';
+  }else{
+   audio='<div class="academy-note">無音替代 · 記為閱讀／文字記憶練習，不假稱聽力成績。'+(q.type==='dictation'&&st.hidden?'<p>句子已遮住，請寫下剛才讀到的內容。</p>':wcEnglish(q.text))+(q.type==='dictation'?btn(st.hidden?'再看一次':'遮住句子，開始輸入','wc_hide',token):'')+btn('改用本機朗讀','wc_audio',token)+'</div>';
+  }
+ }
+ const ready=!aud||st.heard||(st.fallback&&(q.type==='listening'||st.hidden));
+ if(q.options)controls='<div class="wc-options">'+q.options.map((v,i)=>btn(v,'wc_choice',i+'|'+token,!ready)).join('')+'</div>';
+ else if(q.type==='dictation')controls='<label for="wcTyped">輸入完整句子（大小寫、常見標點不扣分）</label><input id="wcTyped" lang="en" translate="no" autocomplete="off" maxlength="400" '+(!ready?'disabled':'')+'>'+btn('送出句子','wc_typed',token,!ready,'');
+ else{const selected=new Set(st.chosen);controls='<div class="order-zone" aria-label="你正在組成的句子">'+(selected.size?st.chosen.map(i=>btn(st.pool.find(x=>x.i===i).word,'wc_remove',i+'|'+token,false,'')).join(''):'<small>按順序選單字，點擊已選字可移除。</small>')+'</div><div class="order-pool">'+st.pool.filter(x=>!selected.has(x.i)).map(x=>btn(x.word,'wc_add',x.i+'|'+token)).join('')+'</div>'+btn('送出句子','wc_order',token,selected.size!==st.pool.length,'')+btn('清空','wc_clear',token,!selected.size)}
+ const previous=m.answered.at(-1);
+ return frame(progress+(previous?'<details class="academy-detail"><summary>上一題解析 · '+(m.answers[previous.id].firstCorrect?'答對':'再看一遍')+'</summary><div class="academy-body"><p>正確答案：'+esc(previous.answer)+'</p><p>'+esc(previous.explanation)+'</p></div></details>':'')+'<article class="wc-question"><small>第 '+(m.answered.length+1)+' 題 · '+esc(WC_TYPES[q.type])+'</small>'+ (q.passage?wcEnglish(q.passage):'')+wcEnglish(q.prompt)+audio+controls+'</article>');
+}
+function wcSpeech(q,token,rate){
+ const status=$('wcAudioStatus'),st=wcUI;if(!status||st.fallback)return;
+ stopSpeech();
+ try{
+  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+  if(!voice){status.textContent='沒有可用本機英文語音，請按無音替代。';return;}
+  const u=new SpeechSynthesisUtterance(q.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
+  status.textContent='正在播放…';
+  u.onend=()=>{if(wcUI===st&&st.token===token&&!st.fallback&&activeTab==='academy'&&currentUser&&wcRunToken(weekendModel(bank,getP()),getP())===token){const draft=$('wcTyped')?.value||'';st.heard=true;renderAcademy();const input=$('wcTyped');if(input&&draft)input.value=draft}};
+  u.onerror=()=>{if($('wcAudioStatus')===status)status.textContent='朗讀失敗，請改用無音替代。'};
+  window.speechSynthesis.speak(u);
+ }catch{status.textContent='本機朗讀不可用，請改用無音替代。'}
+}
+async function weekendAction(act,key){
+ if(!currentUser||activeTab!=='academy'||saving||inFlight)return;
+ const p=getP(),m=weekendModel(bank,p),token=wcRunToken(m,p),q=m.next,st=wcLocalState(token,q);
+ if(!m.challenge||m.conflict||m.unlocked)return;
+ const keyed=['wc_choice','wc_add','wc_remove','wc_speak'].includes(act),sep=key.indexOf('|'),prefix=keyed?key.slice(0,sep):'';
+ if((keyed?key.slice(sep+1):key)!==token||(keyed&&sep<0))return;
+ let kind='',payload={signature:m.signature},value='';
+ if(act==='wc_review')kind='review';
+ else if(act==='wc_finish')kind='finish';
+ else if(!q)return;
+ else if(['wc_speak','wc_fallback','wc_audio','wc_hide'].includes(act)){
+  if(!['listening','dictation'].includes(q.type))return;
+  if(act==='wc_speak'){if(['normal','slow'].includes(prefix))wcSpeech(q,token,prefix);return}
+  stopSpeech();
+  if(act==='wc_fallback'){st.fallback=true;st.heard=false;st.hidden=false}
+  if(act==='wc_audio'){st.fallback=false;st.heard=false;st.hidden=false}
+  if(act==='wc_hide'&&st.fallback&&q.type==='dictation')st.hidden=!st.hidden;
+  renderAcademy();return;
+ }else if(['wc_add','wc_remove','wc_clear','wc_order'].includes(act)){
+  if(q.type!=='order')return;
+  if(act==='wc_order'){if(st.chosen.length!==st.pool.length)return;value=st.chosen.map(i=>st.pool.find(x=>x.i===i).word).join(' ')}
+  else{const i=Number(prefix);if(act==='wc_clear')st.chosen=[];else if(st.pool.some(x=>x.i===i)){if(act==='wc_add'&&!st.chosen.includes(i))st.chosen.push(i);if(act==='wc_remove')st.chosen=st.chosen.filter(x=>x!==i)}renderAcademy();return}
+ }else if(act==='wc_choice'&&q.options){const i=Number(prefix);if(!Number.isInteger(i)||!q.options[i])return;value=q.options[i]}
+ else if(act==='wc_typed'&&q.type==='dictation'){value=$('wcTyped')?.value||'';if(!value.trim()){const notice=$('wcNotice');if(notice)notice.textContent='請先輸入句子再送出。';return}}
+ else return;
+ if(!kind){
+  const audio=['listening','dictation'].includes(q.type);
+  if(audio&&!(st.heard||st.fallback&&(q.type==='listening'||st.hidden)))return;
+  kind='answer';payload={...payload,id:q.id,value,mode:audio?(st.fallback?'text-alternative':'local-audio'):q.type};
+ }
+ if(!wcTransition(bank,p,TAIPEI_TODAY(),kind,payload))return;
+ stopSpeech();inFlight=true;
+ try{await saveProfile(p,{strictLocal:true});wcNotice={token:'',text:''}}
+ catch(e){const current=getP();wcNotice={token:wcRunToken(weekendModel(bank,current),current),text:'未能儲存：'+(e.message||'請重試')};}
+ finally{inFlight=false;if(currentUser&&activeTab==='academy')renderAcademy()}
+}
+
+
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopSpeech();else refreshReleasedLessons()});
 await initStorage();
 await loadQuestions();
 renderAll();
