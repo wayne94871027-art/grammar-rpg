@@ -1,0 +1,232 @@
+--- a/index.html
++++ b/index.html
+@@ -144,7 +144,7 @@
+ </style></head>
+ <body>
+   <header class="masthead">
+-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.9</div></div></div>
++    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.10</div></div></div>
+     <span id="connectionStatus" class="status">離線試玩</span>
+   </header>
+   <main class="shell">
+@@ -283,6 +283,7 @@
+ </div>
+ 
+   </main><footer>墨韻奇譚 · 英文學習冒險</footer>
++  <script src="./audio/voice-v1/catalog.js"></script>
+   <script type="module">
+ 
+     const FIREBASE_CONFIG = {
+@@ -998,11 +999,7 @@
+ function speakReview(key){
+  const [id,slow]=key.split('|'),item=reviewSpeechTexts.get(id);
+  if(!item||item.role!==currentUser?.id||item.course!==activeCourse)return;
+- stopSpeech();try{
+-  const voice=hasFreeSpeech()?window.speechSynthesis.getVoices().find(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):null;
+-  if(!voice){alert('此裝置沒有免費本機英文語音；仍可閱讀英文及中文解析。');return}
+-  const u=new SpeechSynthesisUtterance(item.text);u.lang=voice.lang;u.voice=voice;u.rate=slow==='slow'?.75:.95;window.speechSynthesis.speak(u);
+- }catch{alert('本機朗讀暫時不可用。')}
++ playEnglish(item.text,slow==='slow'?.75:.95,{failure:msg=>alert(msg)});
+ }
+ function reviewCard(r,{speech=true}={}){
+  const opts=Array.isArray(r.options)?r.options:[],reasons=Array.isArray(r.reasons)?r.reasons:[],examples=Array.isArray(r.examples)?r.examples:[];
+@@ -1618,7 +1615,7 @@
+ function dictationSource(q){
+  const d=q.dictation||{},text=d.text||q.listening?.text||q.listening?.speechText||lessonSentence(q);
+  if(typeof text!=='string'||!text.trim()||text.length>220||!/[A-Za-z]/.test(text)||/[㐀-鿿]/.test(text))return null;
+- const audio=safeLessonAudio(d.audio)?d.audio:undefined;if(!audio&&!hasFreeSpeech())return null;
++ const audio=safeLessonAudio(d.audio)?d.audio:undefined;if(!audio&&!hasLessonSpeech(text))return null;
+  return {prompt:d.prompt||'聽完後，輸入你聽見的完整英文句子。大小寫、常見標點不扣分。',answer:text,text,audio,explanation:d.explanation||q.explanation||'',options:[]};
+ }
+ let orderState={token:null,chosen:[],pool:[]};
+@@ -1657,28 +1654,84 @@
+  const l=q.listening;if(l&&typeof l.answer==='string'&&Array.isArray(l.options)&&l.options.includes(l.answer)){
+   if(safeLessonAudio(l.audio))return l;
+   const text=l.text||l.speechText;
+-  if(hasFreeSpeech()&&typeof text==='string'&&text.trim()&&text.length<=1000)return {...l,text,prompt:l.prompt||'聽完後選出正確答案。'};
++  if(hasLessonSpeech(text)&&typeof text==='string'&&text.trim()&&text.length<=1000)return {...l,text,prompt:l.prompt||'聽完後選出正確答案。'};
+  }
+- if(!hasFreeSpeech()||typeof q.prompt!=='string'||typeof q.answer!=='string'||!Array.isArray(q.options)||!q.options.includes(q.answer)||!/^[A-Za-z][A-Za-z\s'’.-]*$/.test(q.answer)||!/[A-Za-z]/.test(q.prompt)||/[\u3400-\u9fff]/.test(q.prompt))return null;
++ if(typeof q.prompt!=='string'||typeof q.answer!=='string'||!Array.isArray(q.options)||!q.options.includes(q.answer)||!/^[A-Za-z][A-Za-z\s'’.-]*$/.test(q.answer)||!/[A-Za-z]/.test(q.prompt)||/[\u3400-\u9fff]/.test(q.prompt))return null;
+  const blanks=q.prompt.match(/_{2,}/g);if(blanks?.length!==1)return null;
+- const text=q.prompt.replace(/_{2,}/,q.answer);
++ const text=q.prompt.replace(/_{2,}/,q.answer);if(!hasLessonSpeech(text))return null;
+  return {text,prompt:'聽完完整句子，選出你聽到的單字或片語。',options:q.options,answer:q.answer,explanation:q.explanation||'','derived':true};
+ }
+-function stopSpeech(){try{window.speechSynthesis?.cancel()}catch{}}
++// v3.10: device voice first, static same-origin MP3 fallback. No remote synthesis.
++let speechEpoch=0,activeSpeechAudio=null;
++const speechPacks=new Map();
++function speechPack(text){
++ const key=typeof text==='string'?text.trim():'',cat=window.GRAMMAR_SPEECH_CATALOG;
++ const name=cat&&Object.prototype.hasOwnProperty.call(cat,key)?cat[key]:'';
++ return typeof name==='string'&&/^pack-[0-9a-f]{2}\.json(?:\?v=[0-9a-f]+)?$/.test(name)?name:'';
++}
++function hasLessonSpeech(text){return !!speechPack(text)||hasFreeSpeech()}
++function loadSpeechPack(name){
++ if(!name||typeof fetch!=='function')return Promise.reject(Error('missing audio'));
++ if(!speechPacks.has(name)){
++  const load=fetch('./audio/voice-v1/'+name,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('audio unavailable');return r.json()}).then(data=>{if(!data||typeof data!=='object'||Array.isArray(data))throw Error('invalid audio pack');return data});
++  const entry={load,data:null};speechPacks.set(name,entry);
++  load.then(data=>{entry.data=data},()=>{if(speechPacks.get(name)===entry)speechPacks.delete(name)});
++ }
++ return speechPacks.get(name).load;
++}
++function prefetchSpeech(text){const name=speechPack(text);if(name)void loadSpeechPack(name).catch(()=>{})}
++function stopSpeech(){
++ speechEpoch++;const a=activeSpeechAudio;activeSpeechAudio=null;
++ if(a){a.onended=null;a.onerror=null;try{a.pause();a.removeAttribute('src');a.load()}catch{}}
++ try{window.speechSynthesis?.cancel()}catch{}
++}
++function playEnglish(text,rate,{status=null,complete=()=>{},failure=null,source=''}={}){
++ stopSpeech();const epoch=speechEpoch,key=typeof text==='string'?text.trim():'';
++ const alive=()=>speechEpoch===epoch,show=msg=>{if(alive()&&status)status.textContent=msg};
++ const fail=msg=>{if(!alive())return;show(msg);if(failure)failure(msg)};
++ const done=()=>{if(!alive())return;show('播放完成，可以再次聆聽。');complete()};
++ const playFile=src=>{
++  if(!alive())return;
++  try{
++   const audio=new Audio(src);activeSpeechAudio=audio;audio.preload='auto';
++   audio.playbackRate=rate===.75?.75:1;audio.preservesPitch=true;
++   audio.onended=()=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;done()}};
++   audio.onerror=()=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;fail('音檔無法播放，請確認網路並重試。')}};
++   show('正在播放教材音檔…');
++   const result=audio.play();if(result?.catch)result.catch(e=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;fail(e?.name==='NotAllowedError'?'音檔已準備完成，請再按一次播放英文。':'音檔播放失敗，請再試一次。')}});
++  }catch{fail('此裝置暫時無法播放音檔，請重試。')}
++ };
++ const backup=()=>{
++  if(!alive())return;
++  if(safeLessonAudio(source)){playFile(source);return}
++  const name=speechPack(key);
++  if(!name){fail('沒有可用的本機英文語音，且本題尚無教材音檔；可稍後重試或改用無音練習。');return}
++  const use=data=>{
++   if(!alive())return;
++   const mp3=Object.prototype.hasOwnProperty.call(data,key)?data[key]:null;
++   if(typeof mp3!=='string'||!mp3||mp3.length>1000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(mp3)){fail('教材音檔未能讀取，請重新整理後再試。');return}
++   playFile('data:audio/mpeg;base64,'+mp3);
++  };
++  const cached=speechPacks.get(name)?.data;
++  if(cached){use(cached);return}
++  show('正在載入教材音檔…');loadSpeechPack(name).then(use,()=>fail('教材音檔載入失敗，請確認網路並再試。'));
++ };
++ if(safeLessonAudio(source)){backup();return}
++ try{
++  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
++  if(!voice||!key){backup();return}
++  const u=new SpeechSynthesisUtterance(key);u.lang=voice.lang;u.voice=voice;u.rate=rate===.75?.75:.95;
++  u.onend=done;u.onerror=backup;show('正在播放…');window.speechSynthesis.speak(u);
++ }catch{backup()}
++}
+ function playbackListening(rate,token){
+- const ctx=getRunContext(getP()),src=ctx.it?.src;if(ctx.token!==token||!['listening','dictation'].includes(ctx.it?.ref.variant)||!src?.text||!hasFreeSpeech())return;
+- stopSpeech();const u=new SpeechSynthesisUtterance(src.text);u.lang='en-US';u.rate=rate===0.75?0.75:0.95;
+- const voices=window.speechSynthesis.getVoices().filter(v=>v.localService&&/^en(?:-|$)/i.test(v.lang));
+- const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0],status=$('listenStatus');
+- if(!voice){if(status)status.textContent='尚未找到裝置上的英文語音。請在系統語音設定新增免費英文語音，或換用其他裝置。';return;}
+- u.voice=voice;if(status)status.textContent='正在播放…';
+- u.onend=()=>{if($('listenStatus')===status&&status)status.textContent='播放完成，可以再次聆聽。'};
+- u.onerror=()=>{if($('listenStatus')===status&&status)status.textContent='無法播放，請確認裝置的英文語音或改用其他裝置。'};
+- try{window.speechSynthesis.speak(u)}catch{if(status)status.textContent='此裝置暫時無法朗讀。'}
++ const ctx=getRunContext(getP()),src=ctx.it?.src;
++ if(ctx.token!==token||!['listening','dictation'].includes(ctx.it?.ref.variant)||!src||(!src.text&&!safeLessonAudio(src.audio)))return;
++ playEnglish(src.text,rate,{status:$('listenStatus'),source:src.audio});
+ }
+ function renderListening(it,token){const src=it.src;
+- if(safeLessonAudio(src.audio))return '<audio controls preload="none" src="'+esc(src.audio)+'"></audio>';
+- return '<div class="listen-panel"><div class="row">'+btn('▶ 播放英文','listen','normal|'+token,false,'')+btn('慢速聆聽','listen','slow|'+token,false,'secondary')+'</div><small id="listenStatus" aria-live="polite">使用裝置英文語音，遊戲不需語音 API。可以反覆聽並先跟讀一次。</small></div>';
++ prefetchSpeech(src.text);
++ return '<div class="listen-panel"><div class="row">'+btn('▶ 播放英文','listen','normal|'+token,false,'')+btn('慢速聆聽','listen','slow|'+token,false,'secondary')+'</div><small id="listenStatus" aria-live="polite">支援裝置英文語音及預製教材音檔，無須付費語音 API。可重複聆聽。</small></div>';
+ }
+ 
+ // v3.5 — 週末書院：唯讀、台灣週期、來源可追溯。此段與候選 index.html 內嵌程式一致。
+@@ -1787,7 +1840,7 @@
+  const labels=['一','二','三','四','五'];
+  const heading='<div class="academy-banner"><h3>'+esc(m.monday)+' ～ '+esc(m.dates[4])+' · 本週書院</h3><p>先看重點，再把不熟悉的句子朗讀、跟讀及看解析。不計分、不扣資源、不需要麥克風。</p><div class="academy-stats"><div><small>已有教材題庫</small><strong>'+m.available+'/5 日</strong></div><div><small>已收錄正式題</small><strong>'+m.questionCount+'/50</strong></div><div><small>個人首答紀錄</small><strong>'+m.answered+'/'+m.questionCount+'</strong></div><div><small>個人錯題</small><strong>'+m.wrong.length+' 題</strong></div></div></div>';
+  const coverage='<div class="academy-days">'+m.days.map((d,i)=>'<div class="'+(d.questions.length>=10?'academy-full':'')+'"><strong>週'+labels[i]+'</strong><span>'+esc(d.id.slice(5))+'</span><small>'+(!d.questions.length?'未收錄':d.questions.length+'/10 題')+'</small></div>').join('')+'</div>';
+- const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速使用裝置本機英文語音；沒有英文語音仍可看句子與解析，不會鎖住複習。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+(hasFreeSpeech()?'按句子旁的朗讀鍵，不會啟動錄音。':'此裝置不支援本機朗讀，請直接閱讀英文句子。')+'</p></div>';
++ const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速支援裝置語音與教材音檔；皆不可用時仍可閱讀句子與解析。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+'按句子旁的朗讀鍵，不會啟動錄音。'+'</p></div>';
+  const personal='<section class="academy-section"><h3>我的錯題 · '+esc(p.name)+'</h3>'+(m.wrong.length?m.wrong.map(q=>'<details class="academy-detail"><summary>'+esc(q.title)+' <span class="badge">'+(q.mastered?'已掌握':'待複習')+'</span></summary><div class="academy-body"><small>'+esc(q.day)+' · '+esc(q.id)+(q.firstWrong?' · 首答錯誤':' · 錯題池')+'</small><p class="academy-en" lang="en" translate="no">'+esc(q.prompt)+'</p><p>正確答案：<strong>'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+(!q.correct?'':'<p class="academy-en" lang="en" translate="no">'+esc(q.correct)+'</p>'+academySpeechButtons(q.key))+'</div></details>').join(''):'<p class="muted">本週現有教材沒有你的錯題紀錄。未作答的題目不列入錯題，也不要求補課。</p>')+'</section>';
+  const lesson='<section class="academy-section"><h3>每日教材重點</h3>'+(m.available?m.days.filter(d=>d.questions.length).map((d,i)=>'<details class="academy-detail academy-lesson" '+(i===0?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">'+d.questions.length+'/10 題</span></summary><div class="academy-body"><h3>文法、句型與正反對照</h3>'+d.legends.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p>'+(g.correct?'<p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>':'<p>'+esc(g.prompt||'')+' → '+esc(g.answer||'')+'</p>')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ '+(g.derived?'此題干擾':'常見錯誤')+'</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+'<h3>重點單字與片語</h3>'+(d.vocab.length?d.vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+(v.example?'<p class="academy-en" lang="en" translate="no">'+esc(v.example)+'</p>':'')+academySourceLabel(v.sourceIds)+'</article>').join(''):'<p class="muted">尚無已核對的單字／片語附註；不額外編造教材。</p>')+'<h3>朗讀與跟讀句子</h3>'+(d.sentences.length?d.sentences.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p class="muted">'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join(''):'<p class="muted">尚無適合朗讀的完整英文句子。</p>')+'</div></details>').join(''):'<p class="muted">本週尚無已核對的平日教材。收到照片並完成正式題庫後，書院會自動顯示；不會以示範題冒充本週課文。</p>')+'</section>';
+  el.innerHTML=heading+coverage+(m.questionCount<50?'<p class="academy-note">只複習已收錄的內容。缺少的日期與不足十題的日期不會補造題目，也沒有補課處罰。</p>':'')+renderWeekendChallenge(p)+'<div id="academyReview">'+personal+audio+lesson+'<p><a href="#weekendChallenge">回到週末綜合修行</a></p></div>';
+@@ -1798,20 +1851,9 @@
+  if(!['normal','slow'].includes(rate))return;
+  const m=academyModel(bank,getP()),entry=m.speech.find(e=>e.key===id),status=$('academySpeechStatus');
+  if(!m.open||!entry||!status)return;
+- stopSpeech();
+- if(!hasFreeSpeech()){status.textContent='此裝置不支援本機朗讀；仍可看句子及解析。';return;}
+- try{
+-  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)),voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+-  if(!voice){status.textContent='沒有可用的本機英文語音；可在裝置設定免費新增，或直接閱讀句子。';return;}
+-  const u=new SpeechSynthesisUtterance(entry.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
+-  status.textContent='正在朗讀…';
+-  u.onend=()=>{if($('academySpeechStatus')===status)status.textContent='朗讀完成，可以再聽或自行跟讀。'};
+-  u.onerror=()=>{if($('academySpeechStatus')===status)status.textContent='本機朗讀失敗；可直接閱讀句子。'};
+-  window.speechSynthesis.speak(u);
+- }catch{status.textContent='本機朗讀暫不可用；可以直接看句子，不影響複習。';}
++ playEnglish(entry.text,rate==='slow'?.75:.95,{status});
+ }
+ 
+-
+ // v3.6 — source-linked independent weekend challenge. No combat or economic reward.
+ const WC_TYPES={grammar:'文法',vocab:'單字片語',reading:'閱讀',listening:'聽力',order:'句子重組',dictation:'聽寫'};
+ const WC_COUNTS={grammar:4,vocab:2,reading:1,listening:1,order:1,dictation:1};
+@@ -1916,10 +1958,11 @@
+  let controls='',audio='';
+  const aud=['listening','dictation'].includes(q.type);
+  if(aud){
++  if(!st.fallback)prefetchSpeech(q.text);
+   if(!st.fallback){
+-   audio='<div class="listen-panel">'+btn('▶ 播放英文','wc_speak','normal|'+token,false,'')+btn('慢速','wc_speak','slow|'+token)+btn('改用無音替代','wc_fallback',token)+'<small id="wcAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答或再聽。':'僅用裝置本機免費英文語音；沒有語音時可改用無音替代。')+'</small></div>';
++   audio='<div class="listen-panel">'+btn('▶ 播放英文','wc_speak','normal|'+token,false,'')+btn('慢速','wc_speak','slow|'+token)+btn('改用無音替代','wc_fallback',token)+'<small id="wcAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答或再聽。':'使用免費裝置語音或教材音檔；無法播放時可改用無音替代。')+'</small></div>';
+   }else{
+-   audio='<div class="academy-note">無音替代 · 記為閱讀／文字記憶練習，不假稱聽力成績。'+(q.type==='dictation'&&st.hidden?'<p>句子已遮住，請寫下剛才讀到的內容。</p>':wcEnglish(q.text))+(q.type==='dictation'?btn(st.hidden?'再看一次':'遮住句子，開始輸入','wc_hide',token):'')+btn('改用本機朗讀','wc_audio',token)+'</div>';
++   audio='<div class="academy-note">無音替代 · 記為閱讀／文字記憶練習，不假稱聽力成績。'+(q.type==='dictation'&&st.hidden?'<p>句子已遮住，請寫下剛才讀到的內容。</p>':wcEnglish(q.text))+(q.type==='dictation'?btn(st.hidden?'再看一次':'遮住句子，開始輸入','wc_hide',token):'')+btn('改用語音播放','wc_audio',token)+'</div>';
+   }
+  }
+  const ready=!aud||st.heard||(st.fallback&&(q.type==='listening'||st.hidden));
+@@ -1930,16 +1973,7 @@
+ }
+ function wcSpeech(q,token,rate){
+  const status=$('wcAudioStatus'),st=wcUI;if(!status||st.fallback)return;
+- stopSpeech();
+- try{
+-  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+-  if(!voice){status.textContent='沒有可用本機英文語音，請按無音替代。';return;}
+-  const u=new SpeechSynthesisUtterance(q.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
+-  status.textContent='正在播放…';
+-  u.onend=()=>{if(wcUI===st&&st.token===token&&!st.fallback&&activeTab==='academy'&&currentUser&&wcRunToken(weekendModel(bank,getP()),getP())===token){const draft=$('wcTyped')?.value||'';st.heard=true;renderAcademy();const input=$('wcTyped');if(input&&draft)input.value=draft}};
+-  u.onerror=()=>{if($('wcAudioStatus')===status)status.textContent='朗讀失敗，請改用無音替代。'};
+-  window.speechSynthesis.speak(u);
+- }catch{status.textContent='本機朗讀不可用，請改用無音替代。'}
++ playEnglish(q.text,rate==='slow'?.75:.95,{status,complete:()=>{if(wcUI===st&&st.token===token&&!st.fallback&&activeTab==='academy'&&currentUser&&wcRunToken(weekendModel(bank,getP()),getP())===token){const draft=$('wcTyped')?.value||'';st.heard=true;renderAcademy();const input=$('wcTyped');if(input&&draft)input.value=draft}}});
+ }
+ async function weekendAction(act,key){
+  if(!currentUser||activeTab!=='academy'||saving||inFlight)return;
+@@ -2103,7 +2137,8 @@
+  if(!q)return frame(head+progress+wbResults(o)+btn('已閱讀解析，確認個人戰果','wb_finish',token,false,''));
+  let controls='',audio='';
+  if(q.type==='listening'){
+-  audio=st.fallback?'<div class="academy-note">無音替代 · 記錄為閱讀練習'+wcEnglish(q.text)+btn('改用本機朗讀','wb_audio',token)+'</div>':'<div class="listen-panel">'+btn('▶ 播放英文','wb_speak','normal|'+token)+btn('慢速','wb_speak','slow|'+token)+btn('改用無音替代','wb_fallback',token)+'<small id="wbAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答。':'只使用裝置本機免費英語語音。')+'</small></div>';
++  if(!st.fallback)prefetchSpeech(q.text);
++  audio=st.fallback?'<div class="academy-note">無音替代 · 記錄為閱讀練習'+wcEnglish(q.text)+btn('改用語音播放','wb_audio',token)+'</div>':'<div class="listen-panel">'+btn('▶ 播放英文','wb_speak','normal|'+token)+btn('慢速','wb_speak','slow|'+token)+btn('改用無音替代','wb_fallback',token)+'<small id="wbAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答。':'只使用裝置本機免費英語語音。')+'</small></div>';
+  }
+  const ready=q.type!=='listening'||st.heard||st.fallback;
+  if(q.options)controls='<div class="wc-options">'+q.options.map((v,i)=>btn(v,'wb_choice',i+'|'+token,!ready)).join('')+'</div>';
+@@ -2112,16 +2147,7 @@
+ }
+ function wbSpeech(q,token,rate){
+  const status=$('wbAudioStatus'),st=wbUI;if(!status||st.fallback)return;
+- stopSpeech();
+- try{
+-  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+-  if(!voice){status.textContent='沒有可用本機英文語音，請使用無音替代。';return}
+-  const u=new SpeechSynthesisUtterance(q.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
+-  status.textContent='正在播放…';
+-  u.onend=()=>{if(currentUser&&activeTab==='raid'&&wbUI===st&&st.token===token&&!st.fallback){const {m,p}=wbContext();if(wbToken(m,p)===token){st.heard=true;renderRaid()}}};
+-  u.onerror=()=>{if($('wbAudioStatus')===status)status.textContent='朗讀失敗，請使用無音替代。'};
+-  window.speechSynthesis.speak(u);
+- }catch{status.textContent='朗讀不可用，請使用無音替代。'}
++ playEnglish(q.text,rate==='slow'?.75:.95,{status,complete:()=>{if(currentUser&&activeTab==='raid'&&wbUI===st&&st.token===token&&!st.fallback){const {m,p}=wbContext();if(wbToken(m,p)===token){st.heard=true;renderRaid()}}}});
+ }
+ async function weekendBossAction(act,key){
+  if(!currentUser||activeTab!=='raid'||saving||inFlight||(cloudMode&&!cloudReady))return;

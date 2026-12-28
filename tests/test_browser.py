@@ -73,9 +73,9 @@ with sync_playwright() as p:
   assert len(ui.locator('.academy-lesson').all())==1
   ok('actual legacy bank: 1/5 days, 3/50 questions and 4 missing; known grammar/vocabulary/twin visible')
   ui.get_by_role('button',name='▶ 朗讀').first.click()
-  assert '沒有可用的本機英文語音' in page.locator('#academySpeechStatus').inner_text()
+  page.wait_for_function("/正在播放教材音檔|播放完成/.test(document.querySelector('#academySpeechStatus').textContent)")
   assert page.evaluate('window.__voiceCalls.length')==0
-  ok('no local English voice: text fallback, no paid or remote voice')
+  ok('no local English voice: static MP3 fallback, no paid or remote voice')
   assert stored(page)==initial
   ok('opening and voice attempts never change local profile/rewards')
   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
