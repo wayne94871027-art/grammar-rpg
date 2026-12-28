@@ -120,6 +120,11 @@ with sync_playwright() as p:
   # old button token captured; wrong answer then try replay via same stale token.
   old=page.locator('[data-act=answer]').filter(has_text='reading').first.get_attribute('data-key')
   page.locator('[data-act=answer]').filter(has_text='reading').first.click()
+  gate=page.locator('#answerReview');gate.wait_for()
+  assert 'Synthetic learner 1' in gate.inner_text() and gate.locator('.ar-option').count()==4
+  assert 'reading' in gate.locator('.ar-bad').inner_text() and 'reads' in gate.locator('.ar-good').inner_text()
+  assert page.locator('.question-card').count()==0
+  before_gate=stored(page);gate.locator('[data-act=review_next]').click();assert stored(page)==before_gate
   page.wait_for_function("document.querySelector('.question-text')?.textContent.includes('Synthetic learner 2')")
   first=stored(page)
   assert first[a]['dailyProgress']['2026-12-21']['answers']['TEST-20261221-q01']['firstCorrect'] is False
