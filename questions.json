@@ -2142,5 +2142,2071 @@
         }
       ]
     }
-  ]
+  ],
+  "tracks": {
+    "studio": {
+      "days": [
+        {
+          "id": "2026-12-28",
+          "title": "12/28 十一位聽障人士給 NASA 的啟示（上）｜What Eleven Deaf Men Taught NASA",
+          "bossName": "星穹試煉",
+          "questions": [
+            {
+              "id": "studio-20261228-q01",
+              "subject": "English",
+              "grammar": "No sooner 倒裝＋than",
+              "prompt": "No sooner ______ the team completed the simulation than a warning light appeared.",
+              "options": [
+                "has",
+                "did",
+                "had",
+                "was"
+              ],
+              "answer": "had",
+              "hint": "No sooner 放句首，需要倒裝，先發生的動作用過去完成式。",
+              "explanation": "No sooner had + 主詞 + 過去分詞 + than + 主詞 + 過去式，表示前一件事才發生，後一件事便發生。",
+              "twin": {
+                "prompt": "No sooner ______ the engineers started the test than the equipment stopped.",
+                "options": [
+                  "has",
+                  "had",
+                  "did",
+                  "were"
+                ],
+                "answer": "had",
+                "hint": "No sooner 放句首，需要倒裝，先發生的動作用過去完成式。",
+                "explanation": "No sooner had + 主詞 + 過去分詞 + than + 主詞 + 過去式，表示前一件事才發生，後一件事便發生。"
+              },
+              "reading": {
+                "passage": "NASA wanted to learn how weightlessness affects people. Many early participants became so motion sick during simulations that the researchers could not collect the information they needed.",
+                "prompt": "What made the early simulations less useful?",
+                "options": [
+                  "The researchers had already collected enough data.",
+                  "The volunteers could not read the instructions.",
+                  "Participants developed motion sickness.",
+                  "The agency had stopped studying space."
+                ],
+                "answer": "Participants developed motion sickness.",
+                "explanation": "早期受試者嚴重暈動，令研究難以取得有效資料。"
+              },
+              "listening": {
+                "text": "No sooner had the engineers started the test than the equipment stopped.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "has",
+                  "did",
+                  "were",
+                  "had"
+                ],
+                "answer": "had",
+                "explanation": "No sooner had + 主詞 + 過去分詞 + than + 主詞 + 過去式，表示前一件事才發生，後一件事便發生。"
+              }
+            },
+            {
+              "id": "studio-20261228-q02",
+              "subject": "English",
+              "grammar": "No sooner ... than",
+              "prompt": "No sooner had the capsule entered orbit ______ the crew began its next task.",
+              "options": [
+                "than",
+                "when",
+                "that",
+                "while"
+              ],
+              "answer": "than",
+              "hint": "No sooner 的固定連接詞不是 when。",
+              "explanation": "No sooner ... than ... 是固定搭配，意思是「一……就……」。",
+              "twin": {
+                "prompt": "No sooner had the experiment ended ______ the assistant collected the results.",
+                "options": [
+                  "when",
+                  "then",
+                  "that",
+                  "than"
+                ],
+                "answer": "than",
+                "hint": "No sooner 的固定連接詞不是 when。",
+                "explanation": "No sooner ... than ... 是固定搭配，意思是「一……就……」。"
+              },
+              "listening": {
+                "text": "No sooner had the experiment ended than the assistant collected the results.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "than",
+                  "when",
+                  "then",
+                  "that"
+                ],
+                "answer": "than",
+                "explanation": "No sooner ... than ... 是固定搭配，意思是「一……就……」。"
+              },
+              "order": {
+                "text": "No sooner had the test begun than the alarm sounded.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：No sooner had the test begun than the alarm sounded. No sooner ... than ... 是固定搭配，意思是「一……就……」。"
+              }
+            },
+            {
+              "id": "studio-20261228-q03",
+              "subject": "English",
+              "grammar": "Hardly 倒裝＋when",
+              "prompt": "Hardly had the volunteers taken their seats ______ the room began to rotate.",
+              "options": [
+                "than",
+                "that",
+                "since",
+                "when"
+              ],
+              "answer": "when",
+              "hint": "Hardly / Scarcely 與 No sooner 使用不同連接詞。",
+              "explanation": "Hardly/Scarcely had + 主詞 + p.p. + when + 過去簡單式，表示兩個事件接連發生。",
+              "twin": {
+                "prompt": "Scarcely had the scientist finished speaking ______ the machine began to beep.",
+                "options": [
+                  "than",
+                  "that",
+                  "when",
+                  "until"
+                ],
+                "answer": "when",
+                "hint": "Hardly / Scarcely 與 No sooner 使用不同連接詞。",
+                "explanation": "Hardly/Scarcely had + 主詞 + p.p. + when + 過去簡單式，表示兩個事件接連發生。"
+              },
+              "dictation": {
+                "text": "Hardly had they arrived when the test began.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Hardly had they arrived when the test began. Hardly/Scarcely had + 主詞 + p.p. + when + 過去簡單式，表示兩個事件接連發生。"
+              }
+            },
+            {
+              "id": "studio-20261228-q04",
+              "subject": "English",
+              "grammar": "關係代名詞 whose",
+              "prompt": "NASA sought volunteers ______ inner ears worked differently.",
+              "options": [
+                "who",
+                "whose",
+                "whom",
+                "which"
+              ],
+              "answer": "whose",
+              "hint": "空格後是名詞 inner ears / experience，需要表示所有關係。",
+              "explanation": "whose 是所有格關係代名詞，可修飾人或物的名詞。",
+              "twin": {
+                "prompt": "The researchers interviewed a student ______ experience was unusual.",
+                "options": [
+                  "whose",
+                  "who",
+                  "whom",
+                  "which"
+                ],
+                "answer": "whose",
+                "hint": "空格後是名詞 inner ears / experience，需要表示所有關係。",
+                "explanation": "whose 是所有格關係代名詞，可修飾人或物的名詞。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to imitate the conditions of a real situation?",
+                "options": [
+                  "simulate",
+                  "recruit",
+                  "obtain",
+                  "prevent"
+                ],
+                "answer": "simulate",
+                "explanation": "simulate 表示模擬、仿真。"
+              },
+              "order": {
+                "text": "We interviewed a student whose experience was unusual.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：We interviewed a student whose experience was unusual. whose 是所有格關係代名詞，可修飾人或物的名詞。"
+              }
+            },
+            {
+              "id": "studio-20261228-q05",
+              "subject": "English",
+              "grammar": "關係代名詞 who 作主詞",
+              "prompt": "The scientists needed test subjects ______ could tolerate the unusual conditions.",
+              "options": [
+                "whom",
+                "who",
+                "whose",
+                "what"
+              ],
+              "answer": "who",
+              "hint": "先行詞是人，空格在關係子句中作主詞。",
+              "explanation": "who 指人，並可在關係子句中擔任主詞。",
+              "twin": {
+                "prompt": "The lab hired assistants ______ knew how to operate the equipment.",
+                "options": [
+                  "whom",
+                  "whose",
+                  "who",
+                  "which"
+                ],
+                "answer": "who",
+                "hint": "先行詞是人，空格在關係子句中作主詞。",
+                "explanation": "who 指人，並可在關係子句中擔任主詞。"
+              },
+              "reading": {
+                "passage": "The brain receives information from the eyes and the body's balance system. According to the lesson, motion sickness can occur when these signals disagree. The inner ear plays a role in the balance system.",
+                "prompt": "What is described as a cause of motion sickness?",
+                "options": [
+                  "A shortage of oxygen in every case.",
+                  "A loss of interest in science.",
+                  "Conflicting visual and balance signals.",
+                  "The absence of any light."
+                ],
+                "answer": "Conflicting visual and balance signals.",
+                "explanation": "課文指出視覺與平衡感訊號相互矛盾會引發暈動症。"
+              }
+            },
+            {
+              "id": "studio-20261228-q06",
+              "subject": "English",
+              "grammar": "間接問句 how＋直述語序",
+              "prompt": "The researchers wanted to know ______.",
+              "options": [
+                "how would the body react",
+                "how did the body react",
+                "how the body react would",
+                "how the body would react"
+              ],
+              "answer": "how the body would react",
+              "hint": "know / find out 後是嵌入的問句，語序與直述句相同。",
+              "explanation": "間接問句用疑問詞 + 主詞 + 動詞，不再將助動詞倒裝到主詞前。",
+              "twin": {
+                "prompt": "The team tried to find out ______.",
+                "options": [
+                  "how did the device work",
+                  "how the device worked",
+                  "how worked the device",
+                  "how the device did worked"
+                ],
+                "answer": "how the device worked",
+                "hint": "know / find out 後是嵌入的問句，語序與直述句相同。",
+                "explanation": "間接問句用疑問詞 + 主詞 + 動詞，不再將助動詞倒裝到主詞前。"
+              }
+            },
+            {
+              "id": "studio-20261228-q07",
+              "subject": "English",
+              "grammar": "prevent＋受詞＋from V-ing",
+              "prompt": "Motion sickness prevented many participants ______ useful data.",
+              "options": [
+                "to provide",
+                "from provide",
+                "from providing",
+                "providing to"
+              ],
+              "answer": "from providing",
+              "hint": "防止／使某人無法做某事：prevent somebody from doing。",
+              "explanation": "prevent + 受詞 + from + V-ing 是固定句型。",
+              "twin": {
+                "prompt": "The power failure prevented the scientists ______ their experiment.",
+                "options": [
+                  "to finish",
+                  "from finish",
+                  "from finishing",
+                  "finished"
+                ],
+                "answer": "from finishing",
+                "hint": "防止／使某人無法做某事：prevent somebody from doing。",
+                "explanation": "prevent + 受詞 + from + V-ing 是固定句型。"
+              },
+              "listening": {
+                "text": "The power failure prevented the scientists from finishing their experiment.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "to finish",
+                  "from finishing",
+                  "from finish",
+                  "finished"
+                ],
+                "answer": "from finishing",
+                "explanation": "prevent + 受詞 + from + V-ing 是固定句型。"
+              },
+              "dictation": {
+                "text": "The storm prevented the team from leaving.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：The storm prevented the team from leaving. prevent + 受詞 + from + V-ing 是固定句型。"
+              }
+            },
+            {
+              "id": "studio-20261228-q08",
+              "subject": "English",
+              "grammar": "immune to",
+              "prompt": "Because of a difference in their inner ears, the men were relatively immune ______ motion sickness.",
+              "options": [
+                "to",
+                "with",
+                "at",
+                "on"
+              ],
+              "answer": "to",
+              "hint": "immune 的固定搭配為 immune to。",
+              "explanation": "immune to 表示對某種疾病、影響或作用具有免疫力或不受影響。",
+              "twin": {
+                "prompt": "Some people are immune ______ a particular infection after developing immunity.",
+                "options": [
+                  "to",
+                  "with",
+                  "on",
+                  "for"
+                ],
+                "answer": "to",
+                "hint": "immune 的固定搭配為 immune to。",
+                "explanation": "immune to 表示對某種疾病、影響或作用具有免疫力或不受影響。"
+              },
+              "vocab": {
+                "prompt": "Which noun means a conflict between two statements or signals?",
+                "options": [
+                  "contradiction",
+                  "orientation",
+                  "gravity",
+                  "volunteer"
+                ],
+                "answer": "contradiction",
+                "explanation": "contradiction 是矛盾、不一致。"
+              }
+            },
+            {
+              "id": "studio-20261228-q09",
+              "subject": "English",
+              "grammar": "不定詞表目的",
+              "prompt": "The agency visited the college ______ new volunteers for its research.",
+              "options": [
+                "recruit",
+                "recruited",
+                "to recruit",
+                "to recruiting"
+              ],
+              "answer": "to recruit",
+              "hint": "為了達成某個目的，可以用 to + 原形動詞。",
+              "explanation": "不定詞 to V 可表達動作的目的，此處分別是招募志願者及模擬環境。",
+              "twin": {
+                "prompt": "The team built a special machine ______ conditions in space.",
+                "options": [
+                  "simulate",
+                  "simulated",
+                  "to simulating",
+                  "to simulate"
+                ],
+                "answer": "to simulate",
+                "hint": "為了達成某個目的，可以用 to + 原形動詞。",
+                "explanation": "不定詞 to V 可表達動作的目的，此處分別是招募志願者及模擬環境。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to find people and persuade them to join an organization or activity?",
+                "options": [
+                  "rotate",
+                  "recruit",
+                  "reflect",
+                  "erase"
+                ],
+                "answer": "recruit",
+                "explanation": "recruit 是招募、徵募。"
+              },
+              "reading": {
+                "passage": "NASA recruited eleven men from Gallaudet College. Most had experienced an illness in childhood that affected the part of the ear involved in balance. The group could tolerate motions that troubled many other participants.",
+                "prompt": "Why were these volunteers particularly valuable to NASA?",
+                "options": [
+                  "They had all previously traveled to the moon.",
+                  "They owned the research equipment.",
+                  "They could tolerate unusual motion conditions.",
+                  "They had designed the spacecraft."
+                ],
+                "answer": "They could tolerate unusual motion conditions.",
+                "explanation": "他們能應付其他受試者難以忍受的運動環境。"
+              },
+              "order": {
+                "text": "The team wanted to recruit volunteers.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：The team wanted to recruit volunteers. 不定詞 to V 可表達動作的目的，此處分別是招募志願者及模擬環境。"
+              },
+              "dictation": {
+                "text": "The machine was designed to simulate space conditions.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：The machine was designed to simulate space conditions. 不定詞 to V 可表達動作的目的，此處分別是招募志願者及模擬環境。"
+              }
+            },
+            {
+              "id": "studio-20261228-q10",
+              "subject": "English",
+              "grammar": "現在分詞補充結果",
+              "prompt": "The unusual design reduced vibration, ______ the machine easier to use.",
+              "options": [
+                "made",
+                "making",
+                "makes",
+                "to making"
+              ],
+              "answer": "making",
+              "hint": "逗號後用 V-ing 補充前面事件造成的結果。",
+              "explanation": "現在分詞片語可補充主句的自然結果：making + 受詞 + 受詞補語。",
+              "twin": {
+                "prompt": "The new method saved time, ______ the experiment more efficient.",
+                "options": [
+                  "made",
+                  "making",
+                  "makes",
+                  "to making"
+                ],
+                "answer": "making",
+                "hint": "逗號後用 V-ing 補充前面事件造成的結果。",
+                "explanation": "現在分詞片語可補充主句的自然結果：making + 受詞 + 受詞補語。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2026-12-29",
+          "title": "12/29 十一位聽障人士給 NASA 的啟示（下）｜What Eleven Deaf Men Taught NASA",
+          "bossName": "旋轉星艦",
+          "questions": [
+            {
+              "id": "studio-20261229-q01",
+              "subject": "English",
+              "grammar": "So＋形容詞句首倒裝",
+              "prompt": "So intense ______ the forces that the researchers ended the trial early.",
+              "options": [
+                "were",
+                "was",
+                "did",
+                "are"
+              ],
+              "answer": "were",
+              "hint": "So + 形容詞放句首強調程度，be 動詞移到主詞前。",
+              "explanation": "So + adjective + be + 主詞 + that 子句為倒裝句型；be 依主詞與時態變化。",
+              "twin": {
+                "prompt": "So powerful ______ the storm that the crew canceled the test yesterday.",
+                "options": [
+                  "were",
+                  "did",
+                  "is",
+                  "was"
+                ],
+                "answer": "was",
+                "hint": "So + 形容詞放句首強調程度，be 動詞移到主詞前。",
+                "explanation": "So + adjective + be + 主詞 + that 子句為倒裝句型；be 依主詞與時態變化。"
+              }
+            },
+            {
+              "id": "studio-20261229-q02",
+              "subject": "English",
+              "grammar": "So ... that 結果子句",
+              "prompt": "So difficult was the task ______ the team needed extra equipment.",
+              "options": [
+                "than",
+                "as",
+                "which",
+                "that"
+              ],
+              "answer": "that",
+              "hint": "如此……以致……的固定結果連接詞。",
+              "explanation": "So + 形容詞／副詞 + 倒裝 + that + 子句，表示程度造成的結果。",
+              "twin": {
+                "prompt": "So fast did the machine spin ______ several people felt dizzy.",
+                "options": [
+                  "than",
+                  "when",
+                  "that",
+                  "as"
+                ],
+                "answer": "that",
+                "hint": "如此……以致……的固定結果連接詞。",
+                "explanation": "So + 形容詞／副詞 + 倒裝 + that + 子句，表示程度造成的結果。"
+              },
+              "reading": {
+                "passage": "The researchers used several unusual experiments, including a spinning centrifuge. The eleven volunteers also spent twelve days in a room that rotated. These tests were meant to help scientists understand how bodies adjust to conditions similar to space.",
+                "prompt": "How long did the volunteers spend in the rotating room?",
+                "options": [
+                  "Twelve days.",
+                  "Two days.",
+                  "Five days.",
+                  "A full year."
+                ],
+                "answer": "Twelve days.",
+                "explanation": "課文指出旋轉房間的測試持續十二天。"
+              },
+              "listening": {
+                "text": "So fast did the machine spin that several people felt dizzy.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "than",
+                  "that",
+                  "when",
+                  "as"
+                ],
+                "answer": "that",
+                "explanation": "So + 形容詞／副詞 + 倒裝 + that + 子句，表示程度造成的結果。"
+              },
+              "order": {
+                "text": "So difficult was the task that we needed help.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：So difficult was the task that we needed help. So + 形容詞／副詞 + 倒裝 + that + 子句，表示程度造成的結果。"
+              }
+            },
+            {
+              "id": "studio-20261229-q03",
+              "subject": "English",
+              "grammar": "Such＋be＋主詞＋that",
+              "prompt": "Such ______ the strength of the waves that the researchers called off the experiment.",
+              "options": [
+                "were",
+                "was",
+                "did",
+                "has"
+              ],
+              "answer": "was",
+              "hint": "Such 放句首，be 動詞要與後面的主詞一致。",
+              "explanation": "Such + be + 主詞 + that 子句強調名詞所表示的程度或性質，這裡 strength 與 courage 為單數。",
+              "twin": {
+                "prompt": "Such ______ her courage that everyone admired her.",
+                "options": [
+                  "was",
+                  "were",
+                  "did",
+                  "has"
+                ],
+                "answer": "was",
+                "hint": "Such 放句首，be 動詞要與後面的主詞一致。",
+                "explanation": "Such + be + 主詞 + that 子句強調名詞所表示的程度或性質，這裡 strength 與 courage 為單數。"
+              }
+            },
+            {
+              "id": "studio-20261229-q04",
+              "subject": "English",
+              "grammar": "consent to＋原形動詞",
+              "prompt": "The volunteers consented ______ in the study.",
+              "options": [
+                "participate",
+                "to participate",
+                "participated",
+                "to participated"
+              ],
+              "answer": "to participate",
+              "hint": "同意做某事：consent to do something。",
+              "explanation": "consent to + 原形動詞表示同意進行某行為。",
+              "twin": {
+                "prompt": "She consented ______ her research findings with the team.",
+                "options": [
+                  "share",
+                  "shared",
+                  "to share",
+                  "sharing"
+                ],
+                "answer": "to share",
+                "hint": "同意做某事：consent to do something。",
+                "explanation": "consent to + 原形動詞表示同意進行某行為。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to give permission or agree to something?",
+                "options": [
+                  "rotate",
+                  "consent",
+                  "recruit",
+                  "simulate"
+                ],
+                "answer": "consent",
+                "explanation": "consent 是同意、允許。"
+              },
+              "dictation": {
+                "text": "The volunteers consented to join the study.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：The volunteers consented to join the study. consent to + 原形動詞表示同意進行某行為。"
+              }
+            },
+            {
+              "id": "studio-20261229-q05",
+              "subject": "English",
+              "grammar": "include＋V-ing",
+              "prompt": "The experiments included ______ the men in a rotating room.",
+              "options": [
+                "place",
+                "to place",
+                "placed",
+                "placing"
+              ],
+              "answer": "placing",
+              "hint": "include 後描述所包含的活動，使用動名詞。",
+              "explanation": "include + V-ing 表示包括某項活動。",
+              "twin": {
+                "prompt": "Their training includes ______ emergency situations.",
+                "options": [
+                  "practice",
+                  "practicing",
+                  "to practice",
+                  "practiced"
+                ],
+                "answer": "practicing",
+                "hint": "include 後描述所包含的活動，使用動名詞。",
+                "explanation": "include + V-ing 表示包括某項活動。"
+              },
+              "listening": {
+                "text": "Their training includes practicing emergency situations.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "practicing",
+                  "practice",
+                  "to practice",
+                  "practiced"
+                ],
+                "answer": "practicing",
+                "explanation": "include + V-ing 表示包括某項活動。"
+              },
+              "order": {
+                "text": "The training includes practicing emergency procedures.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：The training includes practicing emergency procedures. include + V-ing 表示包括某項活動。"
+              }
+            },
+            {
+              "id": "studio-20261229-q06",
+              "subject": "English",
+              "grammar": "adapt to＋名詞／動名詞",
+              "prompt": "The study explored how people might adapt ______ life in a spacecraft.",
+              "options": [
+                "at",
+                "on",
+                "to",
+                "with"
+              ],
+              "answer": "to",
+              "hint": "adapt to 表示適應；to 在這個片語中是介系詞。",
+              "explanation": "adapt to + 名詞／V-ing 表示適應一種環境或情況。",
+              "twin": {
+                "prompt": "It took time for the crew to adapt ______ living in a small space.",
+                "options": [
+                  "at",
+                  "on",
+                  "to",
+                  "with"
+                ],
+                "answer": "to",
+                "hint": "adapt to 表示適應；to 在這個片語中是介系詞。",
+                "explanation": "adapt to + 名詞／V-ing 表示適應一種環境或情況。"
+              },
+              "vocab": {
+                "prompt": "Which word means a vehicle designed to travel in space?",
+                "options": [
+                  "centrifuge",
+                  "laboratory",
+                  "gravity",
+                  "spacecraft"
+                ],
+                "answer": "spacecraft",
+                "explanation": "spacecraft 是太空船。"
+              },
+              "reading": {
+                "passage": "During a boat experiment in rough waters, the research team became so sick that the trip was cut short. The eleven volunteers, however, remained comfortable enough to play cards.",
+                "prompt": "What does the boat experiment illustrate?",
+                "options": [
+                  "The volunteers tolerated motion better than the researchers.",
+                  "Everyone became equally ill.",
+                  "The researchers were unable to board the boat.",
+                  "Playing cards caused motion sickness."
+                ],
+                "answer": "The volunteers tolerated motion better than the researchers.",
+                "explanation": "實驗凸顯兩組人對晃動的不同反應。"
+              },
+              "dictation": {
+                "text": "The crew adapted to the new environment.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：The crew adapted to the new environment. adapt to + 名詞／V-ing 表示適應一種環境或情況。"
+              }
+            },
+            {
+              "id": "studio-20261229-q07",
+              "subject": "English",
+              "grammar": "非限定關係子句 which",
+              "prompt": "The results clarified the role of the inner ear, ______ helped researchers understand motion sickness.",
+              "options": [
+                "which",
+                "that",
+                "what",
+                "whom"
+              ],
+              "answer": "which",
+              "hint": "逗號後的非限定關係子句指前面的事物或整件事。",
+              "explanation": "which 可引導非限定關係子句，指物或前面整個情況，這裡不可用 that。",
+              "twin": {
+                "prompt": "The experiment produced new evidence, ______ proved useful to the scientists.",
+                "options": [
+                  "which",
+                  "that",
+                  "who",
+                  "what"
+                ],
+                "answer": "which",
+                "hint": "逗號後的非限定關係子句指前面的事物或整件事。",
+                "explanation": "which 可引導非限定關係子句，指物或前面整個情況，這裡不可用 that。"
+              }
+            },
+            {
+              "id": "studio-20261229-q08",
+              "subject": "English",
+              "grammar": "in spite of＋名詞",
+              "prompt": "The researchers continued their work ______ the difficulties.",
+              "options": [
+                "although",
+                "even though",
+                "in spite of",
+                "despite of"
+              ],
+              "answer": "in spite of",
+              "hint": "空格後只有名詞片語，不是一個完整子句。",
+              "explanation": "in spite of + 名詞或 V-ing 表示儘管；although/even though 通常後接子句，despite 不加 of。",
+              "twin": {
+                "prompt": "The group finished the task ______ the challenges.",
+                "options": [
+                  "although",
+                  "even though",
+                  "despite of",
+                  "in spite of"
+                ],
+                "answer": "in spite of",
+                "hint": "空格後只有名詞片語，不是一個完整子句。",
+                "explanation": "in spite of + 名詞或 V-ing 表示儘管；although/even though 通常後接子句，despite 不加 of。"
+              }
+            },
+            {
+              "id": "studio-20261229-q09",
+              "subject": "English",
+              "grammar": "not ... but ...",
+              "prompt": "The volunteers were chosen not because of their fame ______ because of their unusual ability.",
+              "options": [
+                "nor",
+                "but",
+                "or",
+                "so"
+              ],
+              "answer": "but",
+              "hint": "不是因為 A，而是因為 B：not ... but ...。",
+              "explanation": "not A but B 用來更正或對比真正原因，前後結構應平行。",
+              "twin": {
+                "prompt": "She succeeded not by luck ______ by careful preparation.",
+                "options": [
+                  "or",
+                  "but",
+                  "nor",
+                  "so"
+                ],
+                "answer": "but",
+                "hint": "不是因為 A，而是因為 B：not ... but ...。",
+                "explanation": "not A but B 用來更正或對比真正原因，前後結構應平行。"
+              },
+              "listening": {
+                "text": "She succeeded not by luck but by careful preparation.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "but",
+                  "or",
+                  "nor",
+                  "so"
+                ],
+                "answer": "but",
+                "explanation": "not A but B 用來更正或對比真正原因，前後結構應平行。"
+              },
+              "order": {
+                "text": "She succeeded not by luck but by hard work.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：She succeeded not by luck but by hard work. not A but B 用來更正或對比真正原因，前後結構應平行。"
+              }
+            },
+            {
+              "id": "studio-20261229-q10",
+              "subject": "English",
+              "grammar": "pave the way for",
+              "prompt": "Their research paved the way ______ safer space travel.",
+              "options": [
+                "at",
+                "on",
+                "for",
+                "of"
+              ],
+              "answer": "for",
+              "hint": "替某事鋪路的慣用語：pave the way for。",
+              "explanation": "pave the way for + 名詞表示為後續的發展創造條件。",
+              "twin": {
+                "prompt": "The discovery paved the way ______ future experiments.",
+                "options": [
+                  "in",
+                  "for",
+                  "at",
+                  "of"
+                ],
+                "answer": "for",
+                "hint": "替某事鋪路的慣用語：pave the way for。",
+                "explanation": "pave the way for + 名詞表示為後續的發展創造條件。"
+              },
+              "vocab": {
+                "prompt": "Which adjective means absolutely necessary?",
+                "options": [
+                  "temporary",
+                  "optional",
+                  "unrelated",
+                  "indispensable"
+                ],
+                "answer": "indispensable",
+                "explanation": "indispensable 指不可或缺的。"
+              },
+              "reading": {
+                "passage": "The experiments gave NASA important knowledge about balance and motion sickness. None of the eleven men became astronauts, but their contribution helped those who later traveled into space.",
+                "prompt": "What was their lasting achievement?",
+                "options": [
+                  "Providing knowledge that supported later space travel.",
+                  "Becoming the first astronauts on the moon.",
+                  "Building the first satellite themselves.",
+                  "Ending all medical research."
+                ],
+                "answer": "Providing knowledge that supported later space travel.",
+                "explanation": "他們的研究貢獻為後來太空探索打下基礎。"
+              },
+              "dictation": {
+                "text": "Their discovery paved the way for future research.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Their discovery paved the way for future research. pave the way for + 名詞表示為後續的發展創造條件。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2026-12-30",
+          "title": "12/30 指尖上的漫畫｜Comics at Your Fingertips",
+          "bossName": "畫卷幻境",
+          "questions": [
+            {
+              "id": "studio-20261230-q01",
+              "subject": "English",
+              "grammar": "What if＋假設語氣",
+              "prompt": "What if your favorite comic ______ available on your phone? Imagine how convenient that would be.",
+              "options": [
+                "be",
+                "being",
+                "would be",
+                "were"
+              ],
+              "answer": "were",
+              "hint": "與假想情境搭配，使用過去式；正式文法常用 were。",
+              "explanation": "What if + 主詞 + 過去式可用於想像、假設；假設語氣中的 be 可用 were。",
+              "twin": {
+                "prompt": "What if every story ______ adapted into a short film? Imagine the possibilities.",
+                "options": [
+                  "be",
+                  "being",
+                  "were",
+                  "would be"
+                ],
+                "answer": "were",
+                "hint": "與假想情境搭配，使用過去式；正式文法常用 were。",
+                "explanation": "What if + 主詞 + 過去式可用於想像、假設；假設語氣中的 be 可用 were。"
+              }
+            },
+            {
+              "id": "studio-20261230-q02",
+              "subject": "English",
+              "grammar": "unlike＋名詞",
+              "prompt": "______ printed books, digital comics can be read by scrolling.",
+              "options": [
+                "Although",
+                "Unlike",
+                "Despite of",
+                "Unless"
+              ],
+              "answer": "Unlike",
+              "hint": "空格後是名詞片語，用來表達與另一事物不同。",
+              "explanation": "unlike 是介系詞，後接名詞，表示「與……不同」。",
+              "twin": {
+                "prompt": "______ traditional television shows, online comics can be read one panel at a time.",
+                "options": [
+                  "Unlike",
+                  "Although",
+                  "Despite of",
+                  "Unless"
+                ],
+                "answer": "Unlike",
+                "hint": "空格後是名詞片語，用來表達與另一事物不同。",
+                "explanation": "unlike 是介系詞，後接名詞，表示「與……不同」。"
+              },
+              "vocab": {
+                "prompt": "Which word means a usual method or pattern for doing something?",
+                "options": [
+                  "formula",
+                  "genre",
+                  "tap",
+                  "screen"
+                ],
+                "answer": "formula",
+                "explanation": "formula 在此指慣例或固定模式。"
+              },
+              "reading": {
+                "passage": "WEBTOON originated in South Korea and is designed for digital reading. Instead of turning printed pages, people can move down the comic on a phone or tablet.",
+                "prompt": "How do readers usually navigate the comics described here?",
+                "options": [
+                  "By turning printed pages.",
+                  "By scrolling down the screen.",
+                  "By listening to the radio.",
+                  "By typing every line."
+                ],
+                "answer": "By scrolling down the screen.",
+                "explanation": "WEBTOON 的閱讀方式為在螢幕上捲動。"
+              }
+            },
+            {
+              "id": "studio-20261230-q03",
+              "subject": "English",
+              "grammar": "instead of＋V-ing",
+              "prompt": "Readers can scroll down the screen instead of ______ pages.",
+              "options": [
+                "turn",
+                "turning",
+                "to turn",
+                "turned"
+              ],
+              "answer": "turning",
+              "hint": "instead of 中的 of 為介系詞，後接名詞或 V-ing。",
+              "explanation": "instead of + V-ing 表示代替某個動作、而不是做某件事。",
+              "twin": {
+                "prompt": "She reads digital comics instead of ______ a heavy book.",
+                "options": [
+                  "carry",
+                  "to carry",
+                  "carrying",
+                  "carried"
+                ],
+                "answer": "carrying",
+                "hint": "instead of 中的 of 為介系詞，後接名詞或 V-ing。",
+                "explanation": "instead of + V-ing 表示代替某個動作、而不是做某件事。"
+              },
+              "listening": {
+                "text": "She reads digital comics instead of carrying a heavy book.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "carry",
+                  "to carry",
+                  "carried",
+                  "carrying"
+                ],
+                "answer": "carrying",
+                "explanation": "instead of + V-ing 表示代替某個動作、而不是做某件事。"
+              },
+              "order": {
+                "text": "Readers scroll instead of turning pages.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：Readers scroll instead of turning pages. instead of + V-ing 表示代替某個動作、而不是做某件事。"
+              }
+            },
+            {
+              "id": "studio-20261230-q04",
+              "subject": "English",
+              "grammar": "make＋受詞＋形容詞",
+              "prompt": "The vertical format makes digital comics ______ to read on smaller screens.",
+              "options": [
+                "easily",
+                "easiness",
+                "to easy",
+                "easy"
+              ],
+              "answer": "easy",
+              "hint": "形容詞用於補充說明受詞本身的狀態。",
+              "explanation": "make + O + adjective 表示使受詞變得……，此處 easy 和 simple 是受詞補語。",
+              "twin": {
+                "prompt": "The clear drawings make the story ______ to understand.",
+                "options": [
+                  "simply",
+                  "simple",
+                  "simplicity",
+                  "to simple"
+                ],
+                "answer": "simple",
+                "hint": "形容詞用於補充說明受詞本身的狀態。",
+                "explanation": "make + O + adjective 表示使受詞變得……，此處 easy 和 simple 是受詞補語。"
+              },
+              "dictation": {
+                "text": "The new format makes the story easy to read.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：The new format makes the story easy to read. make + O + adjective 表示使受詞變得……，此處 easy 和 simple 是受詞補語。"
+              }
+            },
+            {
+              "id": "studio-20261230-q05",
+              "subject": "English",
+              "grammar": "look forward to＋V-ing",
+              "prompt": "Readers look forward to ______ the next chapter every week.",
+              "options": [
+                "read",
+                "reads",
+                "reading",
+                "to read"
+              ],
+              "answer": "reading",
+              "hint": "look forward to 的 to 是介系詞，不是不定詞。",
+              "explanation": "look forward to + 名詞、代名詞或 V-ing 表示期待某事。",
+              "twin": {
+                "prompt": "The artists are looking forward to ______ their work online.",
+                "options": [
+                  "share",
+                  "shares",
+                  "sharing",
+                  "to share"
+                ],
+                "answer": "sharing",
+                "hint": "look forward to 的 to 是介系詞，不是不定詞。",
+                "explanation": "look forward to + 名詞、代名詞或 V-ing 表示期待某事。"
+              },
+              "listening": {
+                "text": "The artists are looking forward to sharing their work online.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "share",
+                  "sharing",
+                  "shares",
+                  "to share"
+                ],
+                "answer": "sharing",
+                "explanation": "look forward to + 名詞、代名詞或 V-ing 表示期待某事。"
+              },
+              "order": {
+                "text": "I look forward to reading the comic.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：I look forward to reading the comic. look forward to + 名詞、代名詞或 V-ing 表示期待某事。"
+              }
+            },
+            {
+              "id": "studio-20261230-q06",
+              "subject": "English",
+              "grammar": "have＋受詞＋過去分詞（使役）",
+              "prompt": "The artist had her comic ______ into a television series by a production company.",
+              "options": [
+                "adapted",
+                "adapt",
+                "adapting",
+                "to adapt"
+              ],
+              "answer": "adapted",
+              "hint": "漫畫／小說是動作的承受者。",
+              "explanation": "have + O + p.p. 表示請人完成某事或安排受詞被做某事。",
+              "twin": {
+                "prompt": "The writer had his novel ______ into several languages by translators.",
+                "options": [
+                  "translated",
+                  "translate",
+                  "translating",
+                  "to translate"
+                ],
+                "answer": "translated",
+                "hint": "漫畫／小說是動作的承受者。",
+                "explanation": "have + O + p.p. 表示請人完成某事或安排受詞被做某事。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to change a story into a different form, such as a film?",
+                "options": [
+                  "adapt",
+                  "portray",
+                  "rotate",
+                  "erase"
+                ],
+                "answer": "adapt",
+                "explanation": "adapt 表示改編，也可指適應。"
+              },
+              "reading": {
+                "passage": "The platform gives artists a place to share stories with readers worldwide. Some popular comics have subsequently been transformed into television shows.",
+                "prompt": "What opportunity does the platform offer artists?",
+                "options": [
+                  "Requiring them to publish only in Korea.",
+                  "Sharing their work with a worldwide audience.",
+                  "Preventing their stories from becoming films.",
+                  "Removing the need to create stories."
+                ],
+                "answer": "Sharing their work with a worldwide audience.",
+                "explanation": "數位平台使創作者接觸全球讀者。"
+              },
+              "listening": {
+                "text": "The writer had his novel translated into several languages by translators.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "translate",
+                  "translating",
+                  "translated",
+                  "to translate"
+                ],
+                "answer": "translated",
+                "explanation": "have + O + p.p. 表示請人完成某事或安排受詞被做某事。"
+              },
+              "order": {
+                "text": "She had her story adapted into a film.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：She had her story adapted into a film. have + O + p.p. 表示請人完成某事或安排受詞被做某事。"
+              }
+            },
+            {
+              "id": "studio-20261230-q07",
+              "subject": "English",
+              "grammar": "have＋受詞＋過去分詞（遭遇）",
+              "prompt": "The creator unexpectedly had his artwork ______ without permission.",
+              "options": [
+                "copy",
+                "copying",
+                "copied",
+                "to copy"
+              ],
+              "answer": "copied",
+              "hint": "此處的受詞遭遇了不希望發生的被動事件。",
+              "explanation": "have + O + p.p. 也可表示遭遇某事件，而不是主動安排。",
+              "twin": {
+                "prompt": "During the trip, the photographer had her camera ______ by a thief.",
+                "options": [
+                  "steal",
+                  "stealing",
+                  "to steal",
+                  "stolen"
+                ],
+                "answer": "stolen",
+                "hint": "此處的受詞遭遇了不希望發生的被動事件。",
+                "explanation": "have + O + p.p. 也可表示遭遇某事件，而不是主動安排。"
+              }
+            },
+            {
+              "id": "studio-20261230-q08",
+              "subject": "English",
+              "grammar": "some ... others ...",
+              "prompt": "Some comics follow familiar formulas, while ______ offer surprising plot twists.",
+              "options": [
+                "another",
+                "others",
+                "other",
+                "the another"
+              ],
+              "answer": "others",
+              "hint": "others 可單獨代表其他複數的人或事物。",
+              "explanation": "some ... others ... 用來對比一群事物中的一些與另外一些，others 後不需再接名詞。",
+              "twin": {
+                "prompt": "Some readers prefer adventure stories, while ______ enjoy comedy.",
+                "options": [
+                  "other",
+                  "others",
+                  "another",
+                  "the another"
+                ],
+                "answer": "others",
+                "hint": "others 可單獨代表其他複數的人或事物。",
+                "explanation": "some ... others ... 用來對比一群事物中的一些與另外一些，others 後不需再接名詞。"
+              },
+              "vocab": {
+                "prompt": "Which noun means a category of art, music or literature?",
+                "options": [
+                  "combination",
+                  "formula",
+                  "genre",
+                  "tap"
+                ],
+                "answer": "genre",
+                "explanation": "genre 指文學、藝術等的類型或體裁。"
+              },
+              "dictation": {
+                "text": "Some readers like mysteries while others enjoy comedy.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Some readers like mysteries while others enjoy comedy. some ... others ... 用來對比一群事物中的一些與另外一些，others 後不需再接名詞。"
+              }
+            },
+            {
+              "id": "studio-20261230-q09",
+              "subject": "English",
+              "grammar": "被動語態 be＋過去分詞",
+              "prompt": "New episodes ______ regularly on the platform by the creators.",
+              "options": [
+                "release",
+                "are releasing",
+                "are released",
+                "have releasing"
+              ],
+              "answer": "are released",
+              "hint": "episodes/comics 是被發布、被創作的對象。",
+              "explanation": "一般現在式被動語態：am/is/are + 過去分詞。",
+              "twin": {
+                "prompt": "These comics ______ by artists around the world.",
+                "options": [
+                  "create",
+                  "are created",
+                  "are creating",
+                  "have creating"
+                ],
+                "answer": "are created",
+                "hint": "episodes/comics 是被發布、被創作的對象。",
+                "explanation": "一般現在式被動語態：am/is/are + 過去分詞。"
+              },
+              "reading": {
+                "passage": "Readers can choose from different types of stories. Some series are familiar in structure, while others contain unexpected events. New episodes regularly give fans a reason to return.",
+                "prompt": "Why might readers return to the platform every week?",
+                "options": [
+                  "They can look forward to new episodes.",
+                  "All stories end on the same day.",
+                  "There are no new comics.",
+                  "Every story has the same plot."
+                ],
+                "answer": "They can look forward to new episodes.",
+                "explanation": "定期發布新內容讓粉絲期待下一集。"
+              }
+            },
+            {
+              "id": "studio-20261230-q10",
+              "subject": "English",
+              "grammar": "by＋V-ing 表方法",
+              "prompt": "The platform reaches new audiences by ______ technology with storytelling.",
+              "options": [
+                "combining",
+                "combine",
+                "combined",
+                "to combine"
+              ],
+              "answer": "combining",
+              "hint": "by 在此說明做事的方法，後面接何種動詞形式？",
+              "explanation": "by + V-ing 表示藉由某種方式來達成目的。",
+              "twin": {
+                "prompt": "Artists can attract more readers by ______ stories online.",
+                "options": [
+                  "share",
+                  "shared",
+                  "to share",
+                  "sharing"
+                ],
+                "answer": "sharing",
+                "hint": "by 在此說明做事的方法，後面接何種動詞形式？",
+                "explanation": "by + V-ing 表示藉由某種方式來達成目的。"
+              },
+              "dictation": {
+                "text": "Artists reach readers by sharing stories online.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Artists reach readers by sharing stories online. by + V-ing 表示藉由某種方式來達成目的。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2026-12-31",
+          "title": "12/31 歷史上的跨年時刻｜Ringing in History",
+          "bossName": "流光歷史碑",
+          "questions": [
+            {
+              "id": "studio-20261231-q01",
+              "subject": "English",
+              "grammar": "數量詞＋of whom",
+              "prompt": "The square was filled with travelers, many of ______ had come from abroad.",
+              "options": [
+                "who",
+                "whom",
+                "which",
+                "that"
+              ],
+              "answer": "whom",
+              "hint": "先行詞是人，of 是介系詞；在非限定關係子句中使用受格。",
+              "explanation": "many/several + of whom 指先行詞所包含的一部分人；介系詞後用 whom，不用 who 或 that。",
+              "twin": {
+                "prompt": "The museum welcomed fifty guests, several of ______ were historians.",
+                "options": [
+                  "whom",
+                  "who",
+                  "which",
+                  "that"
+                ],
+                "answer": "whom",
+                "hint": "先行詞是人，of 是介系詞；在非限定關係子句中使用受格。",
+                "explanation": "many/several + of whom 指先行詞所包含的一部分人；介系詞後用 whom，不用 who 或 that。"
+              },
+              "listening": {
+                "text": "The museum welcomed fifty guests, several of whom were historians.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "who",
+                  "which",
+                  "whom",
+                  "that"
+                ],
+                "answer": "whom",
+                "explanation": "many/several + of whom 指先行詞所包含的一部分人；介系詞後用 whom，不用 who 或 that。"
+              },
+              "dictation": {
+                "text": "Several of the guests were historians.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Several of the guests were historians. many/several + of whom 指先行詞所包含的一部分人；介系詞後用 whom，不用 who 或 that。"
+              }
+            },
+            {
+              "id": "studio-20261231-q02",
+              "subject": "English",
+              "grammar": "數量詞＋of which",
+              "prompt": "The exhibition displayed twelve photographs, some of ______ showed New Year's celebrations.",
+              "options": [
+                "whom",
+                "which",
+                "who",
+                "that"
+              ],
+              "answer": "which",
+              "hint": "先行詞是物，數量詞 + of + 關係代名詞。",
+              "explanation": "some/many of which 指物的一部分，在非限定關係子句中用 which。",
+              "twin": {
+                "prompt": "The archive contains old letters, many of ______ describe historical events.",
+                "options": [
+                  "whom",
+                  "who",
+                  "which",
+                  "that"
+                ],
+                "answer": "which",
+                "hint": "先行詞是物，數量詞 + of + 關係代名詞。",
+                "explanation": "some/many of which 指物的一部分，在非限定關係子句中用 which。"
+              },
+              "reading": {
+                "passage": "When the Berlin Wall fell in November 1989, people from formerly divided parts of Germany celebrated New Year's Eve together. The celebration carried special meaning because of freedom and unity.",
+                "prompt": "Why was this celebration particularly meaningful?",
+                "options": [
+                  "It was the first Times Square ball drop.",
+                  "It marked a computer software launch.",
+                  "It represented freedom and unity after division.",
+                  "It celebrated a new comic platform."
+                ],
+                "answer": "It represented freedom and unity after division.",
+                "explanation": "德國人共同跨年具有自由與團結的象徵。"
+              }
+            },
+            {
+              "id": "studio-20261231-q03",
+              "subject": "English",
+              "grammar": "none of whom",
+              "prompt": "Ten technicians joined the meeting, none of ______ had encountered the problem before.",
+              "options": [
+                "who",
+                "which",
+                "that",
+                "whom"
+              ],
+              "answer": "whom",
+              "hint": "none of + 關係代名詞指其中沒有任何一人。",
+              "explanation": "none of whom 指先行詞人群中的零人，of 後使用 whom。",
+              "twin": {
+                "prompt": "Five visitors attended the lecture, none of ______ had heard the story before.",
+                "options": [
+                  "who",
+                  "whom",
+                  "which",
+                  "that"
+                ],
+                "answer": "whom",
+                "hint": "none of + 關係代名詞指其中沒有任何一人。",
+                "explanation": "none of whom 指先行詞人群中的零人，of 後使用 whom。"
+              }
+            },
+            {
+              "id": "studio-20261231-q04",
+              "subject": "English",
+              "grammar": "count down to",
+              "prompt": "People gathered in the square to count down ______ midnight.",
+              "options": [
+                "at",
+                "with",
+                "to",
+                "on"
+              ],
+              "answer": "to",
+              "hint": "指出倒數的目標時，用 count down to。",
+              "explanation": "count down to + 時刻／事件，表示倒數到某時刻或期待某事件到來。",
+              "twin": {
+                "prompt": "The children are counting down ______ the start of their holiday.",
+                "options": [
+                  "on",
+                  "with",
+                  "to",
+                  "at"
+                ],
+                "answer": "to",
+                "hint": "指出倒數的目標時，用 count down to。",
+                "explanation": "count down to + 時刻／事件，表示倒數到某時刻或期待某事件到來。"
+              },
+              "vocab": {
+                "prompt": "Which word means a goodbye to someone or something?",
+                "options": [
+                  "triumph",
+                  "hardship",
+                  "millennium",
+                  "farewell"
+                ],
+                "answer": "farewell",
+                "explanation": "farewell 指告別、辭行。"
+              },
+              "reading": {
+                "passage": "The first Times Square New Year's Eve ball drop took place in 1907. The event impressed the crowd and represented the beginning of a more modern era.",
+                "prompt": "What did the 1907 event symbolize?",
+                "options": [
+                  "A new beginning in a modernizing world.",
+                  "The end of the Berlin Wall.",
+                  "The start of a space program.",
+                  "The invention of digital comics."
+                ],
+                "answer": "A new beginning in a modernizing world.",
+                "explanation": "課文說明球降儀式象徵新時代的開始。"
+              },
+              "listening": {
+                "text": "The children are counting down to the start of their holiday.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "on",
+                  "to",
+                  "with",
+                  "at"
+                ],
+                "answer": "to",
+                "explanation": "count down to + 時刻／事件，表示倒數到某時刻或期待某事件到來。"
+              },
+              "order": {
+                "text": "They counted down to midnight.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：They counted down to midnight. count down to + 時刻／事件，表示倒數到某時刻或期待某事件到來。"
+              }
+            },
+            {
+              "id": "studio-20261231-q05",
+              "subject": "English",
+              "grammar": "count down＋受詞",
+              "prompt": "We are counting ______ the days until the celebration.",
+              "options": [
+                "down",
+                "out",
+                "at",
+                "over"
+              ],
+              "answer": "down",
+              "hint": "倒數剩餘的時間可用 count down + days/minutes。",
+              "explanation": "count down + 受詞表示按剩餘時間倒數。",
+              "twin": {
+                "prompt": "She is counting ______ the minutes until her flight leaves.",
+                "options": [
+                  "down",
+                  "away",
+                  "out",
+                  "over"
+                ],
+                "answer": "down",
+                "hint": "倒數剩餘的時間可用 count down + days/minutes。",
+                "explanation": "count down + 受詞表示按剩餘時間倒數。"
+              },
+              "dictation": {
+                "text": "She is counting down the days.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：She is counting down the days. count down + 受詞表示按剩餘時間倒數。"
+              }
+            },
+            {
+              "id": "studio-20261231-q06",
+              "subject": "English",
+              "grammar": "by＋V-ing 表方法",
+              "prompt": "Many families mark the end of the year by ______ together.",
+              "options": [
+                "celebrate",
+                "celebrated",
+                "celebrating",
+                "to celebrate"
+              ],
+              "answer": "celebrating",
+              "hint": "by 後接動名詞，表示藉由某方式。",
+              "explanation": "by + V-ing 表示以某種方法進行或完成某事。",
+              "twin": {
+                "prompt": "They welcomed the new year by ______ fireworks from their window.",
+                "options": [
+                  "watch",
+                  "watched",
+                  "to watch",
+                  "watching"
+                ],
+                "answer": "watching",
+                "hint": "by 後接動名詞，表示藉由某方式。",
+                "explanation": "by + V-ing 表示以某種方法進行或完成某事。"
+              }
+            },
+            {
+              "id": "studio-20261231-q07",
+              "subject": "English",
+              "grammar": "not only ... but also ...",
+              "prompt": "The celebration not only entertained the crowds ______ also symbolized a new beginning.",
+              "options": [
+                "or",
+                "but",
+                "so",
+                "than"
+              ],
+              "answer": "but",
+              "hint": "不但……而且……的成對連接詞。",
+              "explanation": "not only A but also B 連接兩個平行的成分或動作。",
+              "twin": {
+                "prompt": "The historic event not only brought people together ______ also offered hope.",
+                "options": [
+                  "or",
+                  "but",
+                  "so",
+                  "than"
+                ],
+                "answer": "but",
+                "hint": "不但……而且……的成對連接詞。",
+                "explanation": "not only A but also B 連接兩個平行的成分或動作。"
+              },
+              "listening": {
+                "text": "The historic event not only brought people together but also offered hope.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "but",
+                  "or",
+                  "so",
+                  "than"
+                ],
+                "answer": "but",
+                "explanation": "not only A but also B 連接兩個平行的成分或動作。"
+              },
+              "order": {
+                "text": "The event brought people together.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：The event brought people together. not only A but also B 連接兩個平行的成分或動作。"
+              }
+            },
+            {
+              "id": "studio-20261231-q08",
+              "subject": "English",
+              "grammar": "As＋子句：時間推移",
+              "prompt": "______ the new year approached, people gathered in the square to await midnight.",
+              "options": [
+                "Despite",
+                "During",
+                "As",
+                "In spite of"
+              ],
+              "answer": "As",
+              "hint": "空格後接完整子句；意思是「隨著……」。",
+              "explanation": "as 可引導時間副詞子句，表示兩件事隨時間同時發展；during/despite/in spite of 後通常接名詞或 V-ing。",
+              "twin": {
+                "prompt": "______ midnight drew near, the crowds became more excited.",
+                "options": [
+                  "Despite",
+                  "As",
+                  "During",
+                  "In spite of"
+                ],
+                "answer": "As",
+                "hint": "空格後接完整子句；意思是「隨著……」。",
+                "explanation": "as 可引導時間副詞子句，表示兩件事隨時間同時發展；during/despite/in spite of 後通常接名詞或 V-ing。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to happen or develop gradually?",
+                "options": [
+                  "scramble",
+                  "erase",
+                  "recruit",
+                  "unfold"
+                ],
+                "answer": "unfold",
+                "explanation": "unfold 指事件逐步展開、發展。"
+              }
+            },
+            {
+              "id": "studio-20261231-q09",
+              "subject": "English",
+              "grammar": "reflect on",
+              "prompt": "The end of the year is a good time to reflect ______ what we have learned.",
+              "options": [
+                "on",
+                "at",
+                "to",
+                "from"
+              ],
+              "answer": "on",
+              "hint": "回顧並深思某事：reflect on。",
+              "explanation": "reflect on + 名詞／子句表示仔細思考、反省某事。",
+              "twin": {
+                "prompt": "After the celebration, she reflected ______ the challenges she had overcome.",
+                "options": [
+                  "at",
+                  "to",
+                  "from",
+                  "on"
+                ],
+                "answer": "on",
+                "hint": "回顧並深思某事：reflect on。",
+                "explanation": "reflect on + 名詞／子句表示仔細思考、反省某事。"
+              },
+              "vocab": {
+                "prompt": "Which noun means a difficult experience or condition?",
+                "options": [
+                  "hardship",
+                  "triumph",
+                  "farewell",
+                  "freedom"
+                ],
+                "answer": "hardship",
+                "explanation": "hardship 是艱辛、困難。"
+              },
+              "reading": {
+                "passage": "As 2000 approached, some people feared that computer problems might cause serious disruption. Companies urgently worked to correct software issues. The disaster many had feared did not happen.",
+                "prompt": "Why were computer companies working urgently?",
+                "options": [
+                  "To organize a parade in Paris.",
+                  "To fix software problems before the new millennium.",
+                  "To launch satellites on New Year's Eve.",
+                  "To produce digital comics."
+                ],
+                "answer": "To fix software problems before the new millennium.",
+                "explanation": "企業趕著修正電腦千禧年問題。"
+              },
+              "order": {
+                "text": "We reflect on our achievements.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：We reflect on our achievements. reflect on + 名詞／子句表示仔細思考、反省某事。"
+              }
+            },
+            {
+              "id": "studio-20261231-q10",
+              "subject": "English",
+              "grammar": "ring in",
+              "prompt": "People often ring ______ the new year by counting down to midnight.",
+              "options": [
+                "out",
+                "at",
+                "with",
+                "in"
+              ],
+              "answer": "in",
+              "hint": "迎接新年常用 ring in the new year。",
+              "explanation": "ring in + 新時期／事件表示迎來、慶祝開始。",
+              "twin": {
+                "prompt": "The city plans to ring ______ the coming year with music.",
+                "options": [
+                  "out",
+                  "at",
+                  "in",
+                  "on"
+                ],
+                "answer": "in",
+                "hint": "迎接新年常用 ring in the new year。",
+                "explanation": "ring in + 新時期／事件表示迎來、慶祝開始。"
+              },
+              "dictation": {
+                "text": "People ring in the new year with music.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：People ring in the new year with music. ring in + 新時期／事件表示迎來、慶祝開始。"
+              }
+            }
+          ]
+        },
+        {
+          "id": "2027-01-01",
+          "title": "01/01 未來充滿光明｜The Future Is Bright",
+          "bossName": "破曉心境",
+          "questions": [
+            {
+              "id": "studio-20270101-q01",
+              "subject": "English",
+              "grammar": "what＋to V",
+              "prompt": "Past mistakes can teach us ______ differently next time.",
+              "options": [
+                "what doing",
+                "what to do",
+                "what to doing",
+                "what do"
+              ],
+              "answer": "what to do",
+              "hint": "疑問詞 + to + 動詞原形，可作 teach/decide 的受詞或補足語。",
+              "explanation": "what to do / what to consider 表示該做什麼／該考量什麼；疑問詞後接不定詞。",
+              "twin": {
+                "prompt": "Experience helps us decide ______ before we make another choice.",
+                "options": [
+                  "what considering",
+                  "what to considering",
+                  "what to consider",
+                  "what consider"
+                ],
+                "answer": "what to consider",
+                "hint": "疑問詞 + to + 動詞原形，可作 teach/decide 的受詞或補足語。",
+                "explanation": "what to do / what to consider 表示該做什麼／該考量什麼；疑問詞後接不定詞。"
+              },
+              "reading": {
+                "passage": "The start of the year invites people to review their choices and begin a new chapter. Rather than letting earlier mistakes control them, they can decide how to act today.",
+                "prompt": "What does the writer encourage people to do?",
+                "options": [
+                  "Pretend that no mistakes were made.",
+                  "Repeat every mistake on purpose.",
+                  "Choose how to respond to the past today.",
+                  "Blame others for their decisions."
+                ],
+                "answer": "Choose how to respond to the past today.",
+                "explanation": "作者鼓勵讀者自主選擇如何回應過往，而不是否認過往。"
+              },
+              "order": {
+                "text": "Experience teaches us what to consider.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：Experience teaches us what to consider. what to do / what to consider 表示該做什麼／該考量什麼；疑問詞後接不定詞。"
+              }
+            },
+            {
+              "id": "studio-20270101-q02",
+              "subject": "English",
+              "grammar": "how＋to V",
+              "prompt": "We can choose ______ to disappointment.",
+              "options": [
+                "how respond",
+                "how responding",
+                "how to responding",
+                "how to respond"
+              ],
+              "answer": "how to respond",
+              "hint": "如何做某事：how to + 原形動詞。",
+              "explanation": "how to V 作名詞性片語，表示如何做某件事。",
+              "twin": {
+                "prompt": "She learned ______ with setbacks more calmly.",
+                "options": [
+                  "how deal",
+                  "how to deal",
+                  "how dealing",
+                  "how to dealing"
+                ],
+                "answer": "how to deal",
+                "hint": "如何做某事：how to + 原形動詞。",
+                "explanation": "how to V 作名詞性片語，表示如何做某件事。"
+              },
+              "listening": {
+                "text": "She learned how to deal with setbacks more calmly.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "how to deal",
+                  "how deal",
+                  "how dealing",
+                  "how to dealing"
+                ],
+                "answer": "how to deal",
+                "explanation": "how to V 作名詞性片語，表示如何做某件事。"
+              },
+              "dictation": {
+                "text": "She learned how to deal with setbacks.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：She learned how to deal with setbacks. how to V 作名詞性片語，表示如何做某件事。"
+              }
+            },
+            {
+              "id": "studio-20270101-q03",
+              "subject": "English",
+              "grammar": "where / when＋to V",
+              "prompt": "The instructor showed us ______ safely.",
+              "options": [
+                "where park",
+                "where parking",
+                "where to park",
+                "where to parking"
+              ],
+              "answer": "where to park",
+              "hint": "疑問詞 where/when 可以接不定詞。",
+              "explanation": "where to V 表示該在哪裡做某事；when to V 表示該何時做某事。",
+              "twin": {
+                "prompt": "The coach told the team ______ the next practice.",
+                "options": [
+                  "when begin",
+                  "when beginning",
+                  "when to begin",
+                  "when to beginning"
+                ],
+                "answer": "when to begin",
+                "hint": "疑問詞 where/when 可以接不定詞。",
+                "explanation": "where to V 表示該在哪裡做某事；when to V 表示該何時做某事。"
+              }
+            },
+            {
+              "id": "studio-20270101-q04",
+              "subject": "English",
+              "grammar": "which＋名詞＋to V",
+              "prompt": "I haven't decided ______ for my new goal.",
+              "options": [
+                "which class to take",
+                "which class taking",
+                "which class to taking",
+                "which to take class"
+              ],
+              "answer": "which class to take",
+              "hint": "which 後可先接名詞，再接 to + 原形動詞。",
+              "explanation": "which + 名詞 + to V 表示該選擇哪一個事物來進行某行動。",
+              "twin": {
+                "prompt": "She needs to choose ______ for her project.",
+                "options": [
+                  "which topic to study",
+                  "which topic studying",
+                  "which topic to studying",
+                  "which to study topic"
+                ],
+                "answer": "which topic to study",
+                "hint": "which 後可先接名詞，再接 to + 原形動詞。",
+                "explanation": "which + 名詞 + to V 表示該選擇哪一個事物來進行某行動。"
+              }
+            },
+            {
+              "id": "studio-20270101-q05",
+              "subject": "English",
+              "grammar": "opportunity to＋原形動詞",
+              "prompt": "The beginning of a new year offers an opportunity ______ on our choices.",
+              "options": [
+                "reflect",
+                "reflected",
+                "to reflect",
+                "to reflecting"
+              ],
+              "answer": "to reflect",
+              "hint": "opportunity/chance 後常用 to + 原形動詞說明機會的內容。",
+              "explanation": "an opportunity/a chance to do something 表示做某事的機會。",
+              "twin": {
+                "prompt": "The project gives us a chance ______ from our mistakes.",
+                "options": [
+                  "learn",
+                  "learned",
+                  "to learning",
+                  "to learn"
+                ],
+                "answer": "to learn",
+                "hint": "opportunity/chance 後常用 to + 原形動詞說明機會的內容。",
+                "explanation": "an opportunity/a chance to do something 表示做某事的機會。"
+              },
+              "vocab": {
+                "prompt": "Which noun means a favorable chance to do something?",
+                "options": [
+                  "regret",
+                  "opportunity",
+                  "disappointment",
+                  "hardship"
+                ],
+                "answer": "opportunity",
+                "explanation": "opportunity 意為機會。"
+              }
+            },
+            {
+              "id": "studio-20270101-q06",
+              "subject": "English",
+              "grammar": "allow＋受詞＋to V",
+              "prompt": "Don't allow past disappointments ______ your future decisions.",
+              "options": [
+                "control",
+                "to control",
+                "controlling",
+                "controlled"
+              ],
+              "answer": "to control",
+              "hint": "allow somebody to do something。",
+              "explanation": "allow + 受詞 + to + 原形動詞表示允許某人做某事。",
+              "twin": {
+                "prompt": "The teacher allowed the students ______ new approaches.",
+                "options": [
+                  "try",
+                  "to try",
+                  "trying",
+                  "tried"
+                ],
+                "answer": "to try",
+                "hint": "allow somebody to do something。",
+                "explanation": "allow + 受詞 + to + 原形動詞表示允許某人做某事。"
+              },
+              "listening": {
+                "text": "The teacher allowed the students to try new approaches.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "to try",
+                  "try",
+                  "trying",
+                  "tried"
+                ],
+                "answer": "to try",
+                "explanation": "allow + 受詞 + to + 原形動詞表示允許某人做某事。"
+              },
+              "order": {
+                "text": "The teacher allowed us to try.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：The teacher allowed us to try. allow + 受詞 + to + 原形動詞表示允許某人做某事。"
+              }
+            },
+            {
+              "id": "studio-20270101-q07",
+              "subject": "English",
+              "grammar": "turn the page on",
+              "prompt": "It's time to turn the page ______ last year's mistakes.",
+              "options": [
+                "at",
+                "of",
+                "on",
+                "from"
+              ],
+              "answer": "on",
+              "hint": "翻開新的一頁、放下某件過去的事情，turn the page on。",
+              "explanation": "turn the page on something 是慣用語，表示告別過去並展開新的階段。",
+              "twin": {
+                "prompt": "After a difficult experience, he decided to turn the page ______ the past.",
+                "options": [
+                  "at",
+                  "on",
+                  "of",
+                  "with"
+                ],
+                "answer": "on",
+                "hint": "翻開新的一頁、放下某件過去的事情，turn the page on。",
+                "explanation": "turn the page on something 是慣用語，表示告別過去並展開新的階段。"
+              },
+              "reading": {
+                "passage": "Past experiences can teach valuable lessons, even when they were not successful. The writer suggests keeping what we learned while leaving unnecessary regret behind.",
+                "prompt": "What should people carry into the new year?",
+                "options": [
+                  "Lessons learned from past experiences.",
+                  "All their regrets.",
+                  "A belief that failure is permanent.",
+                  "A desire to forget every lesson."
+                ],
+                "answer": "Lessons learned from past experiences.",
+                "explanation": "作者建議保留經驗所教的智慧，不必一直背負遺憾。"
+              },
+              "listening": {
+                "text": "After a difficult experience, he decided to turn the page on the past.",
+                "prompt": "Listen and choose the word or phrase you hear.",
+                "options": [
+                  "at",
+                  "on",
+                  "of",
+                  "with"
+                ],
+                "answer": "on",
+                "explanation": "turn the page on something 是慣用語，表示告別過去並展開新的階段。"
+              }
+            },
+            {
+              "id": "studio-20270101-q08",
+              "subject": "English",
+              "grammar": "dwell on",
+              "prompt": "Try not to dwell ______ the mistakes you have already learned from.",
+              "options": [
+                "on",
+                "at",
+                "to",
+                "of"
+              ],
+              "answer": "on",
+              "hint": "老是想著某件事：dwell on。",
+              "explanation": "dwell on + 名詞表示反覆想著、過度沉浸於某件事情。",
+              "twin": {
+                "prompt": "She chose not to dwell ______ the disappointment.",
+                "options": [
+                  "at",
+                  "from",
+                  "of",
+                  "on"
+                ],
+                "answer": "on",
+                "hint": "老是想著某件事：dwell on。",
+                "explanation": "dwell on + 名詞表示反覆想著、過度沉浸於某件事情。"
+              },
+              "vocab": {
+                "prompt": "Which verb means to remove marks or wipe something away?",
+                "options": [
+                  "erase",
+                  "desire",
+                  "dwell",
+                  "reflect"
+                ],
+                "answer": "erase",
+                "explanation": "erase 指擦掉、抹去。"
+              },
+              "dictation": {
+                "text": "Do not dwell on past mistakes.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：Do not dwell on past mistakes. dwell on + 名詞表示反覆想著、過度沉浸於某件事情。"
+              }
+            },
+            {
+              "id": "studio-20270101-q09",
+              "subject": "English",
+              "grammar": "let go of",
+              "prompt": "We can learn from the past and let go ______ unnecessary regrets.",
+              "options": [
+                "at",
+                "with",
+                "to",
+                "of"
+              ],
+              "answer": "of",
+              "hint": "放下某物或情緒的片語：let go of。",
+              "explanation": "let go of + 名詞表示放手、放下或不再執著於某事。",
+              "twin": {
+                "prompt": "He decided to let go ______ his anger and move forward.",
+                "options": [
+                  "on",
+                  "to",
+                  "of",
+                  "at"
+                ],
+                "answer": "of",
+                "hint": "放下某物或情緒的片語：let go of。",
+                "explanation": "let go of + 名詞表示放手、放下或不再執著於某事。"
+              },
+              "dictation": {
+                "text": "He decided to let go of his anger.",
+                "prompt": "聽完後輸入完整英文句子。",
+                "explanation": "正確句子：He decided to let go of his anger. let go of + 名詞表示放手、放下或不再執著於某事。"
+              }
+            },
+            {
+              "id": "studio-20270101-q10",
+              "subject": "English",
+              "grammar": "disappointed / disappointing",
+              "prompt": "The students felt ______ when their project did not work as expected.",
+              "options": [
+                "disappointing",
+                "disappointed",
+                "disappointment",
+                "disappoint"
+              ],
+              "answer": "disappointed",
+              "hint": "人感到失望用 -ed；令人失望的事物用 -ing。",
+              "explanation": "disappointed 形容感受到失望的人；disappointing 形容造成失望的事物。",
+              "twin": {
+                "prompt": "The result was ______ because the team had hoped for a better outcome.",
+                "options": [
+                  "disappointing",
+                  "disappointed",
+                  "disappointment",
+                  "disappoint"
+                ],
+                "answer": "disappointing",
+                "hint": "人感到失望用 -ed；令人失望的事物用 -ing。",
+                "explanation": "disappointed 形容感受到失望的人；disappointing 形容造成失望的事物。"
+              },
+              "vocab": {
+                "prompt": "Which word describes a feeling of sadness when expectations are not met?",
+                "options": [
+                  "opportunity",
+                  "triumph",
+                  "disappointment",
+                  "desire"
+                ],
+                "answer": "disappointment",
+                "explanation": "disappointment 是失望、沮喪。"
+              },
+              "reading": {
+                "passage": "The article presents each new day as a chance to make better choices and grow. A person is not defined entirely by previous mistakes.",
+                "prompt": "Which idea best summarizes this passage?",
+                "options": [
+                  "People cannot change their future behavior.",
+                  "Every past experience should be erased.",
+                  "People must avoid trying new things.",
+                  "People can continue to grow despite earlier mistakes."
+                ],
+                "answer": "People can continue to grow despite earlier mistakes.",
+                "explanation": "課文強調個人仍可成長，不由先前錯誤完全定義。"
+              },
+              "order": {
+                "text": "The result was disappointing.",
+                "prompt": "將單字組成通順句子。",
+                "explanation": "正確句子：The result was disappointing. disappointed 形容感受到失望的人；disappointing 形容造成失望的事物。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
 }
