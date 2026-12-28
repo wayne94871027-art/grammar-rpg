@@ -48,6 +48,7 @@ window.__clips=[];const RealAudio=window.Audio;window.Audio=function(src){const 
    page.locator('[data-act=start][data-key=listening]').click()
    page.locator('#listenStatus').wait_for()
    assert page.locator('.question-card').is_visible()
+   assert page.locator('.question-label').inner_text() in ['聽力挑戰','純練習 · 聽力挑戰']
    page.locator('[data-act=listen]').first.click()
    page.wait_for_function("window.__clips.some(c=>c.playing&&c.rate===1&&c.duration>0)",timeout=20000)
    page.wait_for_function("window.__clips[0].ended",timeout=20000)

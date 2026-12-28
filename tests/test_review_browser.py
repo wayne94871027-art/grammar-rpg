@@ -42,12 +42,15 @@ try:
    for i,q in enumerate(qs):
     card=page.locator('.question-card');card.wait_for()
     assert q['prompt'] in card.inner_text()
+    assert card.locator('.question-label').inner_text()=='今日十題'
+    assert q['grammar'] not in card.locator('.question-label').inner_text()
     idx=q['options'].index(q['answer']) if i!=1 else next(j for j,x in enumerate(q['options']) if x!=q['answer'])
     card.locator('[data-act=answer]').nth(idx).click()
     gate=page.locator('#answerReview');gate.wait_for()
     assert page.locator('.question-card').count()==0
     original=gate.locator('.ar-card').first
     assert q['prompt'] in original.locator('.ar-prompt').inner_text()
+    assert q['grammar'] in original.locator('.ar-head').inner_text()
     assert original.locator('.ar-option').count()==4
     assert all(q['options'][j] in original.locator('.ar-option').nth(j).inner_text() for j in range(4))
     assert q['answer'] in original.locator('.ar-good').inner_text()
@@ -79,11 +82,19 @@ try:
    page.locator('[data-tab=battle]').click();page.locator('#courseSelect').select_option('studio')
    page.locator('#daySelect').select_option(page.locator('#daySelect option').filter(has_text="12/28").get_attribute('value'))
    page.locator('#startDayBtn').click()
-   q=next(d['questions'][0] for d in bank['tracks']['studio']['days'] if d['id']==date)
-   page.locator('.question-card [data-act=answer]').nth(q['options'].index(q['answer'])).click()
-   gate=page.locator('#answerReview');gate.wait_for()
-   assert '空中英語教室' in gate.inner_text() and q['prompt'] in gate.inner_text() and gate.locator('.ar-translation').count()==1
-   gate.locator('[data-act=review_next]').click()
+   advanced=next(d['questions'] for d in bank['tracks']['studio']['days'] if d['id']==date)
+   for q in advanced:
+    card=page.locator('.question-card');card.wait_for()
+    assert q['prompt'] in card.inner_text()
+    assert card.locator('.question-label').inner_text()=='今日十題'
+    assert q['grammar'] not in card.locator('.question-label').inner_text()
+    card.locator('[data-act=answer]').nth(q['options'].index(q['answer'])).click()
+    gate=page.locator('#answerReview');gate.wait_for()
+    assert '空中英語教室' in gate.inner_text() and q['prompt'] in gate.inner_text()
+    assert q['grammar'] in gate.locator('.ar-card').first.locator('.ar-head').inner_text()
+    assert gate.locator('.ar-card').first.locator('.ar-translation').count()==1
+    gate.locator('[data-act=review_next]').click()
+   passed(f'{width}px both courses: all 20 question headers contain only mode; specific grammar revealed only after answer')
    page.locator('#logoutBtn').click();page.locator(f'[data-local-player="{b}"]').click()
    page.locator('[data-tab=report]').click()
    assert '尚無每日首答紀錄' in page.locator('#answerHistory').inner_text()
