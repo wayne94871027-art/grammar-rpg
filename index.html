@@ -140,7 +140,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.2</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.3</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -1285,26 +1285,26 @@ function renderParent(){
 function downloadParentBackup(data){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='英文學習遊戲_歸零前備份_'+TAIPEI_TODAY()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
-// The parent uses the Firebase REST equivalent of a transaction: GET + ETag + conditional PUT.
- // The same signed-in Firebase identity and database security rules apply. No admin token or rule changes.
-async function parentConditionalRequest(user,token,method,etag=null,body=null){
+// Read a fresh server snapshot (never use a potentially stale offline cache).
+// Writes use an authenticated atomic SDK update and server-side per-player version/backup rules.
+async function parentFreshPlayers(user,token){
   if(!user||!token)throw Error('家長登入憑證已失效，請重新登入');
   const endpoint=FIREBASE_CONFIG.databaseURL+'/players.json?auth='+encodeURIComponent(token);
-  const headers=method==='GET'?{'X-Firebase-ETag':'true'}:{'Content-Type':'application/json','if-match':etag};
   let response;
-  try{response=await fetch(endpoint,{method,headers,body:method==='PUT'?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});}
-  catch{throw Error('雲端條件式連線中斷或瀏覽器拒絕請求');}
-  if(response.status===412)return {conflict:true};
-  if(!response.ok){
-    const err=Error(response.status===401||response.status===403?'Firebase 拒絕這次家長請求（'+response.status+'）':'Firebase HTTP '+response.status);
-    err.definitive=response.status>=400&&response.status<500;throw err;
-  }
-  if(method==='PUT')return {ok:true}; // HTTP 2xx acknowledges the conditional write.
-  const tag=response.headers.get('ETag');
-  if(!tag)throw Error('未取得雲端版本標記，為避免覆蓋進度，未執行歸零');
+  try{response=await fetch(endpoint,{method:'GET',cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});}
+  catch{throw Error('無法直接讀取正式雲端資料');}
+  if(!response.ok)throw Error(response.status===401||response.status===403?'Firebase 拒絕家長讀取（'+response.status+'）':'Firebase HTTP '+response.status);
   let value;try{value=await response.json();}catch{throw Error('雲端資料格式讀取失敗');}
-  if(value!==null&&(typeof value!=='object'||Array.isArray(value)))throw Error('雲端玩家資料格式不符');
-  return {etag:tag,players:value||{}};
+  if(value===null||typeof value!=='object'||Array.isArray(value))throw Error('雲端玩家資料格式不符');
+  return value;
+}
+// Match RTDB storage semantics: null and empty containers have no stored node.
+function canonicalResetValue(value){
+  if(value==null)return undefined;
+  if(typeof value!=='object')return value;
+  if(Array.isArray(value)){const a=value.map(canonicalResetValue);return a.some(v=>v!==undefined)?a:undefined}
+  const out=Object.fromEntries(Object.entries(value).map(([k,v])=>[k,canonicalResetValue(v)]).filter(([,v])=>v!==undefined));
+  return Object.keys(out).length?out:undefined;
 }
 async function parentReset(key){
   if(!parentUnlocked||!isVerifiedParent()||parentBusy||saving||inFlight||(cloudMode&&!familyActive))return;
@@ -1321,7 +1321,7 @@ async function parentReset(key){
       let token;try{token=await user.getIdToken(true);}catch{throw Error('家長登入已失效，請重新 Google 登入');}
       check();
       status('讀取雲端最新版本','讀取最新雲端進度及版本…');
-      const read=await parentConditionalRequest(user,token,'GET'),old=read.players;
+      const old=await parentFreshPlayers(user,token);
       // Never create a replacement from an absent/partial read of a previously existing cloud family.
       if(list.some(u=>!old[u.id]||typeof old[u.id]!=='object'))throw Error('指定角色尚無完整雲端存檔，未執行歸零');
       const backup={when:new Date().toISOString(),players:Object.fromEntries(list.map(u=>[u.id,copy(old[u.id])]))};
@@ -1333,19 +1333,29 @@ async function parentReset(key){
       const savedBackup=(await firebase.get(firebase.ref(firebase.db,'parentBackups/'+backupId))).val();
       if(!savedBackup||savedBackup.when!==backup.when||list.some(u=>!savedBackup.players?.[u.id]||Number(savedBackup.players[u.id]._rev||0)!==Number(old[u.id]._rev||0)||Number(savedBackup.players[u.id]._resetEpoch||0)!==Number(old[u.id]._resetEpoch||0)))throw Error('備份讀回驗證失敗');
       check();
-      const expected=copy(old);for(const u of list)expected[u.id]=resetProfile(u,old[u.id]);
-      status('條件式雲端歸零','伺服器正在比對版本並執行歸零…');
+      const expected={};
+      for(const u of list){
+        const prior=old[u.id];
+        for(const k of ['_rev','_resetEpoch'])if(prior[k]!=null&&(!Number.isSafeInteger(prior[k])||prior[k]<0))throw Error('角色原有版本格式異常，未執行歸零');
+        expected[u.id]=canonicalResetValue({...resetProfile(u,prior),_resetBackup:backupId});
+      }
+      // One multi-location update, scoped to the selected player paths. The database rules
+      // authorize each parent reset only when the old revision/epoch and prior backup match.
+      status('逐角色原子歸零','伺服器正在核對備份及角色版本，整批歸零…');
       writeAttempted=true;
-      let result;
-      try{result=await parentConditionalRequest(user,token,'PUT',read.etag,expected);}
-      catch(e){if(e.definitive)writeAttempted=false;throw e;}
-      if(result.conflict){writeAttempted=false;throw Error('其他裝置已變更存檔，未執行歸零；請重新同步後再試');}
+      try{await firebase.update(firebase.ref(firebase.db,'players'),expected);}
+      catch(e){
+        if(/permission.?denied/i.test(String(e?.code||'')+' '+String(e?.message||''))){
+          writeAttempted=false;throw Error('Firebase 拒絕歸零：角色版本、備份或家長權限不符合；請先重新同步');
+        }
+        throw Error('雲端寫入回應未確認');
+      }
       committed=true;
       status('讀回雲端驗證','伺服器已確認寫入，正在讀回最新資料…');
-      check();const readback=(await parentConditionalRequest(user,token,'GET')).players;
+      check();const readback=await parentFreshPlayers(user,token);
       for(const u of list){
         const e=expected[u.id],v=readback[u.id];
-        if(!v||Number(v._resetEpoch||0)!==Number(e._resetEpoch||0)||Number(v._rev||0)<Number(e._rev||0))throw Error('伺服器讀回版本不一致');
+        if(!v||Number(v._resetEpoch||0)!==Number(e._resetEpoch||0)||Number(v._rev||0)<Number(e._rev||0)||v._resetBackup!==backupId)throw Error('伺服器讀回版本不一致');
         if(Number(v._rev||0)===Number(e._rev||0)&&((v.score||0)!==0||(v.gold||0)!==0||Object.keys(v.dailyProgress||{}).length||Object.keys(v.revenge||{}).length||Object.keys(v.mastered||{}).length))throw Error('伺服器讀回未歸零');
         if(Number(v._rev||0)>Number(e._rev||0))verifiedAdvanced=true;
       }
