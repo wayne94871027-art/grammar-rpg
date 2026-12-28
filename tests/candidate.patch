@@ -1,5 +1,5 @@
 diff --git a/index.html b/index.html
-index 7867449..e916dc2 100644
+index 7867449..6a6aeb8 100644
 --- a/index.html
 +++ b/index.html
 @@ -133,6 +133,10 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
@@ -76,11 +76,11 @@ index 7867449..e916dc2 100644
 +function reviewKey(tab,course=activeCourse){return (currentUser?.id||'')+'|'+course+'|'+tab}
 +function reviewGateFor(tab,p,course=activeCourse){
 + const key=reviewKey(tab,course),g=reviewGates.get(key);
-+ if(g&&g.epoch!==Number(p._resetEpoch||0)){reviewGates.delete(key);return null}
++ if(g&&(g.epoch!==Number(p._resetEpoch||0)||(g.week&&g.week!==weekKey()))){reviewGates.delete(key);return null}
 + return g||null;
 +}
 +function openReviewGate(tab,p,snap,done=false,summary=[],message=''){
-+ const key=reviewKey(tab,snap.course);reviewGates.set(key,{id:'rv'+(++reviewSerial),epoch:Number(p._resetEpoch||0),snap,done,summary,message,tab,course:snap.course});
++ const key=reviewKey(tab,snap.course);reviewGates.set(key,{id:'rv'+(++reviewSerial),epoch:Number(p._resetEpoch||0),snap,done,summary,message,tab,course:snap.course,week:tab==='battle'?'':weekKey()});
 +}
 +function clearAnswerReviews(){reviewGates.clear();reviewSession.clear();reviewSpeechTexts.clear();reviewHistoryLimit=14}
 +function reviewSessionList(p,run,snap,practice){

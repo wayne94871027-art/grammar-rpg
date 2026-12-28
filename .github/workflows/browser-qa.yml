@@ -37,7 +37,7 @@ jobs:
           set -euo pipefail
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo '049e551d2add8714c4830157fccaff96a164d894c08621c471b667c1eb39f972  index.html' | sha256sum -c -
+          echo '37fc7d6d6a5ee19413cc94ea00f829b3edb6995a27859f24fe036b992ecdd3ae  index.html' | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py

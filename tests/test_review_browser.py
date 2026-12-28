@@ -36,7 +36,7 @@ try:
    page.wait_for_function("document.getElementById('bankLabel').textContent.includes('已載入題庫')")
    page.locator(f'[data-local-player="{a}"]').click();page.locator('#mainTabs').wait_for(state='visible')
    page.locator('[data-tab=battle]').click()
-   select=page.locator('#daySelect option').filter(has_text=date);page.locator('#daySelect').select_option(select.get_attribute('value'))
+   select=page.locator('#daySelect option').filter(has_text="12/28");page.locator('#daySelect').select_option(select.get_attribute('value'))
    page.locator('#startDayBtn').click()
    qs=next(d['questions'] for d in bank['days'] if d['id']==date)
    for i,q in enumerate(qs):
@@ -77,7 +77,7 @@ try:
    assert date in history.inner_text()
    assert len(stored(page)[a]['dailyProgress'][date]['answers'])==10
    page.locator('[data-tab=battle]').click();page.locator('#courseSelect').select_option('studio')
-   page.locator('#daySelect').select_option(page.locator('#daySelect option').filter(has_text=date).get_attribute('value'))
+   page.locator('#daySelect').select_option(page.locator('#daySelect option').filter(has_text="12/28").get_attribute('value'))
    page.locator('#startDayBtn').click()
    q=next(d['questions'][0] for d in bank['tracks']['studio']['days'] if d['id']==date)
    page.locator('.question-card [data-act=answer]').nth(q['options'].index(q['answer'])).click()
