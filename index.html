@@ -109,8 +109,8 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 @media(max-width:430px){.tabs .row{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 .academy-banner{background:linear-gradient(120deg,#214f48,#39746a);color:#fff8e6;border-radius:15px;padding:18px;margin-bottom:12px}
-.academy-banner h3{color:#fff8e6;font-weight:700;line-height:1.45;margin:0 0 7px;font-size:19px}
-.academy-banner p{margin:5px 0 12px;font-size:14px;line-height:1.65}
+.academy-banner h2,.academy-banner h3{color:#fff8e6;font-weight:700;line-height:1.45;margin:0 0 7px;font-size:19px}
+.academy-banner .muted{color:#e9f2e8}.academy-banner p{margin:5px 0 12px;font-size:14px;line-height:1.65}
 .academy-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .academy-stats>div{border:1px solid #fff4ce42;background:#dbeacb17;border-radius:10px;padding:10px;min-width:0}
 .academy-stats small,.academy-stats strong{display:block}.academy-stats small{font-size:12px;color:#e0ecd7}.academy-stats strong{font-size:20px;margin-top:5px}
@@ -140,7 +140,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.1</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.2</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -1285,48 +1285,81 @@ function renderParent(){
 function downloadParentBackup(data){
   const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='英文學習遊戲_歸零前備份_'+TAIPEI_TODAY()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
 }
+// The parent uses the Firebase REST equivalent of a transaction: GET + ETag + conditional PUT.
+ // The same signed-in Firebase identity and database security rules apply. No admin token or rule changes.
+async function parentConditionalRequest(user,token,method,etag=null,body=null){
+  if(!user||!token)throw Error('家長登入憑證已失效，請重新登入');
+  const endpoint=FIREBASE_CONFIG.databaseURL+'/players.json?auth='+encodeURIComponent(token);
+  const headers=method==='GET'?{'X-Firebase-ETag':'true'}:{'Content-Type':'application/json','if-match':etag};
+  let response;
+  try{response=await fetch(endpoint,{method,headers,body:method==='PUT'?JSON.stringify(body):undefined,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});}
+  catch{throw Error('雲端條件式連線中斷或瀏覽器拒絕請求');}
+  if(response.status===412)return {conflict:true};
+  if(!response.ok){
+    const err=Error(response.status===401||response.status===403?'Firebase 拒絕這次家長請求（'+response.status+'）':'Firebase HTTP '+response.status);
+    err.definitive=response.status>=400&&response.status<500;throw err;
+  }
+  if(method==='PUT')return {ok:true}; // HTTP 2xx acknowledges the conditional write.
+  const tag=response.headers.get('ETag');
+  if(!tag)throw Error('未取得雲端版本標記，為避免覆蓋進度，未執行歸零');
+  let value;try{value=await response.json();}catch{throw Error('雲端資料格式讀取失敗');}
+  if(value!==null&&(typeof value!=='object'||Array.isArray(value)))throw Error('雲端玩家資料格式不符');
+  return {etag:tag,players:value||{}};
+}
 async function parentReset(key){
   if(!parentUnlocked||!isVerifiedParent()||parentBusy||saving||inFlight||(cloudMode&&!familyActive))return;
   const list=Object.values(PLAYERS).filter(u=>key==='all'||u.id===key);if(!list.length)return;
   if(!confirm('確定重設 '+list.map(u=>u.name).join('、')+'？學習紀錄、分數、銀兩、裝備、靈獸、建築、材料、首領與完成題目全部清除；保留帳號、職業與初始生命。歸零前將自動備份。'))return;
-  parentBusy=true;let committed=false,verifiedAdvanced=false;$('parentStatus').textContent='備份及重設中…';
-  const check=()=>{if(!parentUnlocked||!isVerifiedParent())throw Error('家長驗證已失效')};
+  parentBusy=true;let committed=false,writeAttempted=false,verifiedAdvanced=false,stage='驗證家長身分';
+  const user=authKit?.auth.currentUser,uid=user?.uid;
+  const check=()=>{if(!parentUnlocked||!isVerifiedParent()||(cloudMode&&authKit.auth.currentUser?.uid!==uid))throw Error('家長驗證已失效')};
+  const status=(step,msg)=>{stage=step;$('parentStatus').textContent=msg};
   try{
-    check();const ref=cloudMode?firebase.ref(firebase.db,'players'):null,old=cloudMode?(await firebase.get(ref)).val()||{}:copy(profiles);
-    const backup={when:new Date().toISOString(),players:Object.fromEntries(list.map(u=>[u.id,old[u.id]||null]))};
     check();
     if(cloudMode){
+      status('取得家長雲端憑證','驗證家長身分中…');
+      let token;try{token=await user.getIdToken(true);}catch{throw Error('家長登入已失效，請重新 Google 登入');}
+      check();
+      status('讀取雲端最新版本','讀取最新雲端進度及版本…');
+      const read=await parentConditionalRequest(user,token,'GET'),old=read.players;
+      // Never create a replacement from an absent/partial read of a previously existing cloud family.
+      if(list.some(u=>!old[u.id]||typeof old[u.id]!=='object'))throw Error('指定角色尚無完整雲端存檔，未執行歸零');
+      const backup={when:new Date().toISOString(),players:Object.fromEntries(list.map(u=>[u.id,copy(old[u.id])]))};
+      check();
+      status('雲端備份','儲存歸零前備份…');
       const backupId='r'+Date.now()+'_'+crypto.getRandomValues(new Uint32Array(1))[0];
       await firebase.set(firebase.ref(firebase.db,'parentBackups/'+backupId),backup);
+      status('讀回備份','確認歸零前備份…');
       const savedBackup=(await firebase.get(firebase.ref(firebase.db,'parentBackups/'+backupId))).val();
-      if(!savedBackup||savedBackup.when!==backup.when||!savedBackup.players)throw Error('備份讀回驗證失敗');
+      if(!savedBackup||savedBackup.when!==backup.when||list.some(u=>!savedBackup.players?.[u.id]||Number(savedBackup.players[u.id]._rev||0)!==Number(old[u.id]._rev||0)||Number(savedBackup.players[u.id]._resetEpoch||0)!==Number(old[u.id]._resetEpoch||0)))throw Error('備份讀回驗證失敗');
       check();
-      const result=await firebase.runTransaction(ref,prev=>{
-        prev=prev||{};
-        if(list.some(u=>Number(prev[u.id]?._rev||0)!==Number(old[u.id]?._rev||0)||Number(prev[u.id]?._resetEpoch||0)!==Number(old[u.id]?._resetEpoch||0)))return;
-        const next=copy(prev);for(const u of list)next[u.id]=resetProfile(u,prev[u.id]);return next;
-      },{applyLocally:false});
-      if(!result.committed)throw Error('其他裝置正在變更存檔，未執行歸零；請重試');
+      const expected=copy(old);for(const u of list)expected[u.id]=resetProfile(u,old[u.id]);
+      status('條件式雲端歸零','伺服器正在比對版本並執行歸零…');
+      writeAttempted=true;
+      let result;
+      try{result=await parentConditionalRequest(user,token,'PUT',read.etag,expected);}
+      catch(e){if(e.definitive)writeAttempted=false;throw e;}
+      if(result.conflict){writeAttempted=false;throw Error('其他裝置已變更存檔，未執行歸零；請重新同步後再試');}
       committed=true;
-      const expected=result.snapshot.val()||{};
-      const readback=(await firebase.get(ref)).val()||{};
-      if(familyConnected===false)throw Error('連線中斷，尚未確認讀回');
+      status('讀回雲端驗證','伺服器已確認寫入，正在讀回最新資料…');
+      check();const readback=(await parentConditionalRequest(user,token,'GET')).players;
       for(const u of list){
         const e=expected[u.id],v=readback[u.id];
         if(!v||Number(v._resetEpoch||0)!==Number(e._resetEpoch||0)||Number(v._rev||0)<Number(e._rev||0))throw Error('伺服器讀回版本不一致');
         if(Number(v._rev||0)===Number(e._rev||0)&&((v.score||0)!==0||(v.gold||0)!==0||Object.keys(v.dailyProgress||{}).length||Object.keys(v.revenge||{}).length||Object.keys(v.mastered||{}).length))throw Error('伺服器讀回未歸零');
         if(Number(v._rev||0)>Number(e._rev||0))verifiedAdvanced=true;
       }
-      applyPlayersSnapshot(readback);cloudReady=true;
+      check();applyPlayersSnapshot(readback);cloudReady=true;
     }else{
       // Backup must succeed before changing anything; never call Firebase from demo.
-      localStorage.setItem(DEMO_BACKUP_KEY,JSON.stringify(backup));
+      const old=copy(profiles),backup={when:new Date().toISOString(),players:Object.fromEntries(list.map(u=>[u.id,old[u.id]||null]))};
+      status('離線備份','備份離線試玩存檔…');localStorage.setItem(DEMO_BACKUP_KEY,JSON.stringify(backup));
       const next=copy(profiles);for(const u of list)next[u.id]=resetProfile(u,old[u.id]);
       localStorage.setItem(LOCAL_KEY,JSON.stringify(next));profiles=next;
     }
     if(currentUser&&list.some(u=>u.id===currentUser.id)){$('logoutBtn').click()}
     $('parentStatus').textContent=(cloudMode?'已備份、重設並讀回雲端確認 ':'離線試玩已備份並重設 ')+list.map(u=>u.name).join('、')+'。'+(verifiedAdvanced?' 有裝置已在新進度上繼續學習，顯示最新存檔。':'');renderAll();
-  }catch(e){$('parentStatus').textContent=(committed?'重設已送出，但尚未確認讀回；請按重新同步，不要再次歸零：':'重設未完成：')+e.message}finally{parentBusy=false}
+  }catch(e){$('parentStatus').textContent='【'+stage+'】'+(committed||writeAttempted?'歸零結果尚未確認，請先按重新同步，不要再次歸零：':'重設未完成（未送出歸零或伺服器已拒絕）：')+(e?.message||'未知錯誤');}finally{parentBusy=false}
 }
 async function parentBackup(){
   if(!parentUnlocked||!isVerifiedParent()||parentBusy)return;
