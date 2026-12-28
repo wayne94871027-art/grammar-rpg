@@ -133,6 +133,10 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 .wc-options button{margin:0;text-align:left}.wc-question input{width:100%;max-width:100%;box-sizing:border-box;margin:8px 0}.wc-question label{display:block;margin-top:12px}
 .wc-panel .listen-panel small{display:block}.wc-result h3{margin-top:15px}
 @media(max-width:550px){.wc-panel{padding:10px}.wc-question{padding:10px}.wc-options{grid-template-columns:1fr}}
+.wb-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.wb-stage{border:1px solid #d9dfd0;border-radius:12px;padding:12px;background:#f1f3e8;overflow-wrap:anywhere}.wb-stage small{display:block;color:#567065;margin-top:4px}.wb-stage p{margin-bottom:0;font-size:14px}@media(max-width:560px){.wb-stages{grid-template-columns:1fr}}
+
+.ar-gate,.ar-summary{margin:14px 0;min-width:0}.ar-card{border:1px solid #cad9cc;border-radius:15px;background:#fffdf6;padding:16px;margin:10px 0;min-width:0;overflow-wrap:anywhere}.ar-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.ar-head small{color:#526b62}.ar-prompt{font-size:1.18rem;font-weight:700;line-height:1.5}.ar-options{list-style:none;padding:0;margin:12px 0;display:grid;gap:7px}.ar-option{padding:10px 12px;border:1px solid #d4ddd0;border-radius:10px;background:#f5f7ef}.ar-option small{display:block;margin-top:5px;color:#455e55;line-height:1.5}.ar-option.ar-good{background:#e2f3e3;border-color:#4e9664;color:#185d32}.ar-option.ar-bad{background:#f8e2dd;border-color:#bf7468;color:#8c3c33}.ar-option.ar-good small,.ar-option.ar-bad small{color:inherit}.ar-mark{font-weight:bold;font-size:.85em}.ar-answer strong,.ar-complete{color:#245c4b}.ar-translation{font-weight:600}.ar-explain{padding:10px 12px;border-left:3px solid #508477;background:#eff4e8}.ar-explain h4{margin:8px 0}.ar-explain ul{padding-left:22px}.ar-continue{position:static;margin-top:12px}.ar-continue button{width:100%;max-width:440px}.ar-summary details{margin:6px 0}.ar-summary .ar-card{padding:12px}
+@media(max-width:550px){.ar-card{padding:12px}.ar-head{display:block}.ar-mark{display:block}.ar-prompt{font-size:1.1rem}.ar-continue button{max-width:none}}
 </style>
 <style>[hidden]{display:none!important}
 .journey-preview{margin:12px 0;border:1px solid #c7d8c8;background:linear-gradient(120deg,#eaf3e9,#fffaf0);border-radius:14px;padding:12px 16px}.journey-preview-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.journey-preview-inner>div{display:grid;gap:2px}.journey-preview-inner strong{font-size:1.1rem;color:#184b49}.journey-preview-inner small,.journey-preview-inner span{color:#526d60;font-size:.84rem}.journey-banner{display:grid;grid-template-columns:minmax(130px,230px) 1fr;align-items:center;gap:18px;padding:16px;border:1px solid #c7d8c8;border-radius:16px;background:#f4f7ed}.journey-banner .v3-land{min-height:140px;border-radius:10px}.journey-banner h3{margin:0 0 7px;color:#184b49}.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:10px 0 16px}.stance-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.journey-card{border:1px solid #d6dcd0;border-radius:13px;background:#fffefa;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}.journey-card h3{font-size:1.05rem;margin:0;color:#254b40}.journey-card p{margin:0;line-height:1.6;font-size:.94rem}.journey-card small{color:#64766e;line-height:1.4}.journey-label{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;color:#526d60}.journey-goal{font-weight:600}.journey-reward{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;font-size:.78rem;color:#68562d}.journey-done{background:#edf4e8;border-color:#b4d0ad}.journey-ready{border-color:#c3a760;box-shadow:0 2px 9px #bba66b40}.journey-selected{border:2px solid #40866a;background:#eaf6ec}.journey-locked{background:#efeee7;color:#68746e}.journey-chapter{margin:10px 0;padding:11px;background:#f6f4ea;border-radius:10px;border:1px solid #e0dfd4}.journey-chapter summary{cursor:pointer;font-weight:700;color:#315e50}.journey-chapter summary span{float:right;font-size:.85rem;color:#6f786a}.journey-region h3{color:#315e50;margin:14px 0 5px}.journey-choices{display:flex;flex-direction:column;gap:6px}.journey-choices button{text-align:left;white-space:normal}.journey-clue{background:#f4f1e5;padding:8px 10px;border-radius:8px}.journey-notice:not(:empty){background:#f5ebca;border-radius:8px;padding:10px;margin:8px 0;color:#54431e}.listen-panel{padding:12px;background:#eaf2ee;border-radius:12px;margin:10px 0}.listen-panel small{display:block;margin-top:6px;color:#526d60}.journey-stance{font-size:.85rem;color:#446b60;margin:6px 0}.journal-title{font-weight:700}.order-zone{border:1px dashed #93b5a0;border-radius:10px;padding:10px;min-height:54px;margin:8px 0;background:#f1f6ef;display:flex;gap:7px;flex-wrap:wrap;align-items:center}.order-pool{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.order-pool button,.order-zone button{width:auto;min-width:35px}.order-zone button{background:#246a58;color:white}.skill-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.skill-summary>div{border:1px solid #d7dfd4;border-radius:10px;padding:10px;flex:1 1 130px;background:#fcfdf7}.skill-summary small{display:block}
@@ -140,7 +144,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.3</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.10.1</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -262,7 +266,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
    <div class="grid-2">
     <article class="v3-panel"><h3>1｜選擇教材</h3><p>哈秋祐可選《大家說英語》和《空中英語教室》；咚咚肥恩只用《大家說英語》。在角色上方切換教材。先看當天課本，試著讀出重點句子。</p></article>
     <article class="v3-panel"><h3>2｜挑戰今日十題</h3><p>按「出征」→「今日十題」。看清楚每個英文句子才選答案。兩套教材各自記錄進度，每人每天前十道正式題可以戰鬥，其後仍能學習及記錄錯題。</p></article>
-    <article class="v3-panel"><h3>3｜訂正錯題</h3><p>讀完正解及解析。可以選「純練習」再試；「錯題修行」會在到期後出現不同句子。重作不會重複發放獎勵。</p></article>
+    <article class="v3-panel"><h3>3｜訂正錯題</h3><p>每答一題，不論對錯都會停留在完整解析；對照原題與選項、閱讀正解後按「閱讀完畢，進入下一題」。完成可在學習報告回顧每日首答。可以選「純練習」再試；「錯題修行」會在到期後出現不同句子。重作不會重複發放獎勵。</p></article>
     <article class="v3-panel"><h3>4｜選一種能力練習</h3><p>單字、拼字、閱讀、聽力、句子重組或聽寫，每次挑一種即可。聽力使用裝置免費英文語音；若沒有聲音，可以改做其他練習。</p></article>
     <article class="v3-panel"><h3>5｜冒險與養成</h3><p>使用普通攻擊、破甲、守禦、靈術來打倒異獸；取得的素材可鍛造裝備、建設城鎮或培養靈獸。氣血不足就回家休養，打不完的怪物下次接續。</p></article>
     <article class="v3-panel"><h3>6｜查看學習報告</h3><p>看看各教材首答、錯題與文法弱項。今天完成就可以休息，不必一直刷題或追求滿分。</p></article>
@@ -279,6 +283,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </div>
 
   </main><footer>墨韻奇譚 · 英文學習冒險</footer>
+  <script src="./audio/voice-v1/catalog.js"></script>
   <script type="module">
 
     const FIREBASE_CONFIG = {
@@ -541,6 +546,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       renderPlayerBar();
       if(currentUser&&activeTab==="battle"&&!inFlight)renderBattle();
       if(currentUser&&activeTab==="academy"&&!inFlight){stopSpeech();renderAcademy();}
+      if(currentUser&&activeTab==="raid"&&!inFlight){stopSpeech();renderRaid();}
     }
     document.getElementById("daySelect").addEventListener("change",renderPlayerBar);
     async function loadQuestions({preserve=false,quiet=false}={}) {
@@ -918,16 +924,143 @@ function renderPlayerBar(){if(!currentUser)return;const p=getP(),a=adventure(p),
  renderCourseBar(p);renderMissionStatus(p);renderJourneyPreview(p,a);
 }
 function switchTab(t){if(!tabs.includes(t)||!currentUser||inFlight)return;stopSpeech();refreshReleasedLessons();activeTab=t;for(const name of tabs)$('tab-'+name).style.display=name===t?'block':'none';document.querySelectorAll('#mainTabs button').forEach(b=>{b.classList.toggle('active',b.dataset.tab===t);b.classList.toggle('secondary',b.dataset.tab!==t)});renderAllV3()}
+// v3.9: immutable answer picture, explicit continue, scoped read-only history.
+const REVIEW_DETAILS={"1224-q1":{"prompt":"Thanks, Ivy. But you didn't have ______ that.","options":["do","does","doing","to do"],"answer":"to do","translation":"謝謝你，艾薇。不過你當時其實不用那樣做。","reasons":["缺少 to，have to 才表示必須","does 是第三人稱單數形式，不能接在 have 後","doing 是動名詞，此處需要 to＋原形","過去式否定用 didn't have to + 原形動詞，表示當時不必做某事。"],"examples":["I didn't have to wait.","We have to leave now."]},"1224-q2":{"prompt":"People enjoy ______ hot chocolate in winter.","options":["drink","drinks","drinking","to drink"],"answer":"drinking","translation":"人們喜歡在冬天喝熱巧克力。","reasons":["drink 是原形，enjoy 後接 V-ing","drinks 是第三人稱單數動詞，不是動名詞","enjoy + V-ing 表示喜歡做某事。","enjoy 不直接接不定詞"],"examples":["I enjoy drawing.","They enjoy hiking."]},"1224-q3":{"prompt":"My grandparents live ______ the mountains.","options":["on","at","in","over"],"answer":"in","translation":"我的祖父母住在山區。","reasons":["on 表在表面，不是山區範圍","at 強調特定點，不適合 in the mountains 的區域概念","固定片語為 in the mountains。","over 表在上方或越過，與居住地不符"],"examples":["We live in the countryside.","She hikes in the mountains."]},"20261228-q01":{"prompt":"I want to try ______ this year.","options":["new something","something newly","something new","newly something"],"answer":"something new","translation":"我今年想嘗試一些新事物。","reasons":["形容詞 new 應放在 something 後","newly 是副詞，不能形容事物","修飾 something 的形容詞放在它後面，例如 something new（新的事物）。","副詞 newly 不可放在 something 前"],"examples":["Let's try something different.","I learned something useful."]},"20261228-q02":{"prompt":"She didn't buy ______ at the store.","options":["anything expensive","expensive anything","expensively anything","anything expensively"],"answer":"anything expensive","translation":"她沒有在商店買任何昂貴的東西。","reasons":["anything + 形容詞才是正確的排列；形容詞描述事物的性質。","形容詞須放在 anything 之後","expensively 是副詞，且順序錯誤","副詞不能表示事物本身的性質"],"examples":["Did you find anything interesting?","I didn't buy anything heavy."]},"20261228-q03":{"prompt":"There is ______ with my new schedule. It works well.","options":["wrong nothing","nothing wrongly","anything wrong","nothing wrong"],"answer":"nothing wrong","translation":"我的新行程沒什麼問題，很順利。","reasons":["wrong 應放在 nothing 後","wrongly 是副詞，不用來描述 nothing","anything wrong 與肯定句及後文「很順利」不符","nothing wrong 表示沒有問題；nothing 是不定代名詞，wrong 放在後面。"],"examples":["There is nothing strange here.","Nothing serious happened."]},"20261228-q04":{"prompt":"Part of the money ______ for my trip.","options":["are","is","be","were"],"answer":"is","translation":"這筆錢有一部分是旅費。","reasons":["money 不可數，使用單數動詞","part of 後接不可數名詞時，視為單數，使用 is 等單數動詞。","be 是原形，不能直接作這句的主要動詞","were 是複數過去式，與此句不符"],"examples":["Part of the water is warm.","Part of the bread is gone."]},"20261228-q05":{"prompt":"Part of the books ______ for the book club.","options":["is","am","are","be"],"answer":"are","translation":"這些書有一部分是讀書會要用的。","reasons":["books 為複數，此處不選 is","am 只與 I 搭配","part of 後面是複數名詞時，使用複數動詞 are。","be 是原形，這句需要有限動詞"],"examples":["Some of the chairs are broken.","Part of the students' notes are online."]},"20261228-q06":{"prompt":"I plan ______ an online class in May.","options":["taking","take","takes","to take"],"answer":"to take","translation":"我計畫五月修一門線上課程。","reasons":["plan 在這裡接不定詞而非 taking","原形 take 前缺 to","takes 是第三人稱形式，不能接 plan","plan to + 原形動詞表示計畫做某事。"],"examples":["I plan to cook tonight.","We plan to visit the museum."]},"20261228-q07":{"prompt":"We can ______ a family trip together.","options":["plan","plans","planning","to plan"],"answer":"plan","translation":"我們可以一起規劃一次家庭旅行。","reasons":["情態動詞 can 後接原形動詞。","情態動詞 can 後不用第三人稱單數 plans","planning 是分詞，缺少適當助動詞","can 後不加 to"],"examples":["She can swim.","We can help you."]},"20261228-q08":{"prompt":"Our book club starts ______ February.","options":["on","in","at","under"],"answer":"in","translation":"我們的讀書會二月開始。","reasons":["on 用於特定日期或星期","表示某事在某月份發生時，使用 in + 月份。","at 用於特定時刻或點","under 表示在下方，不是月份介系詞"],"examples":["School starts in September.","My birthday is in June."]},"20261228-q09":{"prompt":"To get fit, I swim three ______ a week.","options":["times","time","timing","timed"],"answer":"times","translation":"為了保持健康，我每週游泳三次。","reasons":["表示次數時 time 是可數名詞；two/three times a week 表示每週兩／三次。","time 單數不能搭配 three 表次數","timing 是時機或時間安排","timed 是計時的過去式或形容詞"],"examples":["I run twice a week.","He calls three times a month."]},"20261228-q10":{"prompt":"I'd like to spend more time ______ my family.","options":["for","on","at","with"],"answer":"with","translation":"我想花更多時間陪伴家人。","reasons":["for 表為某人或目的，不是表示和家人共度時間","on 通常接花時間做的事情","at 指地點或時刻","spend time with + 人表示和某人共度時間。"],"examples":["I spend time with my dog.","We spent the afternoon with Grandma."]},"20261229-q01":{"prompt":"One winter morning, a boy ______ walking through the forest when he saw some birds.","options":["was","were","is","be"],"answer":"was","translation":"一個冬天的早晨，男孩在森林裡走路時看見一些鳥。","reasons":["過去進行式用 was/were + V-ing，單數主詞搭配 was。","were 搭配複數或 you，boy 是單數","is 是現在式，故事是過去","be 原形不能單獨作過去進行式"],"examples":["She was reading when I arrived.","He was walking when it rained."]},"20261229-q02":{"prompt":"Yesterday the boy ______ some birds beside the path.","options":["see","sees","seeing","saw"],"answer":"saw","translation":"昨天男孩在小徑旁看見一些鳥。","reasons":["see 是原形，Yesterday 要用過去式","sees 是現在第三人稱形式","seeing 是分詞，不能單獨作主要動詞","see 的過去式是 saw；yesterday、last night 都表示過去。"],"examples":["I saw a bird yesterday.","We saw a rainbow last week."]},"20261229-q03":{"prompt":"The boy did not ______ the mitten falling out of his pocket.","options":["noticed","notice","notices","noticing"],"answer":"notice","translation":"男孩沒注意到手套從口袋掉出來。","reasons":["did 已標示過去，不可再用 noticed","did not 後接原形動詞，不再把動詞變成過去式。","notices 是現在第三人稱單數","noticing 是分詞，不是 did not 後的原形"],"examples":["She did not hear me.","He did not open the door."]},"20261229-q04":{"prompt":"Those birds have not eaten all day. They must ______ hungry.","options":["are","being","be","to be"],"answer":"be","translation":"那些鳥整天沒吃東西，牠們一定很餓。","reasons":["must 後不能用 are","being 是分詞","must be + 形容詞可表達很有把握的推測，例如一定很餓。","must 後不加 to"],"examples":["You must be tired.","It must be cold outside."]},"20261229-q05":{"prompt":"The mitten looks ______ inside.","options":["warmly","warmth","to warm","warm"],"answer":"warm","translation":"手套裡看起來很暖和。","reasons":["warmly 是副詞，look 當連綴動詞後接形容詞","warmth 是名詞，不描述看起來的狀態","to warm 是不定詞，不適合描述外觀","look + 形容詞描述外觀或感覺，例如 looks warm（看起來溫暖）。"],"examples":["The soup looks hot.","Your coat looks soft."]},"20261229-q06":{"prompt":"There ______ enough room for one more animal.","options":["is","are","have","be"],"answer":"is","translation":"還有足夠空間容納另一隻動物。","reasons":["表示空間的 room 不可數，there is + 不可數名詞。","room 表空間時不可數，不選 are","there have 並非此處的存在句","be 原形不能單獨作存在句"],"examples":["There is enough space.","There is room for two more chairs."]},"20261229-q07":{"prompt":"Our house has three ______.","options":["room","rooms","room's","rooms'"],"answer":"rooms","translation":"我們家有三個房間。","reasons":["three 後要用複數 rooms","room 表示房間時是可數名詞，three rooms、two rooms 都要加 s。","room's 是單數所有格","rooms' 是複數所有格，不是單純數房間"],"examples":["They have four rooms.","I need two boxes."]},"20261229-q08":{"prompt":"Choose the polite request: \"______ I come in, please?\"","options":["May","Am","Do","Was"],"answer":"May","translation":"選出禮貌的請求：「請問我可以進來嗎？」","reasons":["May I + 原形動詞是禮貌詢問是否可以做某事的句型。","Am I come 結構不正確","Do I come 是一般疑問，不是詢問允許的常用句型","Was 是過去式 be，不能接原形 come"],"examples":["May I sit here?","May I borrow your pen?"]},"20261229-q09":{"prompt":"Please let the frog ______ in.","options":["comes","coming","to come","come"],"answer":"come","translation":"請讓青蛙進來。","reasons":["let＋受詞後不用第三人稱形式","coming 是分詞","let 後的動詞不加 to","let + 受詞 + 原形動詞表示讓某人做某事。"],"examples":["Let me try.","Please let them play."]},"20261229-q10":{"prompt":"Welcome, Tom! Please make ______ at home.","options":["you","your","yourself","myself"],"answer":"yourself","translation":"歡迎，湯姆！請自在一點，像在自己家一樣。","reasons":["you 是人稱代名詞，固定片語用反身代名詞","your 是所有格，後面還需名詞","make yourself at home 表示別客氣；help yourself to 表示請自行取用。you 的單數反身代名詞是 yourself。","myself 指說話者自己，對 Tom 說話要用 yourself"],"examples":["Help yourself to some fruit.","Make yourself comfortable."]},"20261230-q01":{"prompt":"The fox asked ______ inside the mitten.","options":["coming","come","came","to come"],"answer":"to come","translation":"狐狸請求進入手套裡。","reasons":["asked 在此表示請求做某事，接不定詞","come 原形缺 to","came 是過去式，不能接 asked","ask to + 原形動詞表示請求做某事。"],"examples":["She asked to leave early.","He asked to join us."]},"20261230-q02":{"prompt":"There isn't ______ room in the crowded mitten.","options":["many","much","a few","several"],"answer":"much","translation":"擁擠的手套裡沒有多少空間。","reasons":["many 搭配可數複數名詞","much 修飾不可數名詞，many、a few、several 修飾複數可數名詞。","a few 搭配可數複數","several 搭配可數複數"],"examples":["There isn't much water.","Do we have much time?"]},"20261230-q03":{"prompt":"Yesterday everyone ______ warm in the mitten.","options":["were","be","was","are"],"answer":"was","translation":"昨天大家在手套裡都很暖和。","reasons":["everyone 視作單數，不用 were","be 原形不是過去式","everyone 當單數主詞使用，過去狀態搭配 was。","are 為現在複數形式"],"examples":["Everyone was happy.","Everyone is ready."]},"20261230-q04":{"prompt":"The big bear wanted ______ inside the mitten.","options":["going","go","went","to go"],"answer":"to go","translation":"大熊想要進入手套裡。","reasons":["want 在此接 to 不定詞，不接 going","go 原形缺 to","went 是過去式，不可直接接 wanted","want/wanted to + 原形動詞表示想做某事。"],"examples":["I want to sleep.","They wanted to help."]},"20261230-q05":{"prompt":"The mitten stretched and ______ as more animals squeezed in.","options":["stretched","stretch","stretches","stretching"],"answer":"stretched","translation":"更多動物擠進來，手套越拉越大。","reasons":["動詞重複可強調動作持續；過去的故事使用相同的過去式，如 stretched and stretched。","stretch 原形與 and 前的過去式不平行","stretches 為現在式","stretching 為分詞，與前面過去式不平行"],"examples":["The puppy jumped and jumped.","She laughed and laughed."]},"20261230-q06":{"prompt":"The bear squeezed ______ into the tiny space, taking a long time.","options":["slow","slowly","slowness","slower than"],"answer":"slowly","translation":"熊慢慢地擠進很小的空間，花了很久。","reasons":["slow 是形容詞，此處要用副詞修飾 squeezed","slowly、quietly 是副詞，可修飾 squeezed、entered 等動詞。","slowness 是名詞","slower than 需要比較對象，此句沒有"],"examples":["The turtle moved slowly.","She spoke quietly."]},"20261230-q07":{"prompt":"The bird's feathers made the bear ______.","options":["sneeze","sneezes","sneezing","to sneeze"],"answer":"sneeze","translation":"鳥的羽毛讓熊打噴嚏。","reasons":["使役動詞 make 在主動語態中，其後接受詞與原形動詞。","make＋受詞後用原形，不用 sneezes","sneezing 是分詞","主動使役 make 後不加 to"],"examples":["The joke made me laugh.","The music made him smile."]},"20261230-q08":{"prompt":"After the bear sneezed, the animals ______ out of the mitten.","options":["fly","flies","flying","flew"],"answer":"flew","translation":"熊打噴嚏之後，動物們從手套裡飛了出去。","reasons":["fly 原形，故事發生於過去","flies 是現在第三人稱單數","flying 是分詞，不能單獨作主要動詞","fly 的不規則過去式為 flew，用於已發生的故事動作。"],"examples":["The bird flew away.","We flew to Japan last year."]},"20261230-q09":{"prompt":"The boy saw his mitten and picked ______.","options":["up it","its up","it up","up its"],"answer":"it up","translation":"男孩看見自己的手套，就把它撿起來。","reasons":["代名詞 it 必須放在 pick 與 up 中間","its 是所有格，不是受詞 it","pick up 是可分離片語動詞；受詞是代名詞 it 時，放在 pick 和 up 中間。","its 是所有格，而且語序錯"],"examples":["I dropped my pen and picked it up.","Please turn it off."]},"20261230-q10":{"prompt":"The boy smiled and said, \"Let's ______ home together.\"","options":["go","goes","going","to go"],"answer":"go","translation":"男孩笑著說：「我們一起回家吧。」","reasons":["Let's + 原形動詞用來提出一起做某事的建議。","Let's 後用原形，不用 goes","going 是動名詞","Let's 後不加 to"],"examples":["Let's eat lunch.","Let's read together."]},"20261231-q01":{"prompt":"It's December already! Time ______.","options":["fly","flies","flying","flew up"],"answer":"flies","translation":"已經十二月了！時間過得真快。","reasons":["time 在此是單數，現在式要加 s","Time flies. 是固定說法，意為時間飛逝；flies 是第三人稱單數動詞。","flying 是分詞，缺主要動詞","flew up 是過去式片語，與感嘆時間過得快不符"],"examples":["Time flies when you are busy.","Time flies during vacations."]},"20261231-q02":{"prompt":"The summer vacation seemed to end in the ______ of an eye.","options":["blinking","blinks","blink","blinked"],"answer":"blink","translation":"暑假好像一眨眼就結束了。","reasons":["blinking 是動名詞，不是固定片語","blinks 是複數或動詞","in the blink of an eye 是慣用語，表示在非常短的時間內。","blinked 是過去式，不適合 the 後的名詞位置"],"examples":["The race ended in the blink of an eye.","The lights changed in the blink of an eye."]},"20261231-q03":{"prompt":"Keep practicing, and you'll finish before you ______ it.","options":["knows","knowing","knew","know"],"answer":"know","translation":"繼續練習，你不知不覺就會完成。","reasons":["you 後的現在式不用 knows","knowing 是分詞，缺主要動詞","knew 是過去式，固定慣用語用 know","before you know it 表示事情發生得比想像中快。"],"examples":["You'll be home before you know it.","It will be spring before you know it."]},"20261231-q04":{"prompt":"I visit my old friends only ______. Maybe once every few months.","options":["from time to time","all the time","every morning","at the same time"],"answer":"from time to time","translation":"我只是偶爾去探望老朋友，也許幾個月一次。","reasons":["from time to time 意為偶爾、有時，描述不頻繁的行為。","all the time 表一直，與幾個月一次矛盾","every morning 表每天早上","at the same time 表同時"],"examples":["I read comics from time to time.","We meet from time to time."]},"20261231-q05":{"prompt":"Even though Ken is busy, he will make time ______ his friend.","options":["at","for","on","of"],"answer":"for","translation":"即使肯很忙，他也會抽時間陪朋友。","reasons":["at 指時間點或位置","make time for + 人或事，表示為某人或某事挪出時間。","on 通常接花時間的事情，不是固定片語","of 表所属，不適合 make time for"],"examples":["I make time for my family.","Make time for a good book."]},"20261231-q06":{"prompt":"I will make time ______ my friend tomorrow.","options":["to call","call","calls","called"],"answer":"to call","translation":"我明天會抽空打電話給朋友。","reasons":["make time to + 原形動詞，to 說明挪出時間來做的事情。","call 原形缺 to","calls 是第三人稱單數","called 是過去式或過去分詞"],"examples":["I make time to exercise.","She made time to study."]},"20261231-q07":{"prompt":"We'll say goodbye ______ the end of the week.","options":["in","on","from","at"],"answer":"at","translation":"我們會在這週結束時道別。","reasons":["in the end 是「最後」，不等同 at the end of","on 不與 end of 搭配","from 表起點而非結束時刻","at the end of + 時間段，表示在其結尾。"],"examples":["Meet me at the end of the day.","We clap at the end of the show."]},"20261231-q08":{"prompt":"Our school festival is ______ the middle of the month.","options":["on","for","in","of"],"answer":"in","translation":"我們的校慶在月中。","reasons":["on 不合 in the middle of 的搭配","for 表用途或期間","in the middle of + 時間段是固定用法，例如在月中或半夜。","of 是片語末尾的介系詞，非此處開頭"],"examples":["We stopped in the middle of the road.","It rained in the middle of the night."]},"20261231-q09":{"prompt":"I hope my new roommate is as ______ as Milo.","options":["kind","kinder","kindest","kindly"],"answer":"kind","translation":"我希望我的新室友和米洛一樣親切。","reasons":["as + 形容詞原級 + as 表示和……一樣，不用比較級或最高級。","kinder 是比較級，as...as 使用原級","kindest 是最高級","kindly 是副詞，描述室友要用形容詞"],"examples":["She is as tall as Ben.","This bag is as light as that one."]},"20261231-q10":{"prompt":"Milo may ______ back to visit his friends.","options":["comes","coming","to come","come"],"answer":"come","translation":"米洛也許會回來探望朋友。","reasons":["may 後不加 s","coming 是分詞","may 後不加 to","情態動詞 may 後接原形動詞，表示可能性。"],"examples":["He may visit tomorrow.","It may rain tonight."]},"20270101-q01":{"prompt":"I recognize that girl at the bus stop, but I don't know her name. I only know her ______.","options":["by heart","by name","by sight","by phone"],"answer":"by sight","translation":"我認得公車站那個女孩，但不知道姓名；我只認得她的長相。","reasons":["by heart 表熟記","by name 表知道名字，與題意矛盾","know someone by sight 表示認得某人的長相、與對方只是面熟。","by phone 表藉由電話"],"examples":["I know my neighbor by sight.","She knows the singer by sight."]},"20270101-q02":{"prompt":"Yesterday I ______ up a conversation with the new student.","options":["strike","strikes","striking","struck"],"answer":"struck","translation":"昨天我主動跟新同學聊了起來。","reasons":["strike 是原形，昨天要過去式","strikes 是現在式","striking 是分詞","strike up a conversation 表示主動開始攀談；strike 的過去式是 struck。"],"examples":["I struck up a conversation at lunch.","She struck up a conversation on the train."]},"20270101-q03":{"prompt":"We met at a club and became friends immediately. I really hit it ______ with her.","options":["off","on","in","up"],"answer":"off","translation":"我們在社團認識，馬上成了朋友；我和她很合得來。","reasons":["hit it off 表示很合得來、迅速成為朋友；hit it off with someone 表示和某人一拍即合。","hit it on 不是此處表示合得來的片語","hit it in 不是此片語","hit it up 不是 hit it off"],"examples":["We hit it off at school.","They hit it off right away."]},"20270101-q04":{"prompt":"We have the same opinion about the plan. We see eye to eye ______ it.","options":["of","on","at","by"],"answer":"on","translation":"我們對計畫有同樣的看法，意見一致。","reasons":["of 不合固定片語","see eye to eye on + 事物表示對某件事看法一致。","at 不合 see eye to eye on","by 不合 fixed collocation"],"examples":["We see eye to eye on rules.","They see eye to eye on the plan."]},"20270101-q05":{"prompt":"I've heard about Amy for years, and today I finally met her. I can put a ______ to the name.","options":["face","name","place","voice"],"answer":"face","translation":"我聽說艾咪多年，今天終於見到她，能把名字和長相連起來。","reasons":["put a face to the name 表示知道名字後終於見到本人，將臉孔和名字連起來。","name 不是未知資訊，已知道名字","place 表地方，非長相","voice 表聲音，非此片語的 face"],"examples":["Now I can put a face to the name.","Meeting Sam helped me put a face to the name."]},"20270101-q06":{"prompt":"I often see that man, and today I finally learned his name. I can put a ______ to the face.","options":["face","voice","place","name"],"answer":"name","translation":"我常看見那個男人，今天終於知道他的名字，可以把臉和姓名連起來。","reasons":["face 已知道外貌，缺的是名字","voice 不是姓名","place 是地方","put a name to the face 與 put a face to the name 相反，指把熟悉的臉孔和新得知的姓名對起來。"],"examples":["At last I put a name to the face.","I can finally put a name to that face."]},"20270101-q07":{"prompt":"A: What is your new classmate ______? B: She's friendly and funny.","options":["likes","liking","like","liked"],"answer":"like","translation":"A：你的新同學是怎樣的人？B：她友善又有趣。","reasons":["likes 作動詞表示喜歡，非 What is ... like? 的 like","liking 是分詞","What is ... like? 詢問人或事物的特徵、個性或狀況。","liked 是過去式或分詞"],"examples":["What's your teacher like?","What is the town like?"]},"20270101-q08":{"prompt":"How did she ______ that he needed a place to live?","options":["know","knew","knows","knowing"],"answer":"know","translation":"她怎麼知道他需要住的地方？","reasons":["How did + 主詞 + 原形動詞？did 已表示過去，因此 know 使用原形。","did 已標過去，不能再用 knew","knows 是現在第三人稱單數","knowing 是分詞"],"examples":["How did you find out?","How did he know my name?"]},"20270101-q09":{"prompt":"How did Ivy know ______?","options":["did he need a room","needed he a room","he did needs a room","he needed a room"],"answer":"he needed a room","translation":"艾薇怎麼知道他需要一個房間？","reasons":["內嵌子句用直述語序，不用 did he...","不能把動詞放在主詞 he 前","did 後不能使用 needs；此處不需 did","嵌入主問句的間接子句使用直述句語序，例如 he needed a room，而不再倒裝。"],"examples":["Do you know where she lives?","He asked what I wanted."]},"20270101-q10":{"prompt":"I'd like you ______ my new friend.","options":["meet","to meet","meeting","met"],"answer":"to meet","translation":"我希望你見見我的新朋友。","reasons":["would like＋受詞後用不定詞，缺 to","would like + 人 + to + 原形動詞，表示希望某人做某事。","meeting 是動名詞","met 是過去式或分詞"],"examples":["I'd like you to listen.","We'd like him to join us."]},"studio-20261228-q01":{"prompt":"No sooner ______ the team completed the simulation than a warning light appeared.","options":["has","did","had","was"],"answer":"had","translation":"團隊剛完成模擬，警示燈就亮了。","reasons":["has 是現在完成式，與過去 appeared 時序不符","did 後應接原形 completed 並非原形","No sooner had + 主詞 + 過去分詞 + than + 主詞 + 過去式，表示前一件事才發生，後一件事便發生。","was 不能與主詞後的 completed 構成所需過去完成式"],"examples":["No sooner had I sat down than the phone rang.","No sooner had she left than it began to rain."]},"studio-20261228-q02":{"prompt":"No sooner had the capsule entered orbit ______ the crew began its next task.","options":["than","when","that","while"],"answer":"than","translation":"太空艙剛進入軌道，組員就開始執行下一項任務。","reasons":["No sooner ... than ... 是固定搭配，意思是「一……就……」。","when 搭配 Hardly/Scarcely，非 No sooner","that 不構成此固定相關連接詞","while 表同時或對比，不表這個緊接瞬間"],"examples":["No sooner had we arrived than the show began.","No sooner had he spoken than everyone laughed."]},"studio-20261228-q03":{"prompt":"Hardly had the volunteers taken their seats ______ the room began to rotate.","options":["than","that","since","when"],"answer":"when","translation":"志願者剛坐好，房間就開始旋轉。","reasons":["than 搭配 No sooner","that 不構成 Hardly...when","since 表自從或原因，不是此結構","Hardly/Scarcely had + 主詞 + p.p. + when + 過去簡單式，表示兩個事件接連發生。"],"examples":["Hardly had she entered when the bell rang.","Scarcely had we started when it stopped."]},"studio-20261228-q04":{"prompt":"NASA sought volunteers ______ inner ears worked differently.","options":["who","whose","whom","which"],"answer":"whose","translation":"NASA 尋找內耳運作方式不同的志願者。","reasons":["who 作人的主詞，但 inner ears 已是子句主詞","whose 是所有格關係代名詞，可修飾人或物的名詞。","whom 作人的受詞，不能表所有關係","which 指事物或整件事，而此處要表示志願者的內耳"],"examples":["I met a student whose father is a pilot.","They hired a worker whose skills were rare."]},"studio-20261228-q05":{"prompt":"The scientists needed test subjects ______ could tolerate the unusual conditions.","options":["whom","who","whose","what"],"answer":"who","translation":"科學家需要能承受異常環境的受試者。","reasons":["whom 是受格，此處關係代名詞是 could tolerate 的主詞","who 指人，並可在關係子句中擔任主詞。","whose 表所有關係，後面應有名詞","what 含先行詞的意義，已有 test subjects"],"examples":["We need people who can lead.","She thanked the doctor who helped her."]},"studio-20261228-q06":{"prompt":"The researchers wanted to know ______.","options":["how would the body react","how did the body react","how the body react would","how the body would react"],"answer":"how the body would react","translation":"研究者想知道身體會如何反應。","reasons":["嵌入式問句不用 would the body 的疑問倒裝","did the body 也是疑問語序且改變時態","情態動詞 would 放在 react 前","間接問句用疑問詞 + 主詞 + 動詞，不再將助動詞倒裝到主詞前。"],"examples":["I wonder how the device will work.","She asked how we could improve."]},"studio-20261228-q07":{"prompt":"Motion sickness prevented many participants ______ useful data.","options":["to provide","from provide","from providing","providing to"],"answer":"from providing","translation":"暈動症使許多參與者無法提供有用資料。","reasons":["prevent 不採用受詞＋to V","from 為介系詞，其後用動名詞 providing","prevent + 受詞 + from + V-ing 是固定句型。","providing to 顛倒結構且介系詞不對"],"examples":["The rain prevented us from leaving.","The shield prevents debris from entering."]},"studio-20261228-q08":{"prompt":"Because of a difference in their inner ears, the men were relatively immune ______ motion sickness.","options":["to","with","at","on"],"answer":"to","translation":"因內耳有所不同，這些男性較不易受暈動症影響。","reasons":["immune to 表示對某種疾病、影響或作用具有免疫力或不受影響。","with 不搭配 immune 表「對…免疫」","at 不合形容詞補語","on 不合 immune to 搭配"],"examples":["Some plants are immune to this disease.","No system is immune to error."]},"studio-20261228-q09":{"prompt":"The agency visited the college ______ new volunteers for its research.","options":["recruit","recruited","to recruit","to recruiting"],"answer":"to recruit","translation":"該機構前往大學，為研究招募新志願者。","reasons":["recruit 原形不能直接作目的狀語","recruited 過去式/分詞不能表此目的","不定詞 to V 可表達動作的目的，此處分別是招募志願者及模擬環境。","to recruiting 是介系詞＋動名詞，並非目的不定詞"],"examples":["We visited the lab to learn more.","She opened the window to get fresh air."]},"studio-20261228-q10":{"prompt":"The unusual design reduced vibration, ______ the machine easier to use.","options":["made","making","makes","to making"],"answer":"making","translation":"這種不尋常的設計減少振動，使機器更容易使用。","reasons":["made 需有連接詞才能作並列有限動詞","現在分詞片語可補充主句的自然結果：making + 受詞 + 受詞補語。","makes 為現在式有限動詞，不合逗號後結構","to making 不構成此分詞結果補述"],"examples":["The update reduced errors, improving reliability.","A storm blocked the road, delaying traffic."]},"studio-20261229-q01":{"prompt":"So intense ______ the forces that the researchers ended the trial early.","options":["were","was","did","are"],"answer":"were","translation":"作用力如此強烈，研究者提前結束試驗。","reasons":["So + adjective + be + 主詞 + that 子句為倒裝句型；be 依主詞與時態變化。","forces 是複數，不用 was","did 不作形容詞補語所需的連綴 be","are 為現在式，與 ended 的過去敘事不一致"],"examples":["So bright were the lights that I could not sleep.","So high were the waves that boats stayed ashore."]},"studio-20261229-q02":{"prompt":"So difficult was the task ______ the team needed extra equipment.","options":["than","as","which","that"],"answer":"that","translation":"任務如此困難，以至團隊需要額外設備。","reasons":["than 搭配比較，不是結果子句","as 用於比較或原因等，此處 so...that","which 為關係代名詞，不能引導這個結果子句","So + 形容詞／副詞 + 倒裝 + that + 子句，表示程度造成的結果。"],"examples":["So loud was the noise that we left.","The book was so interesting that I read it twice."]},"studio-20261229-q03":{"prompt":"Such ______ the strength of the waves that the researchers called off the experiment.","options":["were","was","did","has"],"answer":"was","translation":"海浪的力量如此之強，研究者取消了實驗。","reasons":["strength 是單數，不用 were","Such + be + 主詞 + that 子句強調名詞所表示的程度或性質，這裡 strength 與 courage 為單數。","此處為 be 倒裝，不是 did 助動詞","has 不作 such＋be 結構的連綴動詞"],"examples":["Such was the heat that schools closed.","Such was the demand that tickets sold out."]},"studio-20261229-q04":{"prompt":"The volunteers consented ______ in the study.","options":["participate","to participate","participated","to participated"],"answer":"to participate","translation":"志願者同意參與該研究。","reasons":["consent 接 to V，缺 to","consent to + 原形動詞表示同意進行某行為。","participated 不是不定詞","to 後應用原形 participate"],"examples":["She consented to answer questions.","They consented to share the results."]},"studio-20261229-q05":{"prompt":"The experiments included ______ the men in a rotating room.","options":["place","to place","placed","placing"],"answer":"placing","translation":"實驗包括將這些男性置於旋轉的房間內。","reasons":["include 後此動作用動名詞","include 在這種結構不用 to V","placed 過去式或分詞不作所需動名詞","include + V-ing 表示包括某項活動。"],"examples":["The course includes writing reports.","The job includes testing equipment."]},"studio-20261229-q06":{"prompt":"The study explored how people might adapt ______ life in a spacecraft.","options":["at","on","to","with"],"answer":"to","translation":"研究探討人們如何適應太空船中的生活。","reasons":["at 不合 adapt 的目標補語","on 不合片語","adapt to + 名詞／V-ing 表示適應一種環境或情況。","with 表伴隨，不是 adapt to"],"examples":["She adapted to the new routine.","Animals adapt to colder climates."]},"studio-20261229-q07":{"prompt":"The results clarified the role of the inner ear, ______ helped researchers understand motion sickness.","options":["which","that","what","whom"],"answer":"which","translation":"結果闡明了內耳的作用，這幫助研究者理解暈動症。","reasons":["which 可引導非限定關係子句，指物或前面整個情況，這裡不可用 that。","逗號後非限定性關係子句不用 that","what 不指回已有先行內容","whom 指人且為受格"],"examples":["This reduced costs, which pleased the team.","The door was locked, which surprised me."]},"studio-20261229-q08":{"prompt":"The researchers continued their work ______ the difficulties.","options":["although","even though","in spite of","despite of"],"answer":"in spite of","translation":"儘管遇到困難，研究者仍繼續工作。","reasons":["although 後接主詞＋動詞子句，不直接接 the difficulties","even though 也需子句","in spite of + 名詞或 V-ing 表示儘管；although/even though 通常後接子句，despite 不加 of。","despite 已是介系詞，不能加 of"],"examples":["We continued in spite of the rain.","She smiled despite her fatigue."]},"studio-20261229-q09":{"prompt":"The volunteers were chosen not because of their fame ______ because of their unusual ability.","options":["nor","but","or","so"],"answer":"but","translation":"志願者被選中不是因為名氣，而是因為不尋常的能力。","reasons":["nor 用於 neither...nor 等否定並列","not A but B 用來更正或對比真正原因，前後結構應平行。","or 表選擇，無「不是…而是…」的修正","so 表結果，不合固定對比"],"examples":["It was not luck but effort.","He came not to argue but to listen."]},"studio-20261229-q10":{"prompt":"Their research paved the way ______ safer space travel.","options":["at","on","for","of"],"answer":"for","translation":"他們的研究為更安全的太空旅行鋪路。","reasons":["at 不合固定介系詞","on 不合 pave the way for","pave the way for + 名詞表示為後續的發展創造條件。","of 表所属，不標示後續成果"],"examples":["The discovery paved the way for new treatments.","Their work paved the way for reform."]},"studio-20261230-q01":{"prompt":"What if your favorite comic ______ available on your phone? Imagine how convenient that would be.","options":["be","being","would be","were"],"answer":"were","translation":"如果你最愛的漫畫可以在手機上看呢？想像那有多方便。","reasons":["be 原形缺少有限動詞","being 是分詞","would be 通常放在假設的結果，不是此處假設條件","What if + 主詞 + 過去式可用於想像、假設；假設語氣中的 be 可用 were。"],"examples":["What if the library were open all night?","What if we had more time?"]},"studio-20261230-q02":{"prompt":"______ printed books, digital comics can be read by scrolling.","options":["Although","Unlike","Despite of","Unless"],"answer":"Unlike","translation":"不同於紙本書，數位漫畫可藉滑動來閱讀。","reasons":["Although 後需子句，不直接接名詞","unlike 是介系詞，後接名詞，表示「與……不同」。","Despite of 混淆 despite 與 in spite of","Unless 引導除非的條件子句"],"examples":["Unlike his brother, Lee enjoys hiking.","Unlike paper maps, apps can update."]},"studio-20261230-q03":{"prompt":"Readers can scroll down the screen instead of ______ pages.","options":["turn","turning","to turn","turned"],"answer":"turning","translation":"讀者可向下捲動畫面，不必翻頁。","reasons":["of 介系詞後需 V-ing 而非原形","instead of + V-ing 表示代替某個動作、而不是做某件事。","of 後不用不定詞","turned 為過去式或分詞"],"examples":["Walk instead of driving.","She wrote instead of calling."]},"studio-20261230-q04":{"prompt":"The vertical format makes digital comics ______ to read on smaller screens.","options":["easily","easiness","to easy","easy"],"answer":"easy","translation":"直式排版讓數位漫畫更容易在小螢幕閱讀。","reasons":["easily 是副詞，此處描述 comics 的閱讀難易","easiness 是名詞","to easy 語法不成立","make + O + adjective 表示使受詞變得……，此處 easy 和 simple 是受詞補語。"],"examples":["The filter makes the image clearer.","This handle makes the box easy to carry."]},"studio-20261230-q05":{"prompt":"Readers look forward to ______ the next chapter every week.","options":["read","reads","reading","to read"],"answer":"reading","translation":"讀者每週都期待閱讀下一章。","reasons":["look forward to 的 to 為介系詞，須用動名詞","reads 是有限動詞","look forward to + 名詞、代名詞或 V-ing 表示期待某事。","to read 把介系詞誤當不定詞標記"],"examples":["I look forward to meeting you.","They look forward to traveling."]},"studio-20261230-q06":{"prompt":"The artist had her comic ______ into a television series by a production company.","options":["adapted","adapt","adapting","to adapt"],"answer":"adapted","translation":"藝術家委託製作公司把漫畫改編成電視影集。","reasons":["have + O + p.p. 表示請人完成某事或安排受詞被做某事。","comic 是被改編的受詞，不是執行 adapt 的人","adapting 表主動進行，不合漫畫被改編","have＋受詞的被動使役用過去分詞"],"examples":["I had my bike repaired.","She had the poster printed."]},"studio-20261230-q07":{"prompt":"The creator unexpectedly had his artwork ______ without permission.","options":["copy","copying","copied","to copy"],"answer":"copied","translation":"創作者意外遭遇作品未經許可被複製。","reasons":["artwork 是承受動作，並非主動 copy","copying 表主動或進行，不合受事","have + O + p.p. 也可表示遭遇某事件，而不是主動安排。","to copy 不合 have＋受詞＋過去分詞"],"examples":["He had his phone stolen.","They had their luggage damaged."]},"studio-20261230-q08":{"prompt":"Some comics follow familiar formulas, while ______ offer surprising plot twists.","options":["another","others","other","the another"],"answer":"others","translation":"有些漫畫遵循熟悉的公式，另一些提供令人意外的情節轉折。","reasons":["another 指另一個單數，offer 是複數動詞","some ... others ... 用來對比一群事物中的一些與另外一些，others 後不需再接名詞。","other 此處需修飾名詞，不能單獨指其他複數","the another 不合英語限定詞搭配"],"examples":["Some people walk, while others cycle.","Some answers are clear, while others are uncertain."]},"studio-20261230-q09":{"prompt":"New episodes ______ regularly on the platform by the creators.","options":["release","are releasing","are released","have releasing"],"answer":"are released","translation":"新集數定期由創作者在平台發布。","reasons":["episodes 是被發布的受事，非主動 release","are releasing 表主動進行","一般現在式被動語態：am/is/are + 過去分詞。","have releasing 不構成正確完成式"],"examples":["The reports are published monthly.","Tickets are sold online."]},"studio-20261230-q10":{"prompt":"The platform reaches new audiences by ______ technology with storytelling.","options":["combining","combine","combined","to combine"],"answer":"combining","translation":"平台藉由結合科技和敘事接觸新讀者。","reasons":["by + V-ing 表示藉由某種方式來達成目的。","by 介系詞後需要動名詞","combined 是過去式/分詞，不合 by 的方法結構","by 後不用 to V"],"examples":["We save water by fixing leaks.","She learned English by reading."]},"studio-20261231-q01":{"prompt":"The square was filled with travelers, many of ______ had come from abroad.","options":["who","whom","which","that"],"answer":"whom","translation":"廣場擠滿旅客，其中許多人來自國外。","reasons":["of 是介系詞，人的受格使用 whom","many/several + of whom 指先行詞所包含的一部分人；介系詞後用 whom，不用 who 或 that。","which 指物，先行詞為 travelers","介系詞後的非限定性關係子句不用 that"],"examples":["The team has six interns, two of whom are students.","She invited ten friends, many of whom came."]},"studio-20261231-q02":{"prompt":"The exhibition displayed twelve photographs, some of ______ showed New Year's celebrations.","options":["whom","which","who","that"],"answer":"which","translation":"展覽展示十二張照片，其中一些呈現新年慶典。","reasons":["whom 指人而非照片","some/many of which 指物的一部分，在非限定關係子句中用 which。","who 指人且主格","介系詞後此非限定性關係子句不用 that"],"examples":["He bought five books, two of which were used.","There are three doors, one of which is locked."]},"studio-20261231-q03":{"prompt":"Ten technicians joined the meeting, none of ______ had encountered the problem before.","options":["who","which","that","whom"],"answer":"whom","translation":"十位技術人員參與會議，其中無人以前遇過此問題。","reasons":["who 是主格，of 後須受格","which 指物，technicians 為人","介系詞後非限定性子句不用 that","none of whom 指先行詞人群中的零人，of 後使用 whom。"],"examples":["The club has new members, none of whom know the rules.","I spoke to two staff, both of whom agreed."]},"studio-20261231-q04":{"prompt":"People gathered in the square to count down ______ midnight.","options":["at","with","to","on"],"answer":"to","translation":"人們聚在廣場倒數到午夜。","reasons":["at 指時間點，不是倒數的目標補語","with 表伴隨","count down to + 時刻／事件，表示倒數到某時刻或期待某事件到來。","on 不合 count down to"],"examples":["The children counted down to the holiday.","We counted down to launch."]},"studio-20261231-q05":{"prompt":"We are counting ______ the days until the celebration.","options":["down","out","at","over"],"answer":"down","translation":"我們正在倒數離慶典還剩幾天。","reasons":["count down + 受詞表示按剩餘時間倒數。","count out 表數出數量或排除","count at 非此處片語","count over 不合倒數搭配"],"examples":["We counted down the hours.","She counts down the days before a trip."]},"studio-20261231-q06":{"prompt":"Many families mark the end of the year by ______ together.","options":["celebrate","celebrated","celebrating","to celebrate"],"answer":"celebrating","translation":"許多家庭透過共同慶祝來標記年末。","reasons":["by 後接 V-ing，不用原形","celebrated 是過去式或分詞","by + V-ing 表示以某種方法進行或完成某事。","by 後不用目的不定詞"],"examples":["We keep in touch by calling.","They mark birthdays by sharing a meal."]},"studio-20261231-q07":{"prompt":"The celebration not only entertained the crowds ______ also symbolized a new beginning.","options":["or","but","so","than"],"answer":"but","translation":"慶典不只娛樂群眾，也象徵新開端。","reasons":["or 表或，不符 not only...but also","not only A but also B 連接兩個平行的成分或動作。","so 表結果","than 表比較"],"examples":["The app not only saves time but also reduces errors.","She not only sings but also dances."]},"studio-20261231-q08":{"prompt":"______ the new year approached, people gathered in the square to await midnight.","options":["Despite","During","As","In spite of"],"answer":"As","translation":"隨著新年接近，人們聚在廣場等待午夜。","reasons":["Despite 直接接名詞或 V-ing，不接這個完整子句","During 係介系詞，後接名詞","as 可引導時間副詞子句，表示兩件事隨時間同時發展；during/despite/in spite of 後通常接名詞或 V-ing。","In spite of 後接名詞或 V-ing"],"examples":["As winter approached, the days grew shorter.","As we walked, the fog lifted."]},"studio-20261231-q09":{"prompt":"The end of the year is a good time to reflect ______ what we have learned.","options":["on","at","to","from"],"answer":"on","translation":"年末是反思所學的好時機。","reasons":["reflect on + 名詞／子句表示仔細思考、反省某事。","at 不合 reflect on 的主題搭配","to 不合片語","from 表來源，非此處反思對象"],"examples":["Reflect on your choices.","We reflected on the results."]},"studio-20261231-q10":{"prompt":"People often ring ______ the new year by counting down to midnight.","options":["out","at","with","in"],"answer":"in","translation":"人們常透過倒數至午夜迎接新年。","reasons":["ring out 表送別舊年而非迎接新年","at 不合固定片語","with 不合迎接新年的片語","ring in + 新時期／事件表示迎來、慶祝開始。"],"examples":["We rang in the new year together.","The town rang in the new year with music."]},"studio-20270101-q01":{"prompt":"Past mistakes can teach us ______ differently next time.","options":["what doing","what to do","what to doing","what do"],"answer":"what to do","translation":"過去的錯誤能教我們下次該做些什麼不同的事。","reasons":["what＋動名詞不是此處疑問詞不定詞結構","what to do / what to consider 表示該做什麼／該考量什麼；疑問詞後接不定詞。","to 後應接原形 do","what do 缺不定詞標記 to"],"examples":["I know what to do next.","The guide showed us what to bring."]},"studio-20270101-q02":{"prompt":"We can choose ______ to disappointment.","options":["how respond","how responding","how to responding","how to respond"],"answer":"how to respond","translation":"我們可以選擇如何面對失望。","reasons":["how respond 缺 to","how responding 不是此結構","to 後應用原形 respond","how to V 作名詞性片語，表示如何做某件事。"],"examples":["We learned how to solve the puzzle.","She decided how to reply."]},"studio-20270101-q03":{"prompt":"The instructor showed us ______ safely.","options":["where park","where parking","where to park","where to parking"],"answer":"where to park","translation":"教練指示我們在哪裡安全停車。","reasons":["where park 缺 to","where parking 不是此疑問詞不定詞結構","where to V 表示該在哪裡做某事；when to V 表示該何時做某事。","to 後應用原形 park"],"examples":["He told me where to wait.","We know where to meet."]},"studio-20270101-q04":{"prompt":"I haven't decided ______ for my new goal.","options":["which class to take","which class taking","which class to taking","which to take class"],"answer":"which class to take","translation":"我還沒決定為新目標選哪門課程。","reasons":["which + 名詞 + to V 表示該選擇哪一個事物來進行某行動。","which class 後需 to V，不是 V-ing","to 後應接原形 take","which 修飾名詞 class，應相鄰"],"examples":["I can't decide which book to buy.","Tell me which route to take."]},"studio-20270101-q05":{"prompt":"The beginning of a new year offers an opportunity ______ on our choices.","options":["reflect","reflected","to reflect","to reflecting"],"answer":"to reflect","translation":"新年開始提供了反思選擇的機會。","reasons":["名詞 opportunity 後接 to V，此處缺 to","reflected 為過去式/分詞","an opportunity/a chance to do something 表示做某事的機會。","to 在此是不定詞標記，後用原形"],"examples":["This is an opportunity to learn.","We have an opportunity to help."]},"studio-20270101-q06":{"prompt":"Don't allow past disappointments ______ your future decisions.","options":["control","to control","controlling","controlled"],"answer":"to control","translation":"不要讓過去的失望控制未來的決定。","reasons":["allow＋受詞接 to V，缺 to","allow + 受詞 + to + 原形動詞表示允許某人做某事。","controlling 為動名詞/分詞，非此補語","controlled 為過去式/分詞"],"examples":["The rules allow us to enter.","The device allows users to adjust the speed."]},"studio-20270101-q07":{"prompt":"It's time to turn the page ______ last year's mistakes.","options":["at","of","on","from"],"answer":"on","translation":"是時候翻過去年錯誤的一頁了。","reasons":["at 不合 turn the page on 的搭配","of 表所属或來源，非此慣用語","turn the page on something 是慣用語，表示告別過去並展開新的階段。","from 不合此固定片語"],"examples":["She turned the page on the dispute.","Let's turn the page on that failure."]},"studio-20270101-q08":{"prompt":"Try not to dwell ______ the mistakes you have already learned from.","options":["on","at","to","of"],"answer":"on","translation":"試著別一直沉溺於已經從中學到教訓的錯誤。","reasons":["dwell on + 名詞表示反覆想著、過度沉浸於某件事情。","at 不合 dwell on 的搭配","to 不合片語","of 不合片語"],"examples":["Don't dwell on the past.","He tends to dwell on small problems."]},"studio-20270101-q09":{"prompt":"We can learn from the past and let go ______ unnecessary regrets.","options":["at","with","to","of"],"answer":"of","translation":"我們可從過去學習，放下不必要的遺憾。","reasons":["at 不合 let go of 的搭配","with 不合固定片語","to 不合固定片語","let go of + 名詞表示放手、放下或不再執著於某事。"],"examples":["Let go of old fears.","She learned to let go of resentment."]},"studio-20270101-q10":{"prompt":"The students felt ______ when their project did not work as expected.","options":["disappointing","disappointed","disappointment","disappoint"],"answer":"disappointed","translation":"專案不如預期時，學生們感到失望。","reasons":["disappointing 描述令人失望的事物，非感受者狀態","disappointed 形容感受到失望的人；disappointing 形容造成失望的事物。","disappointment 是名詞，feel 此處接形容詞","disappoint 是動詞"],"examples":["We were disappointed by the delay.","The disappointing result prompted a review."]}};
+let reviewGates=new Map(),reviewSession=new Map(),reviewSerial=0,reviewSpeechTexts=new Map(),reviewSpeechSeq=0,reviewHistoryLimit=14;
+function reviewClean(v,max=1200){return typeof v==='string'?v.slice(0,max):''}
+function reviewMeta(src,id,variant){
+ const ext=variant==='base'?REVIEW_DETAILS[id]:null;
+ const match=ext&&ext.prompt===src.prompt&&ext.answer===src.answer&&JSON.stringify(ext.options)===JSON.stringify(src.options);
+ const raw=src.review&&typeof src.review==='object'?src.review:match?ext:null;
+ const reasons=Array.isArray(raw?.reasons)&&raw.reasons.length===(src.options?.length||0)?raw.reasons.map(r=>reviewClean(r,500)):[];
+ return {translation:reviewClean(raw?.translation),reasons,examples:Array.isArray(raw?.examples)?raw.examples.slice(0,3).map(x=>reviewClean(x,400)).filter(Boolean):[],detail:reviewClean(raw?.detail,1000)};
+}
+function makeReview(src,info={}){
+ const options=Array.isArray(src.options)?src.options.slice(0,12).map(x=>reviewClean(x,500)):[];
+ const meta=reviewMeta(src,info.id,info.variant),answer=reviewClean(src.answer,600);
+ const snap={v:1,id:reviewClean(info.id,120),course:info.course||activeCourse,day:reviewClean(info.day,40),mode:reviewClean(info.mode,40),variant:reviewClean(info.variant,40),grammar:reviewClean(info.grammar,160),prompt:reviewClean(src.prompt,1200),options,answer,explanation:reviewClean(src.explanation||info.explanation,1400),
+  selected:typeof info.selected==='string'?reviewClean(info.selected,600):null,correct:info.correct===true,at:Date.now(),...meta};
+ if(src.passage)snap.passage=reviewClean(src.passage,2500);
+ if(src.text||src.speechText)snap.text=reviewClean(src.text||src.speechText,1200);
+ if(info.words?.length)snap.words=info.words.slice(0,30).map(x=>reviewClean(x,120));
+ return snap;
+}
+function itemReview(it,mode,value,correct,ctx){
+ return makeReview(it.src,{id:it.q.id,variant:it.ref.variant,day:it.d.id,mode,grammar:it.q.grammar,explanation:it.q.explanation,selected:value,correct,words:it.ref.variant==='order'&&orderState.token===ctx.token?orderState.pool.map(x=>x.word):[]});
+}
+function weekendReview(q,record,course,mode,words=[]){
+ if(record?.review?.v===1&&record.review.id===q.id&&record.review.course===course)return record.review;
+ const ds=courseDataset(fullBank,course),kind=mode==='weekendBoss'?'boss':'challenge';
+ const raw=Object.values(ds.weeks||{}).flatMap(w=>w?.[kind]?.questions||[]).find(x=>x.id===q.id&&x.prompt===q.prompt&&x.answer===q.answer&&JSON.stringify(x.options)===JSON.stringify(q.options));
+ return makeReview(raw?.review?{...q,review:raw.review}:q,{id:q.id,variant:q.type,day:q.sourceDate,course,mode,grammar:WC_TYPES[q.type],selected:record?.value,correct:record?.firstCorrect,words});
+}
+function reviewKey(tab,course=activeCourse){return (currentUser?.id||'')+'|'+course+'|'+tab}
+function reviewGateFor(tab,p,course=activeCourse){
+ const key=reviewKey(tab,course),g=reviewGates.get(key);
+ if(g&&(g.epoch!==Number(p._resetEpoch||0)||(g.week&&g.week!==weekKey()))){reviewGates.delete(key);return null}
+ return g||null;
+}
+function openReviewGate(tab,p,snap,done=false,summary=[],message=''){
+ const key=reviewKey(tab,snap.course);reviewGates.set(key,{id:'rv'+(++reviewSerial),epoch:Number(p._resetEpoch||0),snap,done,summary,message,tab,course:snap.course,week:tab==='battle'?'':weekKey()});
+}
+function clearAnswerReviews(){reviewGates.clear();reviewSession.clear();reviewSpeechTexts.clear();reviewHistoryLimit=14}
+function reviewSessionList(p,run,snap,practice){
+ const key=[currentUser?.id,Number(p._resetEpoch||0),snap.course,run.uid||run.started,run.mode,practice?'practice':'formal'].join('|');
+ const list=reviewSession.get(key)||[];list.push(snap);reviewSession.set(key,list);
+ // Final daily result includes all first answers, including earlier sessions on another device.
+ if(!practice&&run.mode==='daily')return dailyReviewRows(p,snap.day,snap.course);
+ return list.slice();
+}
+function storeReview(p,snap){
+ // Atomic with the existing answer/score transaction. No independent writes or repeat rewards.
+ if(snap.mode==='daily'){
+  const record=p.dailyProgress?.[snap.day]?.answers?.[snap.id];if(record)record.review=snap;
+ }else{
+  const a=adventure(p),rows=Array.isArray(a.answerReviewHistory)?a.answerReviewHistory:[];
+  a.answerReviewHistory=[...rows,snap].slice(-80);
+ }
+}
+function dailyReviewRows(p,day,course){
+ const rec=p.dailyProgress?.[day]?.answers||{},d=courseDataset(fullBank,course).days.find(d=>d.id===day);
+ return Object.entries(rec).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===course).map(([id,v])=>{
+  if(v.review?.v===1&&v.review.id===id&&v.review.course===course&&v.review.day===day)return v.review;
+  const q=d?.questions.find(q=>q.id===id);
+  if(!q)return {v:1,id,day,course,mode:'daily',prompt:'原題不在目前題庫中',options:[],answer:'',selected:null,correct:v.firstCorrect===true,legacy:true};
+  return {...makeReview(q,{id,variant:'base',day,course,mode:'daily',grammar:q.grammar,correct:v.firstCorrect}),legacy:true};
+ });
+}
+function reviewSpeech(text){
+ const t=reviewClean(text,1200);if(!t||!/[A-Za-z]/.test(t))return '';
+ const id='read'+(++reviewSpeechSeq);
+ if(reviewSpeechTexts.size>2000)reviewSpeechTexts.clear();
+ reviewSpeechTexts.set(id,{text:t,role:currentUser?.id,course:activeCourse});
+ return btn('朗讀英文','review_speak',id,false,'secondary')+' '+btn('慢速','review_speak',id+'|slow',false,'secondary');
+}
+function speakReview(key){
+ const [id,slow]=key.split('|'),item=reviewSpeechTexts.get(id);
+ if(!item||item.role!==currentUser?.id||item.course!==activeCourse)return;
+ playEnglish(item.text,slow==='slow'?.75:.95,{failure:msg=>alert(msg)});
+}
+function reviewCard(r,{speech=true}={}){
+ const opts=Array.isArray(r.options)?r.options:[],reasons=Array.isArray(r.reasons)?r.reasons:[],examples=Array.isArray(r.examples)?r.examples:[];
+ const complete=r.text||(r.variant==='order'||r.variant==='dictation'?r.answer:typeof r.prompt==='string'&&r.prompt.match(/_{2,}/g)?.length===1?r.prompt.replace(/_{2,}/,r.answer):'');
+ const en=t=>'<span lang="en" translate="no">'+esc(t)+'</span>';
+ const choice=opts.map((v,i)=>{
+  const good=v===r.answer,picked=r.selected===v;
+  return '<li class="ar-option '+(good?'ar-good':picked?'ar-bad':'')+'"><div><strong>'+String.fromCharCode(65+i)+'.</strong> '+en(v)+' <span class="ar-mark">'+(good?'✓ 正確答案':'')+(picked?' · 你的答案':'')+'</span></div><small>'+esc(reasons[i]||(good?(r.explanation||'此為題庫標記的正解。'):'此選項不是本題正解；題庫尚未提供專屬原因，請參照下方規則。'))+'</small></li>';
+ }).join('');
+ const words=Array.isArray(r.words)&&r.words.length?'<p>原始字詞選項：'+r.words.map(en).join(' · ')+'</p>':'';
+ return '<article class="ar-card"><div class="ar-head"><strong class="'+(r.correct?'v3-good':'v3-error')+'">'+(r.correct?'✓ 答對了':'✗ 答錯了・一起訂正')+'</strong><small>'+esc(COURSE_NAMES[r.course]||'英文修行')+' · '+esc(r.grammar||MODE_NAMES[r.mode]||'英文')+'</small></div>'+
+ (r.legacy?'<p class="muted">舊紀錄僅保存首答正誤；原題取自目前題庫，未保存當時所選答案。</p>':'')+
+ (r.passage?'<div class="v3-passage" lang="en" translate="no">'+esc(r.passage)+'</div>':'')+'<p class="ar-prompt" lang="en" translate="no">'+esc(r.prompt)+'</p>'+
+ (opts.length?'<ol class="ar-options">'+choice+'</ol>':words)+
+ '<p class="ar-answer">你的答案：<strong>'+en(r.selected??'舊紀錄未保存')+'</strong><br>正確答案：<strong>'+en(r.answer||'未收錄')+'</strong></p>'+
+ (complete?'<p class="ar-complete" lang="en" translate="no">'+esc(complete)+'</p>':'')+
+ (r.translation?'<p class="ar-translation">中文：'+esc(r.translation)+'</p>':'')+
+ '<section class="ar-explain"><h4>為什麼是這個答案？</h4><p>'+esc(r.explanation||'這題沒有原始文字解析；請對照正確答案。')+'</p>'+(r.detail?'<p>'+esc(r.detail)+'</p>':'')+
+ (examples.length?'<h4>延伸例句</h4><ul>'+examples.map(x=>'<li>'+en(x)+'</li>').join('')+'</ul>':'')+
+ (!r.translation||opts.length&&reasons.length!==opts.length||!examples.length?'<small class="muted">未收錄的翻譯、個別選項原因或延伸例句將隨題庫補充，不以不確定內容代替。</small>':'')+'</section>'+
+ (speech?'<div class="row">'+reviewSpeech(complete||r.answer||r.prompt)+'</div>':'')+'</article>';
+}
+function reviewSummary(rows,title='本次答題回顧'){
+ return '<section class="ar-summary"><h3>'+esc(title)+'</h3><p>已作答 '+rows.length+' 題 · 答對 '+rows.filter(r=>r.correct).length+' 題。不增加任何分數或戰鬥獎勵。</p>'+rows.map((r,i)=>'<details class="academy-detail"><summary>第 '+(i+1)+' 題 · '+(r.correct?'✓ 答對':'✗ 訂正')+' · '+esc(r.grammar||r.id)+'</summary>'+reviewCard(r)+'</details>').join('')+'</section>';
+}
+function reviewGateHtml(g){
+ return '<section id="answerReview" class="ar-gate" tabindex="-1"><h3>本題完整解析</h3>'+reviewCard(g.snap)+
+ (g.done&&g.summary.length?reviewSummary(g.summary):'')+
+ '<div class="row ar-continue">'+btn(g.done?(g.tab==='battle'?'讀完解析，完成本次修行':'閱讀完畢，查看全部解析'):'閱讀完畢，進入下一題','review_next',g.id,false,'')+'</div></section>';
+}
+function reviewNext(id){
+ const p=getP();
+ for(const [k,g] of reviewGates)if(g.id===id&&g.tab===activeTab&&k.startsWith(currentUser.id+'|')&&g.epoch===Number(p._resetEpoch||0)&&allowedCourses().includes(g.course)){
+  reviewGates.delete(k);stopSpeech();
+  if(g.tab==='battle'&&g.done)feedback=g.message+reviewSummary(g.summary.length?g.summary:[g.snap])+practiceButton(g.snap.mode);
+  else if(g.tab==='battle')feedback='';
+  renderAllV3();return;
+ }
+}
+function renderAnswerHistory(p){
+ const days=Object.keys(p.dailyProgress||{}).sort().reverse(),allowed=allowedCourses();
+ const entries=days.slice(0,reviewHistoryLimit).flatMap(d=>allowed.map(c=>({day:d,course:c,rows:dailyReviewRows(p,d,c)}))).filter(x=>x.rows.length);
+ const recent=Array.isArray(p.v3?.answerReviewHistory)?p.v3.answerReviewHistory.filter(r=>allowed.includes(r.course)).slice().reverse():[];
+ const weekly=[...Object.values(p.v3?.weekendChallenges||{}),...Object.values(p.v3?.weekendBosses||{})].flatMap(r=>Object.values(r?.answers||{}).map(v=>v.review)).filter(r=>r?.v===1&&allowed.includes(r.course)).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,80);
+ return '<section id="answerHistory" class="v3-panel"><h3>完整答題紀錄</h3><p>依教材日期回顧所有每日首答（正確與錯誤）；新作答保留當時題目、選項與答案。舊作答未保存所選答案，不會推測。</p>'+
+ (entries.length?entries.map(x=>'<details class="academy-detail"><summary>'+esc(x.day)+' · '+esc(COURSE_NAMES[x.course])+' · '+x.rows.filter(r=>r.correct).length+'/'+x.rows.length+'</summary>'+reviewSummary(x.rows,'每日首答明細')+'</details>').join(''):'<p class="muted">尚無每日首答紀錄。</p>')+
+ (days.length>reviewHistoryLimit?btn('顯示更早的14個日期','review_more','',false,'secondary'):'')+
+ (weekly.length?'<details class="academy-detail"><summary>最近週末修行與合作首領（最多80筆）</summary>'+reviewSummary(weekly,'週末答題回顧')+'</details>':'')+
+ (recent.length?'<details class="academy-detail"><summary>最近其他正式修行（最多80筆）</summary>'+reviewSummary(recent,'其他修行回顧')+'</details>':'')+'</section>';
+}
+
 function renderBattle(){
  if(!currentUser)return;const p=getP(),a=adventure(p),s=vStats(p),r=V3_ROLES[currentUser.id],ctx=getRunContext(p),run=ctx.run,it=ctx.it,practice=!!practiceRun,showBattle=!practice&&!blockedMode&&(!run||isRewardBattle(run.mode,p)),raid=showBattle&&run?.mode==='raid',m=raid?V3_BEAST.dragon:enemyStats(a.hunt.id,!!a.hunt.elite),e=raid?{id:'dragon',hp:Math.max(0,RAID_HP-raidStatus(p).total),armor:0,turn:getRaid(p).turns,phase:1}:a.hunt,region=V3_REGIONS.find(x=>x.id===a.region),dr=dayRecord(a);
- currentItem=it||null;const st=stanceInfo(a);
+ const gate=reviewGateFor('battle',p);currentItem=gate?null:it||null;const st=stanceInfo(a);
  const title=raid?'雙俠·赤霄龍王':(e.elite?'精英 · ':'')+MONSTERS[e.id].name,max=raid?RAID_HP:m.hp;
  $('battleArea').innerHTML='<div class="v3-questline"><div><strong>'+esc(showBattle?(raid?'週任務 · '+weekKey():region.name):'學習修行')+'</strong><p class="muted">'+esc(showBattle?(raid?'雙人累積戰果':m.lore):'此模式不攻擊怪物、不消耗生命與墨氣、不發放戰利品。')+'</p></div><span class="badge">'+esc(run?(practice?'純練習 · ':'')+MODE_NAMES[run.mode]+' '+Math.min(ctx.index+1,run.refs.length)+'/'+run.refs.length:blockedMode?'正式挑戰已結束':'等待出征')+'</span></div>'+
  (showBattle?'<div class="v3-stage"><div class="v3-fighter '+(anim==='hit'?'v3-hit':anim==='win'?'v3-win':'')+'">'+art(r.art,'v3-hero '+(anim==='atk'?'v3-strike':anim==='spell'?'v3-cast':''))+'<strong>'+esc(p.name)+'</strong><small>'+esc(r.bonus)+'</small><small>氣血 '+a.health+'/'+s.hp+'</small>'+bar(a.health,s.hp)+'<small>墨氣 '+a.energy+'/'+s.energy+'</small>'+bar(a.energy,s.energy,'energy')+'</div><div class="v3-versus"><span>VS</span><small>'+esc(nextAttack(e))+'</small></div><div class="v3-fighter '+(anim==='atk'||anim==='spell'?'v3-hit':'')+'">'+monsterSvg(e.id)+'<strong>'+esc(title)+'</strong><small>氣血 '+e.hp+'/'+max+'</small>'+bar(e.hp,max,'enemy')+(!raid?'<small>護甲 '+e.armor+'/'+m.armor+'</small>'+bar(e.armor,m.armor,'shield'):'')+'</div></div>'+
  '<div class="v3-skill">'+[['attack','普通攻擊'],['break',r.attack],['guard',r.guard],['spell',r.special+' · '+st.spellCost+' 氣']].map(([k,v])=>'<button data-act="skill" data-key="'+k+'" class="'+(skillChoice===k?'active':'secondary')+'" '+(k==='spell'&&a.energy<st.spellCost-8?'disabled':'')+'>'+esc(v)+'</button>').join('')+'</div>'+
  '<div class="journey-stance">流派：'+esc(st.name)+' · '+esc(st.info)+'</div><div class="v3-hunt-note">今日額外正式戰鬥 '+dr.reviewTurns+'/'+REWARD_CAP+' · 生命與異獸進度跨日保存 · '+(a.health<=0?'<strong>請回家休息</strong>':'每道題目僅首次作答可參與戰鬥')+'</div>':'<div class="v3-hunt-note">純學習模式：血量、護甲、紋銀、經驗、素材、首領戰果皆不變。</div>')+
  (feedback?'<div class="v3-feedback">'+feedback+'</div>':'')+
- (it?'<div class="question-card"><div class="question-label">'+esc((practice?'純練習 · ':'')+MODE_NAMES[run.mode]+' · '+(it.q.grammar||'English'))+'</div>'+(['listening','dictation'].includes(it.ref.variant)?renderListening(it,ctx.token):(it.src.passage?'<div class="v3-passage">'+esc(it.src.passage)+'</div>':'' )+'<p class="question-text" lang="en" translate="no">'+esc(it.src.prompt||it.q.prompt)+'</p>')+(it.ref.variant==='order'?renderWordOrder(it,ctx.token):['spell','dictation'].includes(it.ref.variant)?'<form id="spellForm" data-token="'+esc(ctx.token)+'"><input id="spellAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="'+(it.ref.variant==='dictation'?'輸入你聽到的完整英文句子':'輸入正確英文單字或片語')+'" lang="en"><button type="submit">作答</button></form>':'<div class="options">'+it.src.options.map((o,i)=>'<button class="opt" data-act="answer" data-key="'+i+':'+esc(ctx.token)+'"><span class="option-key">'+String.fromCharCode(65+i)+'</span><span lang="en" translate="no">'+esc(o)+'</span></button>').join('')+'</div>')+'</div>':blockedMode||practice?'<div class="v3-empty"><strong>沒有待作答題目</strong><p>如需加強記憶，請使用純練習，不會影響遊戲進度。</p></div>':'<div class="v3-empty"><strong>選擇任務開始修行</strong><p>今日英文十題是主要成長來源。打不完的敵人會留在地圖，隔日接續。每道題目只能正式作答一次；純練習不發放戰利品。</p></div>');
+ (gate?reviewGateHtml(gate):it?'<div class="question-card"><div class="question-label">'+esc((practice?'純練習 · ':'')+MODE_NAMES[run.mode])+'</div>'+(['listening','dictation'].includes(it.ref.variant)?renderListening(it,ctx.token):(it.src.passage?'<div class="v3-passage">'+esc(it.src.passage)+'</div>':'' )+'<p class="question-text" lang="en" translate="no">'+esc(it.src.prompt||it.q.prompt)+'</p>')+(it.ref.variant==='order'?renderWordOrder(it,ctx.token):['spell','dictation'].includes(it.ref.variant)?'<form id="spellForm" data-token="'+esc(ctx.token)+'"><input id="spellAnswer" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="'+(it.ref.variant==='dictation'?'輸入你聽到的完整英文句子':'輸入正確英文單字或片語')+'" lang="en"><button type="submit">作答</button></form>':'<div class="options">'+it.src.options.map((o,i)=>'<button class="opt" data-act="answer" data-key="'+i+':'+esc(ctx.token)+'"><span class="option-key">'+String.fromCharCode(65+i)+'</span><span lang="en" translate="no">'+esc(o)+'</span></button>').join('')+'</div>')+'</div>':blockedMode||practice?'<div class="v3-empty"><strong>沒有待作答題目</strong><p>如需加強記憶，請使用純練習，不會影響遊戲進度。</p></div>':'<div class="v3-empty"><strong>選擇任務開始修行</strong><p>今日英文十題是主要成長來源。打不完的敵人會留在地圖，隔日接續。每道題目只能正式作答一次；純練習不發放戰利品。</p></div>');
  anim='';
 }
 function renderMap(){const p=getP(),a=adventure(p);$('mapContent').innerHTML=V3_REGIONS.map(r=>{const open=r.req(a);return '<article class="v3-tile '+(!open?'v3-locked':'')+'">'+art(r.art,'v3-land')+'<div class="v3-tile-body"><h3>'+r.name+'</h3><p>'+r.desc+'</p><p class="muted">'+(open?'已開放':r.gate)+'</p><div class="row">'+r.mobs.map(k=>btn(MONSTERS[k].name,'hunt',r.id+'|'+k+'|normal',!open||a.hunt.id===k&&!a.hunt.elite&&a.region===r.id)+btn('精英 · '+MONSTERS[k].name,'hunt',r.id+'|'+k+'|elite',!open||a.kills[k]<2||a.hunt.id===k&&a.hunt.elite&&a.region===r.id,'gold')).join('')+'</div><p class="muted">普通討伐 2 次解鎖該獸精英；不同異獸的未完成進度各自保存。</p></div></article>'}).join('')}
@@ -942,14 +1075,14 @@ function renderTown(){const p=getP(),a=adventure(p),dr=dayRecord(a);$('townConte
 function renderPets(){const p=getP(),a=adventure(p);$('petContent').innerHTML=Object.entries(V3_BEAST).map(([id,m])=>{const pet=a.pets[id],sh=a.shards[id]||0,need=3+V3_REGIONS.findIndex(r=>r.mobs.includes(id));return '<article class="v3-tile">'+monsterSvg(id)+'<div class="v3-tile-body"><h3>'+m.pet+'</h3><p>靈印 '+sh+'/'+need+' · '+(pet?'Lv.'+pet.level+' · '+['','幼年','成長','靈化'][pet.stage]+' · 羈絆 '+pet.bond:'尚未結契')+'</p>'+(!pet?btn('結契','capture',id,sh<need||a.town.sanctuary<Math.min(3,need-2),''):btn(a.activePet===id?'同行中':'派遣同行','pet',id,a.activePet===id)+btn('餵養 · 青藥 2','feed',id,pet.level>=10||pet.bond<pet.level*2||!canPay(p,{herb:2},0))+btn('進化','evolve',id,pet.stage>=3||pet.level<(pet.stage===1?4:8)||a.town.sanctuary<pet.stage+1||!canPay(p,{jade:2,essence:pet.stage-1},0)))+'<p class="muted">'+esc(petTraitText(id))+'。同行答對累積羈絆；餵養、進化提升專屬特性。</p></div></article>'}).join('')}
 function renderShop(){const p=getP(),a=adventure(p),d=dayRecord(a);$('materials').innerHTML=Object.keys(V3_MATS).map(k=>'<div class="v3-material"><span>'+V3_MATS[k]+'</span><strong>'+numText(a.mats[k])+'</strong></div>').join('');const offers=[['wood','靈木',12],['ore','墨鐵',16],['silk','雲絲',15],['herb','青藥',12]];$('shopContent').innerHTML=offers.map(([k,name,c])=>'<article class="v3-panel"><h3>'+name+' ×1</h3><p>'+c+' 兩 · 今日剩餘 '+(3-(d.supply[k]||0))+'/3</p>'+btn('購買','buy',k,p.gold<c||(d.supply[k]||0)>=3,'')+'</article>').join('')+'<article class="v3-panel"><h3>回春丹</h3><p>每顆補 30 氣血 · 今日限購 1 次</p>'+btn('購買 30 兩','buy','potion',p.gold<30||!!d.supply.potion,'')+' '+btn('使用丹丸 ('+(p.inventory.potion||0)+')','potion','',!(p.inventory.potion>0))+'</article><article class="v3-panel"><h3>聚墨露</h3><p>恢復 25 墨氣 · 每日限購一次</p>'+btn('購買 25 兩','buy','ether',p.gold<25||!!d.supply.ether,'')+' '+btn('使用聚墨露 ('+(p.inventory.ether||0)+')','ether','',!(p.inventory.ether>0))+'</article><article class="v3-panel"><h3>素材交換</h3><p>3 靈木換 1 墨鐵、雲絲或青藥。每日 2 次。</p>'+['ore','silk','herb'].map(k=>btn('換取 '+V3_MATS[k],'trade',k,(a.mats.wood||0)<3||(d.supply.trade||0)>=2)).join('')+'</article><article class="v3-panel"><h3>商會收購</h3><p>僅收普通素材，出售 3 塊靈木可換 11 兩。每日限 2 次。</p>'+btn('出售靈木','sell','wood',(a.mats.wood||0)<3||(d.supply.sell||0)>=2)+'</article>'}
 function renderAchievements(){const p=getP(),a=adventure(p);$('achievementContent').innerHTML=ACHIEVEMENTS.map(q=>'<article class="v3-panel"><h3>'+esc(q.name)+'</h3><p>'+esc(q.desc)+'</p><p>任務獎勵 '+q.gold+' 兩 · '+matText(q.mats)+'</p>'+btn(a.achievements[q.id]?'已領取':q.ready(a)?'領取里程碑':'尚未達成','achievement',q.id,!!a.achievements[q.id]||!q.ready(a),'gold')+'</article>').join('')+'<p class="muted">里程碑獎勵每角色只能領取一次，不能刷題重領。</p>'}
-function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML='<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
-function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'}
+function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML=renderWeekendBoss(p)+'<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
+function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'+renderAnswerHistory(p)}
 async function mutate(f,msg=''){if(!currentUser||saving||inFlight)return;inFlight=true;try{const p=getP();f(p,adventure(p));await saveProfile(p);if(msg)feedback=esc(msg);}catch(e){feedback='<span class="v3-error">'+esc(e.message)+'</span>';alert(e.message)}finally{inFlight=false;renderAllV3()}}
 function practiceButton(mode){
  return '<div class="row" style="margin-top:10px">'+btn('純練習此主題','practice',mode,false,'secondary')+'</div>';
 }
 async function startRun(m){
- if(!currentUser||saving||inFlight||cloudMode&&!cloudReady||!MODE_NAMES[m])return;
+ if(!currentUser||saving||inFlight||cloudMode&&!cloudReady||!MODE_NAMES[m]||reviewGateFor('battle',getP()))return;
  practiceRun=null;blockedMode=null;const p=getP(),a=adventure(p),state=missionState(m,p);
  if(!state.refs.length){blockedMode=m;feedback='<strong>'+esc(state.message)+'</strong>'+practiceButton(m);switchTab('battle');return}
  if(isRewardBattle(m,p)&&a.health<=0){feedback='先回城休養，尚未作答的題目仍然保留。';switchTab('battle');return}
@@ -961,7 +1094,7 @@ async function startRun(m){
  },isBattleMode(m)?'正式挑戰開始；每道題僅首次作答有效。':'學習任務開始；不造成戰鬥傷害。');switchTab('battle');
 }
 function startPractice(m){
- if(!currentUser||saving||inFlight)return;
+ if(!currentUser||saving||inFlight||reviewGateFor('battle',getP()))return;
  if(!MODE_NAMES[m])m='daily';
  const p=getP(),refs=candidateRefs(m,p,true).filter(r=>findItem(r)).slice(0,LESSON_VARIANTS[m]?5:10);
  blockedMode=m;practiceRun=null;
@@ -971,28 +1104,31 @@ function startPractice(m){
  switchTab('battle');
 }
 async function answerChoice(value,expectedToken){
- if(!currentUser||saving||inFlight||cloudMode&&!cloudReady)return;stopSpeech();
+ if(!currentUser||saving||inFlight||cloudMode&&!cloudReady||reviewGateFor('battle',getP()))return;stopSpeech();
  const p=getP(),a=adventure(p),ctx=getRunContext(p),{run,it,index,token}=ctx;
  if(!it||expectedToken&&expectedToken!==token){feedback='此題已作答或任務已更新，請確認目前題目。';renderAllV3();return}
  const norm=x=>String(x).trim().replace(/\s+/g,' ').toLowerCase(),ok=['order','dictation'].includes(it.ref.variant)?normalizeSentence(value)===normalizeSentence(it.src.answer):it.ref.variant==='spell'?norm(value)===norm(it.src.answer):value===it.src.answer;
- const explanation='<p>正確答案：<strong>'+esc(it.src.answer)+'</strong>　'+esc(it.src.explanation||it.q.explanation||'')+'</p>';
+ const snap=itemReview(it,run.mode,value,ok,ctx);
  if(practiceRun){
   practiceRun.index=index+1;const done=practiceRun.index>=practiceRun.refs.length;const mode=practiceRun.mode;
   if(done){practiceRun=null;blockedMode=mode;}
-  anim='';feedback='<strong class="'+(ok?'v3-good':'v3-error')+'">'+(ok?'答對！':'答錯，請看解析')+'</strong> · 純練習，沒有戰鬥傷害或獎勵。'+explanation+(done?'<strong>純練習完成。</strong>'+practiceButton(mode):'');
+  anim='';feedback='純練習，沒有戰鬥傷害或獎勵。';
+  const summary=reviewSessionList(p,run,snap,true);openReviewGate('battle',p,snap,done,summary,'<strong>純練習完成。</strong>');
   renderAllV3();return;
  }
  if(isRewardBattle(run.mode,p)&&a.health<=0){feedback='請先回城休養；本題尚未計入作答。';renderAllV3();return}
  inFlight=true;try{
   const result=logAnswer(p,it,run.mode,ok,skillChoice);
   if(result.blocked){feedback=esc(result.text);return;}
+  storeReview(p,snap);
   run.index=index+1;
   // If the last question was used or the shared daily cap was reached, close the saved run atomically with the answer.
   const next=getRunContext(p);const done=!next.it;
   if(done)a.run=null;
-  await saveProfile(p);
+  await saveProfile(p,{strictLocal:true});
   anim=result.battle?(result.won?'win':ok?(skillChoice==='spell'?'spell':'atk'):'hit'):'';
-  feedback='<strong class="'+(ok?'v3-good':'v3-error')+'">'+(ok?'答對！':'答錯，請看解析')+'</strong> '+(result.damage?'攻擊 '+result.damage+' · ':'')+(result.broken?'破甲 '+result.broken+' · ':'')+(result.taken?'受擊 '+result.taken+' · ':'')+esc(result.text||'')+explanation+(done?'<strong>本主題正式作答完成，已鎖定。可繼續純練習。</strong>'+practiceButton(run.mode):'');
+  feedback=(result.damage?'攻擊 '+result.damage+' · ':'')+(result.broken?'破甲 '+result.broken+' · ':'')+(result.taken?'受擊 '+result.taken+' · ':'')+esc(result.text||'');
+  const summary=reviewSessionList(p,run,snap,false);openReviewGate('battle',p,snap,done,summary,'<strong>本主題正式作答完成，已鎖定。可繼續純練習。</strong>');
   if(done)blockedMode=run.mode;skillChoice='attack';
  }catch(e){feedback='<span class="v3-error">未完成存檔：'+esc(e.message)+'。請依最新進度重新作答。</span>'}finally{inFlight=false;renderAllV3()}
 }
@@ -1000,8 +1136,12 @@ async function answerChoice(value,expectedToken){
 function exportReport(){const p=getP(),rows=[['教材日期','教材','題目ID','首答正確','作答數','正確數']];for(const [d,r] of Object.entries(p.dailyProgress))for(const [k,v] of Object.entries(r.answers||{}))rows.push([d,COURSE_NAMES[v.course||(k.startsWith('studio-')?'studio':'lets_talk')],k,v.firstCorrect?'是':'否',v.attempts||0,v.correct||0]);const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='學習紀錄_'+TAIPEI_TODAY()+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 async function action(act,key){
  if(!currentUser||saving||inFlight)return;
+ if(act==='review_more'){if(activeTab==='report'){reviewHistoryLimit+=14;renderReport()}return;}
+ if(act==='review_next'){reviewNext(key);return;}
+ if(act==='review_speak'){speakReview(key);return;}
  if(act==='guide_finish'){finishGuide();return;}
  if(act.startsWith('wc_')){await weekendAction(act,key);return;}
+ if(act.startsWith('wb_')){await weekendBossAction(act,key);return;}
  if(act==='academy_speak'){academySpeak(key);return;}
  if(act==='listen'){const i=key.indexOf('|');if(i>=0)playbackListening(key.slice(0,i)==='slow'?.75:.95,key.slice(i+1));return}
  if(act.startsWith('order_')){await wordOrderAction(act,key);return;}
@@ -1021,6 +1161,7 @@ async function action(act,key){
  if(act==='answer'){const {it,token}=getRunContext(getP()),colon=key.indexOf(':');if(colon<0||key.slice(colon+1)!==token||!it)return;const i=Number(key.slice(0,colon));if(Number.isInteger(i)&&i>=0&&i<it.src.options.length)await answerChoice(it.src.options[i],token);return}
  if(act==='export'){exportReport();return}
  if(act==='hunt'){
+  if(reviewGateFor('battle',getP()))return;
   practiceRun=null;blockedMode=null;const [region,id,kind]=key.split('|'),elite=kind==='elite',r=V3_REGIONS.find(x=>x.id===region);
   if(!r?.mobs.includes(id))return;
   await mutate((p,a)=>{if(!r.req(a)||elite&&a.kills[id]<2)throw Error('區域或精英挑戰未開通');a.hunts[huntKey(a.hunt.id,!!a.hunt.elite)]=copy(a.hunt);a.region=region;a.hunt=copy(a.hunts[huntKey(id,elite)]||makeEncounter(id,elite));a.run=null;},'已前往目標，其他異獸進度保留。');switchTab('battle');return
@@ -1066,7 +1207,7 @@ async function action(act,key){
       document.getElementById("loginBox").style.display="none";
       ["playerBar","mainTabs","tab-battle"].forEach(id=>document.getElementById(id).style.display=id==="playerBar"?"flex":"block");
       document.querySelectorAll("#mainTabs button").forEach(b=>{b.classList.toggle("active",b.dataset.tab==="battle");b.classList.toggle("secondary",b.dataset.tab!=="battle")});
-      currentItem=null; queue=[]; answerLocked=false; feedback=""; skillChoice="attack";activeTab="battle";practiceRun=null;blockedMode=null;
+      clearAnswerReviews();currentItem=null; queue=[]; answerLocked=false; feedback=""; skillChoice="attack";activeTab="battle";practiceRun=null;blockedMode=null;
       if(fullBank)setBank(fullBank,bankDescription,false);
       renderBattle(`<div class="idle-scene"><div class="creature art-hero"></div><div class="idle-text"><h2>歡迎，${esc(currentUser.name)}！</h2><p>選擇任務，開始今天的英文修行。</p></div><div class="creature art-fox"></div></div>`);
       renderAll();
@@ -1098,7 +1239,7 @@ async function action(act,key){
     document.getElementById("logoutBtn").addEventListener("click", () => {
       stopSpeech();mysteryFeedback="";orderState={token:null,chosen:[],pool:[]};
       if(saving||inFlight)return;
-      feedback="";activeTab="battle";practiceRun=null;blockedMode=null;currentUser = null; currentItem = null; queue=[]; answerLocked=false; document.body.classList.remove("signed-in");
+      clearAnswerReviews();feedback="";activeTab="battle";practiceRun=null;blockedMode=null;currentUser = null; currentItem = null; queue=[]; answerLocked=false; document.body.classList.remove("signed-in");
       document.getElementById("loginBox").style.display = "flex";
       ["playerBar", "mainTabs", ...tabs.map(t=>"tab-"+t)].forEach(id => {
         document.getElementById(id).style.display = "none";
@@ -1123,7 +1264,7 @@ function applyPlayersSnapshot(incoming){
   if(currentUser?.id===u.id&&eb>ea)reset=true;
  }
  profiles=next;lastPlayersSync=Date.now();
- if(reset){stopSpeech();currentItem=null;queue=[];practiceRun=null;blockedMode=null;answerLocked=false;feedback='家長已重設角色，已同步新的修行進度。';}
+ if(reset){clearAnswerReviews();stopSpeech();currentItem=null;queue=[];practiceRun=null;blockedMode=null;answerLocked=false;feedback='家長已重設角色，已同步新的修行進度。';}
 }
 async function refreshFamilyPlayers(){
  if(!cloudMode||!firebase||!authKit||familyActive&&!secureRole||familyConnected===false)return false;
@@ -1474,7 +1615,7 @@ function orderSource(q){
 function dictationSource(q){
  const d=q.dictation||{},text=d.text||q.listening?.text||q.listening?.speechText||lessonSentence(q);
  if(typeof text!=='string'||!text.trim()||text.length>220||!/[A-Za-z]/.test(text)||/[㐀-鿿]/.test(text))return null;
- const audio=safeLessonAudio(d.audio)?d.audio:undefined;if(!audio&&!hasFreeSpeech())return null;
+ const audio=safeLessonAudio(d.audio)?d.audio:undefined;if(!audio&&!hasLessonSpeech(text))return null;
  return {prompt:d.prompt||'聽完後，輸入你聽見的完整英文句子。大小寫、常見標點不扣分。',answer:text,text,audio,explanation:d.explanation||q.explanation||'',options:[]};
 }
 let orderState={token:null,chosen:[],pool:[]};
@@ -1513,28 +1654,84 @@ function listeningSource(q){
  const l=q.listening;if(l&&typeof l.answer==='string'&&Array.isArray(l.options)&&l.options.includes(l.answer)){
   if(safeLessonAudio(l.audio))return l;
   const text=l.text||l.speechText;
-  if(hasFreeSpeech()&&typeof text==='string'&&text.trim()&&text.length<=1000)return {...l,text,prompt:l.prompt||'聽完後選出正確答案。'};
+  if(hasLessonSpeech(text)&&typeof text==='string'&&text.trim()&&text.length<=1000)return {...l,text,prompt:l.prompt||'聽完後選出正確答案。'};
  }
- if(!hasFreeSpeech()||typeof q.prompt!=='string'||typeof q.answer!=='string'||!Array.isArray(q.options)||!q.options.includes(q.answer)||!/^[A-Za-z][A-Za-z\s'’.-]*$/.test(q.answer)||!/[A-Za-z]/.test(q.prompt)||/[\u3400-\u9fff]/.test(q.prompt))return null;
+ if(typeof q.prompt!=='string'||typeof q.answer!=='string'||!Array.isArray(q.options)||!q.options.includes(q.answer)||!/^[A-Za-z][A-Za-z\s'’.-]*$/.test(q.answer)||!/[A-Za-z]/.test(q.prompt)||/[\u3400-\u9fff]/.test(q.prompt))return null;
  const blanks=q.prompt.match(/_{2,}/g);if(blanks?.length!==1)return null;
- const text=q.prompt.replace(/_{2,}/,q.answer);
+ const text=q.prompt.replace(/_{2,}/,q.answer);if(!hasLessonSpeech(text))return null;
  return {text,prompt:'聽完完整句子，選出你聽到的單字或片語。',options:q.options,answer:q.answer,explanation:q.explanation||'','derived':true};
 }
-function stopSpeech(){try{window.speechSynthesis?.cancel()}catch{}}
+// v3.10: device voice first, static same-origin MP3 fallback. No remote synthesis.
+let speechEpoch=0,activeSpeechAudio=null;
+const speechPacks=new Map();
+function speechPack(text){
+ const key=typeof text==='string'?text.trim():'',cat=window.GRAMMAR_SPEECH_CATALOG;
+ const name=cat&&Object.prototype.hasOwnProperty.call(cat,key)?cat[key]:'';
+ return typeof name==='string'&&/^pack-[0-9a-f]{2}\.json(?:\?v=[0-9a-f]+)?$/.test(name)?name:'';
+}
+function hasLessonSpeech(text){return !!speechPack(text)||hasFreeSpeech()}
+function loadSpeechPack(name){
+ if(!name||typeof fetch!=='function')return Promise.reject(Error('missing audio'));
+ if(!speechPacks.has(name)){
+  const load=fetch('./audio/voice-v1/'+name,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('audio unavailable');return r.json()}).then(data=>{if(!data||typeof data!=='object'||Array.isArray(data))throw Error('invalid audio pack');return data});
+  const entry={load,data:null};speechPacks.set(name,entry);
+  load.then(data=>{entry.data=data},()=>{if(speechPacks.get(name)===entry)speechPacks.delete(name)});
+ }
+ return speechPacks.get(name).load;
+}
+function prefetchSpeech(text){const name=speechPack(text);if(name)void loadSpeechPack(name).catch(()=>{})}
+function stopSpeech(){
+ speechEpoch++;const a=activeSpeechAudio;activeSpeechAudio=null;
+ if(a){a.onended=null;a.onerror=null;try{a.pause();a.removeAttribute('src');a.load()}catch{}}
+ try{window.speechSynthesis?.cancel()}catch{}
+}
+function playEnglish(text,rate,{status=null,complete=()=>{},failure=null,source=''}={}){
+ stopSpeech();const epoch=speechEpoch,key=typeof text==='string'?text.trim():'';
+ const alive=()=>speechEpoch===epoch,show=msg=>{if(alive()&&status)status.textContent=msg};
+ const fail=msg=>{if(!alive())return;show(msg);if(failure)failure(msg)};
+ const done=()=>{if(!alive())return;show('播放完成，可以再次聆聽。');complete()};
+ const playFile=src=>{
+  if(!alive())return;
+  try{
+   const audio=new Audio(src);activeSpeechAudio=audio;audio.preload='auto';
+   audio.playbackRate=rate===.75?.75:1;audio.preservesPitch=true;
+   audio.onended=()=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;done()}};
+   audio.onerror=()=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;fail('音檔無法播放，請確認網路並重試。')}};
+   show('正在播放教材音檔…');
+   const result=audio.play();if(result?.catch)result.catch(e=>{if(alive()&&activeSpeechAudio===audio){activeSpeechAudio=null;fail(e?.name==='NotAllowedError'?'音檔已準備完成，請再按一次播放英文。':'音檔播放失敗，請再試一次。')}});
+  }catch{fail('此裝置暫時無法播放音檔，請重試。')}
+ };
+ const backup=()=>{
+  if(!alive())return;
+  if(safeLessonAudio(source)){playFile(source);return}
+  const name=speechPack(key);
+  if(!name){fail('沒有可用的本機英文語音，且本題尚無教材音檔；可稍後重試或改用無音練習。');return}
+  const use=data=>{
+   if(!alive())return;
+   const mp3=Object.prototype.hasOwnProperty.call(data,key)?data[key]:null;
+   if(typeof mp3!=='string'||!mp3||mp3.length>1000000||!/^[A-Za-z0-9+/]+={0,2}$/.test(mp3)){fail('教材音檔未能讀取，請重新整理後再試。');return}
+   playFile('data:audio/mpeg;base64,'+mp3);
+  };
+  const cached=speechPacks.get(name)?.data;
+  if(cached){use(cached);return}
+  show('正在載入教材音檔…');loadSpeechPack(name).then(use,()=>fail('教材音檔載入失敗，請確認網路並再試。'));
+ };
+ if(safeLessonAudio(source)){backup();return}
+ try{
+  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
+  if(!voice||!key){backup();return}
+  const u=new SpeechSynthesisUtterance(key);u.lang=voice.lang;u.voice=voice;u.rate=rate===.75?.75:.95;
+  u.onend=done;u.onerror=backup;show('正在播放…');window.speechSynthesis.speak(u);
+ }catch{backup()}
+}
 function playbackListening(rate,token){
- const ctx=getRunContext(getP()),src=ctx.it?.src;if(ctx.token!==token||!['listening','dictation'].includes(ctx.it?.ref.variant)||!src?.text||!hasFreeSpeech())return;
- stopSpeech();const u=new SpeechSynthesisUtterance(src.text);u.lang='en-US';u.rate=rate===0.75?0.75:0.95;
- const voices=window.speechSynthesis.getVoices().filter(v=>v.localService&&/^en(?:-|$)/i.test(v.lang));
- const voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0],status=$('listenStatus');
- if(!voice){if(status)status.textContent='尚未找到裝置上的英文語音。請在系統語音設定新增免費英文語音，或換用其他裝置。';return;}
- u.voice=voice;if(status)status.textContent='正在播放…';
- u.onend=()=>{if($('listenStatus')===status&&status)status.textContent='播放完成，可以再次聆聽。'};
- u.onerror=()=>{if($('listenStatus')===status&&status)status.textContent='無法播放，請確認裝置的英文語音或改用其他裝置。'};
- try{window.speechSynthesis.speak(u)}catch{if(status)status.textContent='此裝置暫時無法朗讀。'}
+ const ctx=getRunContext(getP()),src=ctx.it?.src;
+ if(ctx.token!==token||!['listening','dictation'].includes(ctx.it?.ref.variant)||!src||(!src.text&&!safeLessonAudio(src.audio)))return;
+ playEnglish(src.text,rate,{status:$('listenStatus'),source:src.audio});
 }
 function renderListening(it,token){const src=it.src;
- if(safeLessonAudio(src.audio))return '<audio controls preload="none" src="'+esc(src.audio)+'"></audio>';
- return '<div class="listen-panel"><div class="row">'+btn('▶ 播放英文','listen','normal|'+token,false,'')+btn('慢速聆聽','listen','slow|'+token,false,'secondary')+'</div><small id="listenStatus" aria-live="polite">使用裝置英文語音，遊戲不需語音 API。可以反覆聽並先跟讀一次。</small></div>';
+ prefetchSpeech(src.text);
+ return '<div class="listen-panel"><div class="row">'+btn('▶ 播放英文','listen','normal|'+token,false,'')+btn('慢速聆聽','listen','slow|'+token,false,'secondary')+'</div><small id="listenStatus" aria-live="polite">支援裝置英文語音及預製教材音檔，無須付費語音 API。可重複聆聽。</small></div>';
 }
 
 // v3.5 — 週末書院：唯讀、台灣週期、來源可追溯。此段與候選 index.html 內嵌程式一致。
@@ -1585,8 +1782,8 @@ function academyReleasedWeeks(data,date=TAIPEI_TODAY()){
   });
   if(grammar.length||vocabulary.length||sentences.length)entries.push({sourceDate:e.sourceDate,sourceIds:[...e.sourceIds],grammar,vocabulary,sentences});
  }
- const challenge=wcReleasedChallenge(data,w,date);
- return entries.length||challenge?{[w.monday]:{summary:entries,...(challenge?{challenge}:{})}}:{};
+ const challenge=wcReleasedChallenge(data,w,date),boss=wbReleasedBoss(data,w,date);
+ return entries.length||challenge||boss?{[w.monday]:{summary:entries,...(challenge?{challenge}:{}),...(boss?{boss}:{})}}:{};
 }
 function academyModel(data,profile,date=TAIPEI_TODAY()){
  const week=academyWeek(date);if(!week.open)return {...week,days:[],wrong:[],speech:[],available:0,questionCount:0,answered:0};
@@ -1643,7 +1840,7 @@ function renderAcademy(){
  const labels=['一','二','三','四','五'];
  const heading='<div class="academy-banner"><h3>'+esc(m.monday)+' ～ '+esc(m.dates[4])+' · 本週書院</h3><p>先看重點，再把不熟悉的句子朗讀、跟讀及看解析。不計分、不扣資源、不需要麥克風。</p><div class="academy-stats"><div><small>已有教材題庫</small><strong>'+m.available+'/5 日</strong></div><div><small>已收錄正式題</small><strong>'+m.questionCount+'/50</strong></div><div><small>個人首答紀錄</small><strong>'+m.answered+'/'+m.questionCount+'</strong></div><div><small>個人錯題</small><strong>'+m.wrong.length+' 題</strong></div></div></div>';
  const coverage='<div class="academy-days">'+m.days.map((d,i)=>'<div class="'+(d.questions.length>=10?'academy-full':'')+'"><strong>週'+labels[i]+'</strong><span>'+esc(d.id.slice(5))+'</span><small>'+(!d.questions.length?'未收錄':d.questions.length+'/10 題')+'</small></div>').join('')+'</div>';
- const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速使用裝置本機英文語音；沒有英文語音仍可看句子與解析，不會鎖住複習。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+(hasFreeSpeech()?'按句子旁的朗讀鍵，不會啟動錄音。':'此裝置不支援本機朗讀，請直接閱讀英文句子。')+'</p></div>';
+ const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速支援裝置語音與教材音檔；皆不可用時仍可閱讀句子與解析。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+'按句子旁的朗讀鍵，不會啟動錄音。'+'</p></div>';
  const personal='<section class="academy-section"><h3>我的錯題 · '+esc(p.name)+'</h3>'+(m.wrong.length?m.wrong.map(q=>'<details class="academy-detail"><summary>'+esc(q.title)+' <span class="badge">'+(q.mastered?'已掌握':'待複習')+'</span></summary><div class="academy-body"><small>'+esc(q.day)+' · '+esc(q.id)+(q.firstWrong?' · 首答錯誤':' · 錯題池')+'</small><p class="academy-en" lang="en" translate="no">'+esc(q.prompt)+'</p><p>正確答案：<strong>'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+(!q.correct?'':'<p class="academy-en" lang="en" translate="no">'+esc(q.correct)+'</p>'+academySpeechButtons(q.key))+'</div></details>').join(''):'<p class="muted">本週現有教材沒有你的錯題紀錄。未作答的題目不列入錯題，也不要求補課。</p>')+'</section>';
  const lesson='<section class="academy-section"><h3>每日教材重點</h3>'+(m.available?m.days.filter(d=>d.questions.length).map((d,i)=>'<details class="academy-detail academy-lesson" '+(i===0?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">'+d.questions.length+'/10 題</span></summary><div class="academy-body"><h3>文法、句型與正反對照</h3>'+d.legends.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p>'+(g.correct?'<p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>':'<p>'+esc(g.prompt||'')+' → '+esc(g.answer||'')+'</p>')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ '+(g.derived?'此題干擾':'常見錯誤')+'</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+'<h3>重點單字與片語</h3>'+(d.vocab.length?d.vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+(v.example?'<p class="academy-en" lang="en" translate="no">'+esc(v.example)+'</p>':'')+academySourceLabel(v.sourceIds)+'</article>').join(''):'<p class="muted">尚無已核對的單字／片語附註；不額外編造教材。</p>')+'<h3>朗讀與跟讀句子</h3>'+(d.sentences.length?d.sentences.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p class="muted">'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join(''):'<p class="muted">尚無適合朗讀的完整英文句子。</p>')+'</div></details>').join(''):'<p class="muted">本週尚無已核對的平日教材。收到照片並完成正式題庫後，書院會自動顯示；不會以示範題冒充本週課文。</p>')+'</section>';
  el.innerHTML=heading+coverage+(m.questionCount<50?'<p class="academy-note">只複習已收錄的內容。缺少的日期與不足十題的日期不會補造題目，也沒有補課處罰。</p>':'')+renderWeekendChallenge(p)+'<div id="academyReview">'+personal+audio+lesson+'<p><a href="#weekendChallenge">回到週末綜合修行</a></p></div>';
@@ -1654,19 +1851,8 @@ function academySpeak(key){
  if(!['normal','slow'].includes(rate))return;
  const m=academyModel(bank,getP()),entry=m.speech.find(e=>e.key===id),status=$('academySpeechStatus');
  if(!m.open||!entry||!status)return;
- stopSpeech();
- if(!hasFreeSpeech()){status.textContent='此裝置不支援本機朗讀；仍可看句子及解析。';return;}
- try{
-  const voices=window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)),voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
-  if(!voice){status.textContent='沒有可用的本機英文語音；可在裝置設定免費新增，或直接閱讀句子。';return;}
-  const u=new SpeechSynthesisUtterance(entry.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
-  status.textContent='正在朗讀…';
-  u.onend=()=>{if($('academySpeechStatus')===status)status.textContent='朗讀完成，可以再聽或自行跟讀。'};
-  u.onerror=()=>{if($('academySpeechStatus')===status)status.textContent='本機朗讀失敗；可直接閱讀句子。'};
-  window.speechSynthesis.speak(u);
- }catch{status.textContent='本機朗讀暫不可用；可以直接看句子，不影響複習。';}
+ playEnglish(entry.text,rate==='slow'?.75:.95,{status});
 }
-
 
 // v3.6 — source-linked independent weekend challenge. No combat or economic reward.
 const WC_TYPES={grammar:'文法',vocab:'單字片語',reading:'閱讀',listening:'聽力',order:'句子重組',dictation:'聽寫'};
@@ -1755,8 +1941,8 @@ function wcLocalState(token,q){
 }
 function wcEnglish(text){return '<p class="academy-en" lang="en" translate="no">'+esc(text)+'</p>'}
 function wcResultHtml(m){
- return '<div class="wc-result"><h3>綜合修行錯題解析</h3><p>首答答對 '+(m.answered.length-m.wrong.length)+' / 10。完成並看過解析即可取得資格，不要求滿分。</p>'+
- (m.wrong.length?m.wrong.map(q=>'<details class="academy-detail" open><summary>'+esc(WC_TYPES[q.type])+' · '+esc(q.id)+'</summary><div class="academy-body">'+wcEnglish(q.prompt)+(q.passage?wcEnglish(q.passage):'')+(q.text&&q.text!==q.answer?wcEnglish(q.text):'')+'<p>你的答案：<span lang="en" translate="no">'+esc(m.answers[q.id].value)+'</span></p><p>正確答案：<strong lang="en" translate="no">'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+academySourceLabel(q.sourceIds)+'</div></details>').join(''):'<p>本次沒有答錯的題目。</p>')+'</div>';
+ const rows=m.answered.map(q=>weekendReview(q,m.answers[q.id],activeCourse,'weekend'));
+ return '<div class="wc-result">'+reviewSummary(rows,'綜合修行完整解析')+'<p>完成並看過解析即可取得資格，不要求滿分。</p></div>';
 }
 function renderWeekendChallenge(p){
  const m=weekendModel(bank,p),token=wcRunToken(m,p),q=m.next,st=wcLocalState(token,q);
@@ -1766,40 +1952,33 @@ function renderWeekendChallenge(p){
  if(m.conflict)return frame('<p class="academy-note">本週題組有變更，已保存的修行紀錄保留。請待題庫核對後繼續；不會清除或重新給予資格。</p>');
  if(!m.reviewed)return frame('<p>先看下方的個人錯題解析與每日教材重點。缺課或沒做過平日題也能參加。</p><p><a href="#academyReview">前往本週重點及錯題</a></p>'+btn('已閱讀重點及個人錯題解析','wc_review',token,false,''));
  const progress='<div class="wc-progress"><strong>已完成 '+m.answered.length+' / 10</strong>'+bar(m.answered.length,10)+'<small>逐題保存，可在星期六、日分次進行。不消耗氣血或銀兩。</small></div>';
- if(m.unlocked)return frame(progress+'<div class="academy-note"><strong>本週綜合修行已完成 · 週末活動資格已取得</strong><p>本週資格只取得一次；不發放戰鬥獎勵。四階段共同首領尚未開放。</p></div>'+wcResultHtml(m));
+ const gate=reviewGateFor('academy',p);if(gate)return frame(progress+reviewGateHtml(gate));
+ if(m.unlocked)return frame(progress+'<div class="academy-note"><strong>本週綜合修行已完成 · 週末活動資格已取得</strong><p>本週資格只取得一次；不發放戰鬥獎勵。前往「雙俠首領」挑戰本週四階段首領；首領須有獨立題組。</p></div>'+wcResultHtml(m));
  if(!q)return frame(progress+wcResultHtml(m)+btn('已看完錯題解析，完成本週修行','wc_finish',token,false,''));
  let controls='',audio='';
  const aud=['listening','dictation'].includes(q.type);
  if(aud){
+  if(!st.fallback)prefetchSpeech(q.text);
   if(!st.fallback){
-   audio='<div class="listen-panel">'+btn('▶ 播放英文','wc_speak','normal|'+token,false,'')+btn('慢速','wc_speak','slow|'+token)+btn('改用無音替代','wc_fallback',token)+'<small id="wcAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答或再聽。':'僅用裝置本機免費英文語音；沒有語音時可改用無音替代。')+'</small></div>';
+   audio='<div class="listen-panel">'+btn('▶ 播放英文','wc_speak','normal|'+token,false,'')+btn('慢速','wc_speak','slow|'+token)+btn('改用無音替代','wc_fallback',token)+'<small id="wcAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答或再聽。':'使用免費裝置語音或教材音檔；無法播放時可改用無音替代。')+'</small></div>';
   }else{
-   audio='<div class="academy-note">無音替代 · 記為閱讀／文字記憶練習，不假稱聽力成績。'+(q.type==='dictation'&&st.hidden?'<p>句子已遮住，請寫下剛才讀到的內容。</p>':wcEnglish(q.text))+(q.type==='dictation'?btn(st.hidden?'再看一次':'遮住句子，開始輸入','wc_hide',token):'')+btn('改用本機朗讀','wc_audio',token)+'</div>';
+   audio='<div class="academy-note">無音替代 · 記為閱讀／文字記憶練習，不假稱聽力成績。'+(q.type==='dictation'&&st.hidden?'<p>句子已遮住，請寫下剛才讀到的內容。</p>':wcEnglish(q.text))+(q.type==='dictation'?btn(st.hidden?'再看一次':'遮住句子，開始輸入','wc_hide',token):'')+btn('改用語音播放','wc_audio',token)+'</div>';
   }
  }
  const ready=!aud||st.heard||(st.fallback&&(q.type==='listening'||st.hidden));
  if(q.options)controls='<div class="wc-options">'+q.options.map((v,i)=>btn(v,'wc_choice',i+'|'+token,!ready)).join('')+'</div>';
  else if(q.type==='dictation')controls='<label for="wcTyped">輸入完整句子（大小寫、常見標點不扣分）</label><input id="wcTyped" lang="en" translate="no" autocomplete="off" maxlength="400" '+(!ready?'disabled':'')+'>'+btn('送出句子','wc_typed',token,!ready,'');
  else{const selected=new Set(st.chosen);controls='<div class="order-zone" aria-label="你正在組成的句子">'+(selected.size?st.chosen.map(i=>btn(st.pool.find(x=>x.i===i).word,'wc_remove',i+'|'+token,false,'')).join(''):'<small>按順序選單字，點擊已選字可移除。</small>')+'</div><div class="order-pool">'+st.pool.filter(x=>!selected.has(x.i)).map(x=>btn(x.word,'wc_add',x.i+'|'+token)).join('')+'</div>'+btn('送出句子','wc_order',token,selected.size!==st.pool.length,'')+btn('清空','wc_clear',token,!selected.size)}
- const previous=m.answered.at(-1);
- return frame(progress+(previous?'<details class="academy-detail"><summary>上一題解析 · '+(m.answers[previous.id].firstCorrect?'答對':'再看一遍')+'</summary><div class="academy-body"><p>正確答案：'+esc(previous.answer)+'</p><p>'+esc(previous.explanation)+'</p></div></details>':'')+'<article class="wc-question"><small>第 '+(m.answered.length+1)+' 題 · '+esc(WC_TYPES[q.type])+'</small>'+ (q.passage?wcEnglish(q.passage):'')+wcEnglish(q.prompt)+audio+controls+'</article>');
+ return frame(progress+'<article class="wc-question"><small>第 '+(m.answered.length+1)+' 題 · '+esc(WC_TYPES[q.type])+'</small>'+ (q.passage?wcEnglish(q.passage):'')+wcEnglish(q.prompt)+audio+controls+'</article>');
 }
 function wcSpeech(q,token,rate){
  const status=$('wcAudioStatus'),st=wcUI;if(!status||st.fallback)return;
- stopSpeech();
- try{
-  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
-  if(!voice){status.textContent='沒有可用本機英文語音，請按無音替代。';return;}
-  const u=new SpeechSynthesisUtterance(q.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
-  status.textContent='正在播放…';
-  u.onend=()=>{if(wcUI===st&&st.token===token&&!st.fallback&&activeTab==='academy'&&currentUser&&wcRunToken(weekendModel(bank,getP()),getP())===token){const draft=$('wcTyped')?.value||'';st.heard=true;renderAcademy();const input=$('wcTyped');if(input&&draft)input.value=draft}};
-  u.onerror=()=>{if($('wcAudioStatus')===status)status.textContent='朗讀失敗，請改用無音替代。'};
-  window.speechSynthesis.speak(u);
- }catch{status.textContent='本機朗讀不可用，請改用無音替代。'}
+ playEnglish(q.text,rate==='slow'?.75:.95,{status,complete:()=>{if(wcUI===st&&st.token===token&&!st.fallback&&activeTab==='academy'&&currentUser&&wcRunToken(weekendModel(bank,getP()),getP())===token){const draft=$('wcTyped')?.value||'';st.heard=true;renderAcademy();const input=$('wcTyped');if(input&&draft)input.value=draft}}});
 }
 async function weekendAction(act,key){
  if(!currentUser||activeTab!=='academy'||saving||inFlight)return;
  const p=getP(),m=weekendModel(bank,p),token=wcRunToken(m,p),q=m.next,st=wcLocalState(token,q);
+ if(reviewGateFor('academy',p))return;
  if(!m.challenge||m.conflict||m.unlocked)return;
  const keyed=['wc_choice','wc_add','wc_remove','wc_speak'].includes(act),sep=key.indexOf('|'),prefix=keyed?key.slice(0,sep):'';
  if((keyed?key.slice(sep+1):key)!==token||(keyed&&sep<0))return;
@@ -1828,10 +2007,179 @@ async function weekendAction(act,key){
   kind='answer';payload={...payload,id:q.id,value,mode:audio?(st.fallback?'text-alternative':'local-audio'):q.type};
  }
  if(!wcTransition(bank,p,TAIPEI_TODAY(),kind,payload))return;
+ const changed=weekendModel(bank,p),snap=kind==='answer'?weekendReview(q,changed.answers[q.id],activeCourse,'weekend',q.type==='order'?st.pool.map(x=>x.word):[]):null;
+ if(snap)changed.answers[q.id].review=snap;
  stopSpeech();inFlight=true;
- try{await saveProfile(p,{strictLocal:true});wcNotice={token:'',text:''}}
+ try{await saveProfile(p,{strictLocal:true});wcNotice={token:'',text:''};if(snap)openReviewGate('academy',p,snap,changed.answered.length===10,changed.answered.map(q=>weekendReview(q,changed.answers[q.id],activeCourse,'weekend')))}
  catch(e){const current=getP();wcNotice={token:wcRunToken(weekendModel(bank,current),current),text:'未能儲存：'+(e.message||'請重試')};}
  finally{inFlight=false;if(currentUser&&activeTab==='academy')renderAcademy()}
+}
+
+
+// v3.8 — four-stage weekend boss, one independent contribution per player per Taiwan week.
+const WB_TYPES=['grammar','vocab','reading','listening','order','grammar'];
+const WB_STAGES=[
+ {title:'一、破甲',detail:'文法應用解除龍王護甲',end:1},
+ {title:'二、削弱',detail:'單字與閱讀探明弱點',end:3},
+ {title:'三、解咒',detail:'聽力及組句破解招式',end:5},
+ {title:'四、合璧',detail:'綜合應用與雙俠共同戰果',end:6}
+];
+function wbReleasedBoss(data,w,date){
+ const challenge=wcReleasedChallenge(data,w,date);
+ if(!challenge)return null;
+ const raw=data?.weeks?.[w.monday]?.boss;
+ if(!raw||raw.schema!==1||!Array.isArray(raw.questions)||raw.questions.length!==WB_TYPES.length)return null;
+ const days=academySourceDays(data,w,date),dailyIds=new Set((data.days||[]).flatMap(d=>(d.questions||[]).map(q=>q.id))),oldTexts=new Set(),questions=[],seen=new Set();
+ const addOld=s=>{if(!s)return;for(const x of [s.prompt,s.passage,s.text,s.speechText,lessonSentence(s)]){const k=wcTextKey(x);if(k)oldTexts.add(k)}};
+ for(const d of days)for(const q of d.questions)for(const item of [q,q.twin,q.vocab,q.reading,q.listening,q.order,q.dictation])addOld(item);
+ for(const q of challenge.questions){dailyIds.add(q.id);addOld(q)}
+ for(let i=0;i<raw.questions.length;i++){
+  const q=raw.questions[i],id=(data.course==='studio'?'studio-':'')+w.monday.replaceAll('-','')+'-wb'+String(i+1).padStart(2,'0');
+  if(!q||q.id!==id||q.type!==WB_TYPES[i]||dailyIds.has(id))return null;
+  const day=days.find(d=>d.id===q.sourceDate);
+  if(!day||!Array.isArray(q.sourceIds)||q.sourceIds.length<1||q.sourceIds.length>10||new Set(q.sourceIds).size!==q.sourceIds.length||!q.sourceIds.every(id=>typeof id==='string'&&day.questions.some(s=>s.id===id)))return null;
+  const prompt=academyText(q.prompt,400),explanation=academyText(q.explanation,800);
+  if(!prompt||!explanation)return null;
+  const item={id,type:q.type,sourceDate:q.sourceDate,sourceIds:[...q.sourceIds],prompt,explanation};
+  if(q.type==='reading'){item.passage=academyEnglish(q.passage);if(!item.passage)return null}
+  if(['listening','order'].includes(q.type)){item.text=academyEnglish(q.text);if(!item.text)return null}
+  if(q.type==='order'){
+   const words=item.text.split(/\s+/);if(words.length<3||words.length>22||!normalizeSentence(item.text))return null;
+   item.answer=item.text;
+  }else{
+   if(!Array.isArray(q.options)||q.options.length!==4||!q.options.every(x=>academyText(x,220)===x&&wcTextKey(x))||new Set(q.options.map(wcTextKey)).size!==4||!q.options.includes(q.answer))return null;
+   item.options=[...q.options];item.answer=q.answer;
+  }
+  const contexts=[...new Set([wcTextKey(item.text||item.passage||item.prompt),wcTextKey(lessonSentence(item))].filter(Boolean))];
+  if(!contexts.length||contexts.some(x=>seen.has(x)||oldTexts.has(x))||(['grammar','vocab','reading'].includes(q.type)&&oldTexts.has(wcTextKey(prompt))))return null;
+  contexts.forEach(x=>seen.add(x));questions.push(item);
+ }
+ return {schema:1,questions};
+}
+function wbRoleModel(data,p,id,date=TAIPEI_TODAY(),preferred='lets_talk'){
+ const week=academyWeek(date),rec=p?.v3?.weekendBosses?.[week.monday],allowed=allowedCourses(id);
+ const course=rec?.course||preferred,courseOk=allowed.includes(course);
+ const ds=courseOk?courseDataset(data,course):null;
+ const boss=ds?wbReleasedBoss(ds,week,date):null,qualification=ds?weekendModel(ds,p,date):null;
+ const globalIds=new Set([...courseDataset(data,'lets_talk').days,...courseDataset(data,'studio').days].flatMap(d=>(d.questions||[]).map(q=>q.id)));
+ const conflictIds=!!boss&&boss.questions.some(q=>globalIds.has(q.id));
+ const questions=!conflictIds?(boss?.questions||[]):[];
+ const signature=questions.length?wcSignature({boss,review:qualification.signature}):'';
+ const answers=rec?.answers||{},validRecord=!!rec&&courseOk&&!!signature&&rec.signature===signature&&qualification?.unlocked===true;
+ const answered=validRecord?questions.filter(q=>typeof answers[q.id]?.firstCorrect==='boolean'):[];
+ const ordered=answered.every((q,i)=>q.id===questions[i]?.id)&&Object.keys(answers).length===answered.length;
+ const conflict=!!rec&&(!validRecord||!ordered);
+ const count=conflict?0:answered.length;
+ const completed=!!(!conflict&&validRecord&&count===6&&rec.finishedOn);
+ return {week,course,rec,questions,signature,qualification,conflict,answered:conflict?[]:answered,count,completed,claimed:!!rec?.claimedOn,canStart:!rec&&!!signature&&qualification?.unlocked===true,next:!conflict&&validRecord&&!completed?questions[count]:null};
+}
+function wbPair(data,p,id,other,date=TAIPEI_TODAY(),preferred='lets_talk'){
+ const otherId=Object.values(PLAYERS).find(x=>x.id!==id)?.id;
+ const own=wbRoleModel(data,p,id,date,preferred),peer=wbRoleModel(data,other||{},otherId,date);
+ const won=own.completed&&peer.completed;
+ return {own,peer,otherId,won,stages:WB_STAGES.map(s=>({title:s.title,detail:s.detail,own:s.end===6?own.completed:own.count>=s.end,peer:s.end===6?peer.completed:peer.count>=s.end}))};
+}
+function wbTransition(data,p,id,other,date,preferred,kind,payload={}){
+ const m=wbPair(data,p,id,other,date,preferred),o=m.own;
+ if(!o.week.open||!o.signature||o.conflict||payload.signature!==o.signature)return false;
+ if(kind==='start'){
+  if(!o.canStart)return false;
+  const a=adventure(p,id);a.weekendBosses||={};a.weekendBosses[o.week.monday]={course:o.course,signature:o.signature,startedOn:date,answers:{}};return true;
+ }
+ if(!o.rec)return false;
+ if(kind==='claim'){
+  if(!m.won||o.claimed)return false;
+  // Cosmetic only: one permanently recorded token; no XP/score/gold/materials and no sibling write.
+  o.rec.claimedOn=date;return true;
+ }
+ if(o.completed)return false;
+ if(kind==='finish'){
+  if(o.count!==6)return false;
+  o.rec.finishedOn=date;return true;
+ }
+ const q=o.next,value=academyText(payload.value,400);if(kind!=='answer'||!q||payload.id!==q.id||!value)return false;
+ if(q.type==='listening'?!['local-audio','text-alternative'].includes(payload.mode):payload.mode!==q.type)return false;
+ if(q.options&&!q.options.includes(value))return false;
+ const firstCorrect=q.options?value===q.answer:normalizeSentence(value)===normalizeSentence(q.answer);
+ o.rec.answers||={};o.rec.answers[q.id]={firstCorrect,value,mode:payload.mode,date};return true;
+}
+let wbUI={token:'',fallback:false,heard:false,pool:[],chosen:[]},wbNotice={token:'',text:''};
+function wbContext(){
+ const p=getP(),id=currentUser.id,otherId=Object.values(PLAYERS).find(x=>x.id!==id)?.id,other=profiles[otherId]||{};
+ const m=wbPair(fullBank,p,id,other,TAIPEI_TODAY(),activeCourse);
+ return {p,id,other,m};
+}
+function wbToken(m,p){
+ const o=m.own;return [currentUser?.id,Number(p._resetEpoch||0),o.week.monday,o.course,o.signature,o.next?.id||(o.completed?'done':o.rec?'finish':'start')].join('|');
+}
+function wbLocalState(token,q){
+ if(wbUI.token!==token)wbUI={token,fallback:false,heard:false,pool:q?.type==='order'?orderPool(q.text.split(/\s+/),token):[],chosen:[]};
+ return wbUI;
+}
+function wbResults(o){
+ return reviewSummary(o.answered.map(q=>weekendReview(q,o.rec.answers[q.id],o.course,'weekendBoss')),'首領完整首答解析');
+}
+function renderWeekendBoss(p){
+ const {m}=wbContext(),o=m.own,token=wbToken(m,p),q=o.next,st=wbLocalState(token,q),peerName=Object.values(PLAYERS).find(u=>u.id===m.otherId)?.name||'同伴';
+ const note='<p id="wbNotice" class="muted" aria-live="polite">'+esc(wbNotice.token===token?wbNotice.text:'')+'</p>';
+ const frame=body=>'<section id="weekendBoss" class="academy-section wc-panel"><h3>雙俠合璧 · 四階段週末首領</h3><p>兩人各自六題，星期六、日可分次完成；答錯看解析也能推進。兩人通力完成後，各自領取一次合璧印（紀念收藏，不加戰力）。</p>'+body+note+'</section>';
+ if(!o.week.open)return frame('<p class="academy-note">台灣日期 '+esc(o.week.saturday)+'（六）～ '+esc(o.week.sunday)+'（日）開放。</p>');
+ const stages='<div class="wb-stages">'+m.stages.map(s=>'<article class="wb-stage"><strong>'+esc(s.title)+'</strong><small>'+esc(s.detail)+'</small><p>'+esc(p.name)+'：'+(s.own?'✓ 完成':'待完成')+'　'+esc(peerName)+'：'+(s.peer?'✓ 完成':'待完成')+'</p></article>').join('')+'</div>';
+ const medalCount=Object.values(p.v3?.weekendBosses||{}).filter(r=>!!r?.claimedOn).length;
+ const head='<div class="academy-note">教材：'+esc(COURSE_NAMES[o.course]||'未選擇')+(o.rec?'（本週已鎖定，切換教材不會新增戰果）':'（開始後本週鎖定）')+' · 已收藏合璧印 '+medalCount+' 枚</div>'+stages;
+ if(o.conflict)return frame(head+'<p class="academy-note">題組或資格版本已變更，保留已存紀錄，不重新發放資格或獎勵。</p>');
+ if(!o.questions.length)return frame(head+'<p class="academy-note">本教材尚無通過來源核對的週末獨立首領題組。原有赤霄龍王試煉仍可照常使用。</p>');
+ if(!o.qualification?.unlocked)return frame(head+'<p>先完成此教材的週末綜合修行並閱讀解析，再挑戰首領。</p>'+btn('前往週末書院','wb_academy',token));
+ if(o.canStart)return frame(head+btn('開始本週六題首領修行','wb_start',token,false,''));
+ const progress='<div class="wc-progress"><strong>個人已完成 '+o.count+' / 6</strong>'+bar(o.count,6)+'<small>學習首答如實保存；不耗氣血、銀兩，不會因答錯卡住隊友。</small></div>';
+ const gate=reviewGateFor('raid',p,o.course);if(gate)return frame(head+progress+reviewGateHtml(gate));
+ if(o.completed)return frame(head+progress+(m.won?'<p class="academy-note"><strong>雙俠合璧成功！</strong></p>'+(o.claimed?'<p>本週合璧印已收藏。</p>':btn('收藏本週合璧印','wb_claim',token,false,'')):'<p class="academy-note">'+(o.claimed?'本週已收藏合璧印。':'你的個人戰果已保存，等待同伴完成；可以離開遊戲。')+'</p>')+wbResults(o));
+ if(!q)return frame(head+progress+wbResults(o)+btn('已閱讀解析，確認個人戰果','wb_finish',token,false,''));
+ let controls='',audio='';
+ if(q.type==='listening'){
+  if(!st.fallback)prefetchSpeech(q.text);
+  audio=st.fallback?'<div class="academy-note">無音替代 · 記錄為閱讀練習'+wcEnglish(q.text)+btn('改用語音播放','wb_audio',token)+'</div>':'<div class="listen-panel">'+btn('▶ 播放英文','wb_speak','normal|'+token)+btn('慢速','wb_speak','slow|'+token)+btn('改用無音替代','wb_fallback',token)+'<small id="wbAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答。':'只使用裝置本機免費英語語音。')+'</small></div>';
+ }
+ const ready=q.type!=='listening'||st.heard||st.fallback;
+ if(q.options)controls='<div class="wc-options">'+q.options.map((v,i)=>btn(v,'wb_choice',i+'|'+token,!ready)).join('')+'</div>';
+ else{const selected=new Set(st.chosen);controls='<div class="order-zone">'+(selected.size?st.chosen.map(i=>btn(st.pool.find(x=>x.i===i).word,'wb_remove',i+'|'+token)).join(''):'<small>依序點選單字。</small>')+'</div><div class="order-pool">'+st.pool.filter(x=>!selected.has(x.i)).map(x=>btn(x.word,'wb_add',x.i+'|'+token)).join('')+'</div>'+btn('送出句子','wb_order',token,selected.size!==st.pool.length,'')+btn('清空','wb_clear',token,!selected.size)}
+ return frame(head+progress+'<article class="wc-question"><small>第 '+(o.count+1)+' 題 · '+esc(WC_TYPES[q.type])+'</small>'+(q.passage?wcEnglish(q.passage):'')+wcEnglish(q.prompt)+audio+controls+'</article>');
+}
+function wbSpeech(q,token,rate){
+ const status=$('wbAudioStatus'),st=wbUI;if(!status||st.fallback)return;
+ playEnglish(q.text,rate==='slow'?.75:.95,{status,complete:()=>{if(currentUser&&activeTab==='raid'&&wbUI===st&&st.token===token&&!st.fallback){const {m,p}=wbContext();if(wbToken(m,p)===token){st.heard=true;renderRaid()}}}});
+}
+async function weekendBossAction(act,key){
+ if(!currentUser||activeTab!=='raid'||saving||inFlight||(cloudMode&&!cloudReady))return;
+ const {p,id,other,m}=wbContext(),o=m.own,token=wbToken(m,p),q=o.next,st=wbLocalState(token,q);
+ if(reviewGateFor('raid',p,o.course))return;
+ const keyed=['wb_choice','wb_add','wb_remove','wb_speak'].includes(act),sep=key.indexOf('|'),prefix=keyed?key.slice(0,sep):'';
+ if((keyed?key.slice(sep+1):key)!==token||(keyed&&sep<0)||o.conflict||!o.week.open)return;
+ if(act==='wb_academy'){if(o.course!==activeCourse)courseChanged(o.course);switchTab('academy');return}
+ let kind='',payload={signature:o.signature},value='';
+ if(act==='wb_start')kind='start';else if(act==='wb_finish')kind='finish';else if(act==='wb_claim')kind='claim';
+ else if(!q)return;
+ else if(['wb_speak','wb_fallback','wb_audio'].includes(act)){
+  if(q.type!=='listening')return;
+  if(act==='wb_speak'){if(['normal','slow'].includes(prefix))wbSpeech(q,token,prefix);return}
+  stopSpeech();st.fallback=act==='wb_fallback';st.heard=false;renderRaid();return;
+ }else if(['wb_add','wb_remove','wb_clear','wb_order'].includes(act)){
+  if(q.type!=='order')return;
+  if(act==='wb_order'){if(st.chosen.length!==st.pool.length)return;value=st.chosen.map(i=>st.pool.find(x=>x.i===i).word).join(' ')}
+  else{const i=Number(prefix);if(act==='wb_clear')st.chosen=[];else if(st.pool.some(x=>x.i===i)){if(act==='wb_add'&&!st.chosen.includes(i))st.chosen.push(i);if(act==='wb_remove')st.chosen=st.chosen.filter(x=>x!==i)}renderRaid();return}
+ }else if(act==='wb_choice'&&q.options){const i=Number(prefix);if(!Number.isInteger(i)||!q.options[i])return;value=q.options[i]}
+ else return;
+ if(!kind){
+  if(q.type==='listening'&&!st.heard&&!st.fallback)return;
+  kind='answer';payload={...payload,id:q.id,value,mode:q.type==='listening'?(st.fallback?'text-alternative':'local-audio'):q.type};
+ }
+ if(!wbTransition(fullBank,p,id,other,TAIPEI_TODAY(),activeCourse,kind,payload))return;
+ const changed=wbPair(fullBank,p,id,other,TAIPEI_TODAY(),activeCourse).own,snap=kind==='answer'?weekendReview(q,changed.rec.answers[q.id],o.course,'weekendBoss',q.type==='order'?st.pool.map(x=>x.word):[]):null;
+ if(snap)changed.rec.answers[q.id].review=snap;
+ stopSpeech();inFlight=true;
+ try{await saveProfile(p,{strictLocal:true});wbNotice={token:'',text:''};if(snap)openReviewGate('raid',p,snap,changed.count===6,changed.answered.map(q=>weekendReview(q,changed.rec.answers[q.id],o.course,'weekendBoss')))}
+ catch(e){const current=wbContext();wbNotice={token:wbToken(current.m,current.p),text:'未能儲存：'+(e.message||'請重試')}}
+ finally{inFlight=false;if(currentUser&&activeTab==='raid')renderRaid()}
 }
 
 
