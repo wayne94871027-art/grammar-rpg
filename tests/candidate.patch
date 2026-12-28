@@ -1,0 +1,245 @@
+diff --git a/index.html b/index.html
+index 7867449..015ccef 100644
+--- a/index.html
++++ b/index.html
+@@ -133,6 +133,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
+ .wc-options button{margin:0;text-align:left}.wc-question input{width:100%;max-width:100%;box-sizing:border-box;margin:8px 0}.wc-question label{display:block;margin-top:12px}
+ .wc-panel .listen-panel small{display:block}.wc-result h3{margin-top:15px}
+ @media(max-width:550px){.wc-panel{padding:10px}.wc-question{padding:10px}.wc-options{grid-template-columns:1fr}}
++.wb-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.wb-stage{border:1px solid #d9dfd0;border-radius:12px;padding:12px;background:#f1f3e8;overflow-wrap:anywhere}.wb-stage small{display:block;color:#567065;margin-top:4px}.wb-stage p{margin-bottom:0;font-size:14px}@media(max-width:560px){.wb-stages{grid-template-columns:1fr}}
+ </style>
+ <style>[hidden]{display:none!important}
+ .journey-preview{margin:12px 0;border:1px solid #c7d8c8;background:linear-gradient(120deg,#eaf3e9,#fffaf0);border-radius:14px;padding:12px 16px}.journey-preview-inner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.journey-preview-inner>div{display:grid;gap:2px}.journey-preview-inner strong{font-size:1.1rem;color:#184b49}.journey-preview-inner small,.journey-preview-inner span{color:#526d60;font-size:.84rem}.journey-banner{display:grid;grid-template-columns:minmax(130px,230px) 1fr;align-items:center;gap:18px;padding:16px;border:1px solid #c7d8c8;border-radius:16px;background:#f4f7ed}.journey-banner .v3-land{min-height:140px;border-radius:10px}.journey-banner h3{margin:0 0 7px;color:#184b49}.journey-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin:10px 0 16px}.stance-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.journey-card{border:1px solid #d6dcd0;border-radius:13px;background:#fffefa;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}.journey-card h3{font-size:1.05rem;margin:0;color:#254b40}.journey-card p{margin:0;line-height:1.6;font-size:.94rem}.journey-card small{color:#64766e;line-height:1.4}.journey-label{display:flex;justify-content:space-between;gap:6px;font-size:.8rem;color:#526d60}.journey-goal{font-weight:600}.journey-reward{display:flex;flex-wrap:wrap;gap:5px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px;font-size:.78rem;color:#68562d}.journey-done{background:#edf4e8;border-color:#b4d0ad}.journey-ready{border-color:#c3a760;box-shadow:0 2px 9px #bba66b40}.journey-selected{border:2px solid #40866a;background:#eaf6ec}.journey-locked{background:#efeee7;color:#68746e}.journey-chapter{margin:10px 0;padding:11px;background:#f6f4ea;border-radius:10px;border:1px solid #e0dfd4}.journey-chapter summary{cursor:pointer;font-weight:700;color:#315e50}.journey-chapter summary span{float:right;font-size:.85rem;color:#6f786a}.journey-region h3{color:#315e50;margin:14px 0 5px}.journey-choices{display:flex;flex-direction:column;gap:6px}.journey-choices button{text-align:left;white-space:normal}.journey-clue{background:#f4f1e5;padding:8px 10px;border-radius:8px}.journey-notice:not(:empty){background:#f5ebca;border-radius:8px;padding:10px;margin:8px 0;color:#54431e}.listen-panel{padding:12px;background:#eaf2ee;border-radius:12px;margin:10px 0}.listen-panel small{display:block;margin-top:6px;color:#526d60}.journey-stance{font-size:.85rem;color:#446b60;margin:6px 0}.journal-title{font-weight:700}.order-zone{border:1px dashed #93b5a0;border-radius:10px;padding:10px;min-height:54px;margin:8px 0;background:#f1f6ef;display:flex;gap:7px;flex-wrap:wrap;align-items:center}.order-pool{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.order-pool button,.order-zone button{width:auto;min-width:35px}.order-zone button{background:#246a58;color:white}.skill-summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.skill-summary>div{border:1px solid #d7dfd4;border-radius:10px;padding:10px;flex:1 1 130px;background:#fcfdf7}.skill-summary small{display:block}
+@@ -140,7 +141,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
+ </style></head>
+ <body>
+   <header class="masthead">
+-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.3</div></div></div>
++    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.8</div></div></div>
+     <span id="connectionStatus" class="status">離線試玩</span>
+   </header>
+   <main class="shell">
+@@ -541,6 +542,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
+       renderPlayerBar();
+       if(currentUser&&activeTab==="battle"&&!inFlight)renderBattle();
+       if(currentUser&&activeTab==="academy"&&!inFlight){stopSpeech();renderAcademy();}
++      if(currentUser&&activeTab==="raid"&&!inFlight){stopSpeech();renderRaid();}
+     }
+     document.getElementById("daySelect").addEventListener("change",renderPlayerBar);
+     async function loadQuestions({preserve=false,quiet=false}={}) {
+@@ -942,7 +944,7 @@ function renderTown(){const p=getP(),a=adventure(p),dr=dayRecord(a);$('townConte
+ function renderPets(){const p=getP(),a=adventure(p);$('petContent').innerHTML=Object.entries(V3_BEAST).map(([id,m])=>{const pet=a.pets[id],sh=a.shards[id]||0,need=3+V3_REGIONS.findIndex(r=>r.mobs.includes(id));return '<article class="v3-tile">'+monsterSvg(id)+'<div class="v3-tile-body"><h3>'+m.pet+'</h3><p>靈印 '+sh+'/'+need+' · '+(pet?'Lv.'+pet.level+' · '+['','幼年','成長','靈化'][pet.stage]+' · 羈絆 '+pet.bond:'尚未結契')+'</p>'+(!pet?btn('結契','capture',id,sh<need||a.town.sanctuary<Math.min(3,need-2),''):btn(a.activePet===id?'同行中':'派遣同行','pet',id,a.activePet===id)+btn('餵養 · 青藥 2','feed',id,pet.level>=10||pet.bond<pet.level*2||!canPay(p,{herb:2},0))+btn('進化','evolve',id,pet.stage>=3||pet.level<(pet.stage===1?4:8)||a.town.sanctuary<pet.stage+1||!canPay(p,{jade:2,essence:pet.stage-1},0)))+'<p class="muted">'+esc(petTraitText(id))+'。同行答對累積羈絆；餵養、進化提升專屬特性。</p></div></article>'}).join('')}
+ function renderShop(){const p=getP(),a=adventure(p),d=dayRecord(a);$('materials').innerHTML=Object.keys(V3_MATS).map(k=>'<div class="v3-material"><span>'+V3_MATS[k]+'</span><strong>'+numText(a.mats[k])+'</strong></div>').join('');const offers=[['wood','靈木',12],['ore','墨鐵',16],['silk','雲絲',15],['herb','青藥',12]];$('shopContent').innerHTML=offers.map(([k,name,c])=>'<article class="v3-panel"><h3>'+name+' ×1</h3><p>'+c+' 兩 · 今日剩餘 '+(3-(d.supply[k]||0))+'/3</p>'+btn('購買','buy',k,p.gold<c||(d.supply[k]||0)>=3,'')+'</article>').join('')+'<article class="v3-panel"><h3>回春丹</h3><p>每顆補 30 氣血 · 今日限購 1 次</p>'+btn('購買 30 兩','buy','potion',p.gold<30||!!d.supply.potion,'')+' '+btn('使用丹丸 ('+(p.inventory.potion||0)+')','potion','',!(p.inventory.potion>0))+'</article><article class="v3-panel"><h3>聚墨露</h3><p>恢復 25 墨氣 · 每日限購一次</p>'+btn('購買 25 兩','buy','ether',p.gold<25||!!d.supply.ether,'')+' '+btn('使用聚墨露 ('+(p.inventory.ether||0)+')','ether','',!(p.inventory.ether>0))+'</article><article class="v3-panel"><h3>素材交換</h3><p>3 靈木換 1 墨鐵、雲絲或青藥。每日 2 次。</p>'+['ore','silk','herb'].map(k=>btn('換取 '+V3_MATS[k],'trade',k,(a.mats.wood||0)<3||(d.supply.trade||0)>=2)).join('')+'</article><article class="v3-panel"><h3>商會收購</h3><p>僅收普通素材，出售 3 塊靈木可換 11 兩。每日限 2 次。</p>'+btn('出售靈木','sell','wood',(a.mats.wood||0)<3||(d.supply.sell||0)>=2)+'</article>'}
+ function renderAchievements(){const p=getP(),a=adventure(p);$('achievementContent').innerHTML=ACHIEVEMENTS.map(q=>'<article class="v3-panel"><h3>'+esc(q.name)+'</h3><p>'+esc(q.desc)+'</p><p>任務獎勵 '+q.gold+' 兩 · '+matText(q.mats)+'</p>'+btn(a.achievements[q.id]?'已領取':q.ready(a)?'領取里程碑':'尚未達成','achievement',q.id,!!a.achievements[q.id]||!q.ready(a),'gold')+'</article>').join('')+'<p class="muted">里程碑獎勵每角色只能領取一次，不能刷題重領。</p>'}
+-function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML='<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
++function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML=renderWeekendBoss(p)+'<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
+ function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'}
+ async function mutate(f,msg=''){if(!currentUser||saving||inFlight)return;inFlight=true;try{const p=getP();f(p,adventure(p));await saveProfile(p);if(msg)feedback=esc(msg);}catch(e){feedback='<span class="v3-error">'+esc(e.message)+'</span>';alert(e.message)}finally{inFlight=false;renderAllV3()}}
+ function practiceButton(mode){
+@@ -1002,6 +1004,7 @@ async function action(act,key){
+  if(!currentUser||saving||inFlight)return;
+  if(act==='guide_finish'){finishGuide();return;}
+  if(act.startsWith('wc_')){await weekendAction(act,key);return;}
++ if(act.startsWith('wb_')){await weekendBossAction(act,key);return;}
+  if(act==='academy_speak'){academySpeak(key);return;}
+  if(act==='listen'){const i=key.indexOf('|');if(i>=0)playbackListening(key.slice(0,i)==='slow'?.75:.95,key.slice(i+1));return}
+  if(act.startsWith('order_')){await wordOrderAction(act,key);return;}
+@@ -1585,8 +1588,8 @@ function academyReleasedWeeks(data,date=TAIPEI_TODAY()){
+   });
+   if(grammar.length||vocabulary.length||sentences.length)entries.push({sourceDate:e.sourceDate,sourceIds:[...e.sourceIds],grammar,vocabulary,sentences});
+  }
+- const challenge=wcReleasedChallenge(data,w,date);
+- return entries.length||challenge?{[w.monday]:{summary:entries,...(challenge?{challenge}:{})}}:{};
++ const challenge=wcReleasedChallenge(data,w,date),boss=wbReleasedBoss(data,w,date);
++ return entries.length||challenge||boss?{[w.monday]:{summary:entries,...(challenge?{challenge}:{}),...(boss?{boss}:{})}}:{};
+ }
+ function academyModel(data,profile,date=TAIPEI_TODAY()){
+  const week=academyWeek(date);if(!week.open)return {...week,days:[],wrong:[],speech:[],available:0,questionCount:0,answered:0};
+@@ -1766,7 +1769,7 @@ function renderWeekendChallenge(p){
+  if(m.conflict)return frame('<p class="academy-note">本週題組有變更，已保存的修行紀錄保留。請待題庫核對後繼續；不會清除或重新給予資格。</p>');
+  if(!m.reviewed)return frame('<p>先看下方的個人錯題解析與每日教材重點。缺課或沒做過平日題也能參加。</p><p><a href="#academyReview">前往本週重點及錯題</a></p>'+btn('已閱讀重點及個人錯題解析','wc_review',token,false,''));
+  const progress='<div class="wc-progress"><strong>已完成 '+m.answered.length+' / 10</strong>'+bar(m.answered.length,10)+'<small>逐題保存，可在星期六、日分次進行。不消耗氣血或銀兩。</small></div>';
+- if(m.unlocked)return frame(progress+'<div class="academy-note"><strong>本週綜合修行已完成 · 週末活動資格已取得</strong><p>本週資格只取得一次；不發放戰鬥獎勵。四階段共同首領尚未開放。</p></div>'+wcResultHtml(m));
++ if(m.unlocked)return frame(progress+'<div class="academy-note"><strong>本週綜合修行已完成 · 週末活動資格已取得</strong><p>本週資格只取得一次；不發放戰鬥獎勵。前往「雙俠首領」挑戰本週四階段首領；首領須有獨立題組。</p></div>'+wcResultHtml(m));
+  if(!q)return frame(progress+wcResultHtml(m)+btn('已看完錯題解析，完成本週修行','wc_finish',token,false,''));
+  let controls='',audio='';
+  const aud=['listening','dictation'].includes(q.type);
+@@ -1835,6 +1838,178 @@ async function weekendAction(act,key){
+ }
+ 
+ 
++// v3.8 — four-stage weekend boss, one independent contribution per player per Taiwan week.
++const WB_TYPES=['grammar','vocab','reading','listening','order','grammar'];
++const WB_STAGES=[
++ {title:'一、破甲',detail:'文法應用解除龍王護甲',end:1},
++ {title:'二、削弱',detail:'單字與閱讀探明弱點',end:3},
++ {title:'三、解咒',detail:'聽力及組句破解招式',end:5},
++ {title:'四、合璧',detail:'綜合應用與雙俠共同戰果',end:6}
++];
++function wbReleasedBoss(data,w,date){
++ const challenge=wcReleasedChallenge(data,w,date);
++ if(!challenge)return null;
++ const raw=data?.weeks?.[w.monday]?.boss;
++ if(!raw||raw.schema!==1||!Array.isArray(raw.questions)||raw.questions.length!==WB_TYPES.length)return null;
++ const days=academySourceDays(data,w,date),dailyIds=new Set((data.days||[]).flatMap(d=>(d.questions||[]).map(q=>q.id))),oldTexts=new Set(),questions=[],seen=new Set();
++ const addOld=s=>{if(!s)return;for(const x of [s.prompt,s.passage,s.text,s.speechText,lessonSentence(s)]){const k=wcTextKey(x);if(k)oldTexts.add(k)}};
++ for(const d of days)for(const q of d.questions)for(const item of [q,q.twin,q.vocab,q.reading,q.listening,q.order,q.dictation])addOld(item);
++ for(const q of challenge.questions){dailyIds.add(q.id);addOld(q)}
++ for(let i=0;i<raw.questions.length;i++){
++  const q=raw.questions[i],id=(data.course==='studio'?'studio-':'')+w.monday.replaceAll('-','')+'-wb'+String(i+1).padStart(2,'0');
++  if(!q||q.id!==id||q.type!==WB_TYPES[i]||dailyIds.has(id))return null;
++  const day=days.find(d=>d.id===q.sourceDate);
++  if(!day||!Array.isArray(q.sourceIds)||q.sourceIds.length<1||q.sourceIds.length>10||new Set(q.sourceIds).size!==q.sourceIds.length||!q.sourceIds.every(id=>typeof id==='string'&&day.questions.some(s=>s.id===id)))return null;
++  const prompt=academyText(q.prompt,400),explanation=academyText(q.explanation,800);
++  if(!prompt||!explanation)return null;
++  const item={id,type:q.type,sourceDate:q.sourceDate,sourceIds:[...q.sourceIds],prompt,explanation};
++  if(q.type==='reading'){item.passage=academyEnglish(q.passage);if(!item.passage)return null}
++  if(['listening','order'].includes(q.type)){item.text=academyEnglish(q.text);if(!item.text)return null}
++  if(q.type==='order'){
++   const words=item.text.split(/\s+/);if(words.length<3||words.length>22||!normalizeSentence(item.text))return null;
++   item.answer=item.text;
++  }else{
++   if(!Array.isArray(q.options)||q.options.length!==4||!q.options.every(x=>academyText(x,220)===x&&wcTextKey(x))||new Set(q.options.map(wcTextKey)).size!==4||!q.options.includes(q.answer))return null;
++   item.options=[...q.options];item.answer=q.answer;
++  }
++  const contexts=[...new Set([wcTextKey(item.text||item.passage||item.prompt),wcTextKey(lessonSentence(item))].filter(Boolean))];
++  if(!contexts.length||contexts.some(x=>seen.has(x)||oldTexts.has(x))||(['grammar','vocab','reading'].includes(q.type)&&oldTexts.has(wcTextKey(prompt))))return null;
++  contexts.forEach(x=>seen.add(x));questions.push(item);
++ }
++ return {schema:1,questions};
++}
++function wbRoleModel(data,p,id,date=TAIPEI_TODAY(),preferred='lets_talk'){
++ const week=academyWeek(date),rec=p?.v3?.weekendBosses?.[week.monday],allowed=allowedCourses(id);
++ const course=rec?.course||preferred,courseOk=allowed.includes(course);
++ const ds=courseOk?courseDataset(data,course):null;
++ const boss=ds?wbReleasedBoss(ds,week,date):null,qualification=ds?weekendModel(ds,p,date):null;
++ const globalIds=new Set([...courseDataset(data,'lets_talk').days,...courseDataset(data,'studio').days].flatMap(d=>(d.questions||[]).map(q=>q.id)));
++ const conflictIds=!!boss&&boss.questions.some(q=>globalIds.has(q.id));
++ const questions=!conflictIds?(boss?.questions||[]):[];
++ const signature=questions.length?wcSignature({boss,review:qualification.signature}):'';
++ const answers=rec?.answers||{},validRecord=!!rec&&courseOk&&!!signature&&rec.signature===signature&&qualification?.unlocked===true;
++ const answered=validRecord?questions.filter(q=>typeof answers[q.id]?.firstCorrect==='boolean'):[];
++ const ordered=answered.every((q,i)=>q.id===questions[i]?.id)&&Object.keys(answers).length===answered.length;
++ const conflict=!!rec&&(!validRecord||!ordered);
++ const count=conflict?0:answered.length;
++ const completed=!!(!conflict&&validRecord&&count===6&&rec.finishedOn);
++ return {week,course,rec,questions,signature,qualification,conflict,answered:conflict?[]:answered,count,completed,claimed:!!rec?.claimedOn,canStart:!rec&&!!signature&&qualification?.unlocked===true,next:!conflict&&validRecord&&!completed?questions[count]:null};
++}
++function wbPair(data,p,id,other,date=TAIPEI_TODAY(),preferred='lets_talk'){
++ const otherId=Object.values(PLAYERS).find(x=>x.id!==id)?.id;
++ const own=wbRoleModel(data,p,id,date,preferred),peer=wbRoleModel(data,other||{},otherId,date);
++ const won=own.completed&&peer.completed;
++ return {own,peer,otherId,won,stages:WB_STAGES.map(s=>({title:s.title,detail:s.detail,own:s.end===6?own.completed:own.count>=s.end,peer:s.end===6?peer.completed:peer.count>=s.end}))};
++}
++function wbTransition(data,p,id,other,date,preferred,kind,payload={}){
++ const m=wbPair(data,p,id,other,date,preferred),o=m.own;
++ if(!o.week.open||!o.signature||o.conflict||payload.signature!==o.signature)return false;
++ if(kind==='start'){
++  if(!o.canStart)return false;
++  const a=adventure(p,id);a.weekendBosses||={};a.weekendBosses[o.week.monday]={course:o.course,signature:o.signature,startedOn:date,answers:{}};return true;
++ }
++ if(!o.rec)return false;
++ if(kind==='claim'){
++  if(!m.won||o.claimed)return false;
++  // Cosmetic only: one permanently recorded token; no XP/score/gold/materials and no sibling write.
++  o.rec.claimedOn=date;return true;
++ }
++ if(o.completed)return false;
++ if(kind==='finish'){
++  if(o.count!==6)return false;
++  o.rec.finishedOn=date;return true;
++ }
++ const q=o.next,value=academyText(payload.value,400);if(kind!=='answer'||!q||payload.id!==q.id||!value)return false;
++ if(q.type==='listening'?!['local-audio','text-alternative'].includes(payload.mode):payload.mode!==q.type)return false;
++ if(q.options&&!q.options.includes(value))return false;
++ const firstCorrect=q.options?value===q.answer:normalizeSentence(value)===normalizeSentence(q.answer);
++ o.rec.answers||={};o.rec.answers[q.id]={firstCorrect,value,mode:payload.mode,date};return true;
++}
++let wbUI={token:'',fallback:false,heard:false,pool:[],chosen:[]},wbNotice={token:'',text:''};
++function wbContext(){
++ const p=getP(),id=currentUser.id,otherId=Object.values(PLAYERS).find(x=>x.id!==id)?.id,other=profiles[otherId]||{};
++ const m=wbPair(fullBank,p,id,other,TAIPEI_TODAY(),activeCourse);
++ return {p,id,other,m};
++}
++function wbToken(m,p){
++ const o=m.own;return [currentUser?.id,Number(p._resetEpoch||0),o.week.monday,o.course,o.signature,o.next?.id||(o.completed?'done':o.rec?'finish':'start')].join('|');
++}
++function wbLocalState(token,q){
++ if(wbUI.token!==token)wbUI={token,fallback:false,heard:false,pool:q?.type==='order'?orderPool(q.text.split(/\s+/),token):[],chosen:[]};
++ return wbUI;
++}
++function wbResults(o){
++ return '<details class="academy-detail" open><summary>首領首答解析 · '+o.answered.filter(q=>o.rec.answers[q.id].firstCorrect).length+' / '+o.count+'</summary><div class="academy-body">'+o.answered.map(q=>'<article class="academy-item">'+wcEnglish(q.prompt)+'<p>你的答案：'+esc(o.rec.answers[q.id].value)+'</p><p>正確答案：<strong>'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+academySourceLabel(q.sourceIds)+'</article>').join('')+'</div></details>';
++}
++function renderWeekendBoss(p){
++ const {m}=wbContext(),o=m.own,token=wbToken(m,p),q=o.next,st=wbLocalState(token,q),peerName=Object.values(PLAYERS).find(u=>u.id===m.otherId)?.name||'同伴';
++ const note='<p id="wbNotice" class="muted" aria-live="polite">'+esc(wbNotice.token===token?wbNotice.text:'')+'</p>';
++ const frame=body=>'<section id="weekendBoss" class="academy-section wc-panel"><h3>雙俠合璧 · 四階段週末首領</h3><p>兩人各自六題，星期六、日可分次完成；答錯看解析也能推進。兩人通力完成後，各自領取一次合璧印（紀念收藏，不加戰力）。</p>'+body+note+'</section>';
++ if(!o.week.open)return frame('<p class="academy-note">台灣日期 '+esc(o.week.saturday)+'（六）～ '+esc(o.week.sunday)+'（日）開放。</p>');
++ const stages='<div class="wb-stages">'+m.stages.map(s=>'<article class="wb-stage"><strong>'+esc(s.title)+'</strong><small>'+esc(s.detail)+'</small><p>'+esc(p.name)+'：'+(s.own?'✓ 完成':'待完成')+'　'+esc(peerName)+'：'+(s.peer?'✓ 完成':'待完成')+'</p></article>').join('')+'</div>';
++ const medalCount=Object.values(p.v3?.weekendBosses||{}).filter(r=>!!r?.claimedOn).length;
++ const head='<div class="academy-note">教材：'+esc(COURSE_NAMES[o.course]||'未選擇')+(o.rec?'（本週已鎖定，切換教材不會新增戰果）':'（開始後本週鎖定）')+' · 已收藏合璧印 '+medalCount+' 枚</div>'+stages;
++ if(o.conflict)return frame(head+'<p class="academy-note">題組或資格版本已變更，保留已存紀錄，不重新發放資格或獎勵。</p>');
++ if(!o.questions.length)return frame(head+'<p class="academy-note">本教材尚無通過來源核對的週末獨立首領題組。原有赤霄龍王試煉仍可照常使用。</p>');
++ if(!o.qualification?.unlocked)return frame(head+'<p>先完成此教材的週末綜合修行並閱讀解析，再挑戰首領。</p>'+btn('前往週末書院','wb_academy',token));
++ if(o.canStart)return frame(head+btn('開始本週六題首領修行','wb_start',token,false,''));
++ const progress='<div class="wc-progress"><strong>個人已完成 '+o.count+' / 6</strong>'+bar(o.count,6)+'<small>學習首答如實保存；不耗氣血、銀兩，不會因答錯卡住隊友。</small></div>';
++ if(o.completed)return frame(head+progress+(m.won?'<p class="academy-note"><strong>雙俠合璧成功！</strong></p>'+(o.claimed?'<p>本週合璧印已收藏。</p>':btn('收藏本週合璧印','wb_claim',token,false,'')):'<p class="academy-note">'+(o.claimed?'本週已收藏合璧印。':'你的個人戰果已保存，等待同伴完成；可以離開遊戲。')+'</p>')+wbResults(o));
++ if(!q)return frame(head+progress+wbResults(o)+btn('已閱讀解析，確認個人戰果','wb_finish',token,false,''));
++ let controls='',audio='';
++ if(q.type==='listening'){
++  audio=st.fallback?'<div class="academy-note">無音替代 · 記錄為閱讀練習'+wcEnglish(q.text)+btn('改用本機朗讀','wb_audio',token)+'</div>':'<div class="listen-panel">'+btn('▶ 播放英文','wb_speak','normal|'+token)+btn('慢速','wb_speak','slow|'+token)+btn('改用無音替代','wb_fallback',token)+'<small id="wbAudioStatus" aria-live="polite">'+(st.heard?'已播放，可作答。':'只使用裝置本機免費英語語音。')+'</small></div>';
++ }
++ const ready=q.type!=='listening'||st.heard||st.fallback;
++ if(q.options)controls='<div class="wc-options">'+q.options.map((v,i)=>btn(v,'wb_choice',i+'|'+token,!ready)).join('')+'</div>';
++ else{const selected=new Set(st.chosen);controls='<div class="order-zone">'+(selected.size?st.chosen.map(i=>btn(st.pool.find(x=>x.i===i).word,'wb_remove',i+'|'+token)).join(''):'<small>依序點選單字。</small>')+'</div><div class="order-pool">'+st.pool.filter(x=>!selected.has(x.i)).map(x=>btn(x.word,'wb_add',x.i+'|'+token)).join('')+'</div>'+btn('送出句子','wb_order',token,selected.size!==st.pool.length,'')+btn('清空','wb_clear',token,!selected.size)}
++ const prev=o.answered.at(-1);
++ return frame(head+progress+(prev?'<details class="academy-detail"><summary>上一題解析 · '+(o.rec.answers[prev.id].firstCorrect?'答對':'再看一次')+'</summary><div class="academy-body"><p>正確答案：'+esc(prev.answer)+'</p><p>'+esc(prev.explanation)+'</p></div></details>':'')+'<article class="wc-question"><small>第 '+(o.count+1)+' 題 · '+esc(WC_TYPES[q.type])+'</small>'+(q.passage?wcEnglish(q.passage):'')+wcEnglish(q.prompt)+audio+controls+'</article>');
++}
++function wbSpeech(q,token,rate){
++ const status=$('wbAudioStatus'),st=wbUI;if(!status||st.fallback)return;
++ stopSpeech();
++ try{
++  const voices=hasFreeSpeech()?window.speechSynthesis.getVoices().filter(v=>v.localService===true&&/^en(?:-|$)/i.test(v.lang)):[],voice=voices.find(v=>/^en-US/i.test(v.lang))||voices[0];
++  if(!voice){status.textContent='沒有可用本機英文語音，請使用無音替代。';return}
++  const u=new SpeechSynthesisUtterance(q.text);u.lang=voice.lang;u.voice=voice;u.rate=rate==='slow'?.75:.95;
++  status.textContent='正在播放…';
++  u.onend=()=>{if(currentUser&&activeTab==='raid'&&wbUI===st&&st.token===token&&!st.fallback){const {m,p}=wbContext();if(wbToken(m,p)===token){st.heard=true;renderRaid()}}};
++  u.onerror=()=>{if($('wbAudioStatus')===status)status.textContent='朗讀失敗，請使用無音替代。'};
++  window.speechSynthesis.speak(u);
++ }catch{status.textContent='朗讀不可用，請使用無音替代。'}
++}
++async function weekendBossAction(act,key){
++ if(!currentUser||activeTab!=='raid'||saving||inFlight||(cloudMode&&!cloudReady))return;
++ const {p,id,other,m}=wbContext(),o=m.own,token=wbToken(m,p),q=o.next,st=wbLocalState(token,q);
++ const keyed=['wb_choice','wb_add','wb_remove','wb_speak'].includes(act),sep=key.indexOf('|'),prefix=keyed?key.slice(0,sep):'';
++ if((keyed?key.slice(sep+1):key)!==token||(keyed&&sep<0)||o.conflict||!o.week.open)return;
++ if(act==='wb_academy'){if(o.course!==activeCourse)courseChanged(o.course);switchTab('academy');return}
++ let kind='',payload={signature:o.signature},value='';
++ if(act==='wb_start')kind='start';else if(act==='wb_finish')kind='finish';else if(act==='wb_claim')kind='claim';
++ else if(!q)return;
++ else if(['wb_speak','wb_fallback','wb_audio'].includes(act)){
++  if(q.type!=='listening')return;
++  if(act==='wb_speak'){if(['normal','slow'].includes(prefix))wbSpeech(q,token,prefix);return}
++  stopSpeech();st.fallback=act==='wb_fallback';st.heard=false;renderRaid();return;
++ }else if(['wb_add','wb_remove','wb_clear','wb_order'].includes(act)){
++  if(q.type!=='order')return;
++  if(act==='wb_order'){if(st.chosen.length!==st.pool.length)return;value=st.chosen.map(i=>st.pool.find(x=>x.i===i).word).join(' ')}
++  else{const i=Number(prefix);if(act==='wb_clear')st.chosen=[];else if(st.pool.some(x=>x.i===i)){if(act==='wb_add'&&!st.chosen.includes(i))st.chosen.push(i);if(act==='wb_remove')st.chosen=st.chosen.filter(x=>x!==i)}renderRaid();return}
++ }else if(act==='wb_choice'&&q.options){const i=Number(prefix);if(!Number.isInteger(i)||!q.options[i])return;value=q.options[i]}
++ else return;
++ if(!kind){
++  if(q.type==='listening'&&!st.heard&&!st.fallback)return;
++  kind='answer';payload={...payload,id:q.id,value,mode:q.type==='listening'?(st.fallback?'text-alternative':'local-audio'):q.type};
++ }
++ if(!wbTransition(fullBank,p,id,other,TAIPEI_TODAY(),activeCourse,kind,payload))return;
++ stopSpeech();inFlight=true;
++ try{await saveProfile(p,{strictLocal:true});wbNotice={token:'',text:''}}
++ catch(e){const current=wbContext();wbNotice={token:wbToken(current.m,current.p),text:'未能儲存：'+(e.message||'請重試')}}
++ finally{inFlight=false;if(currentUser&&activeTab==='raid')renderRaid()}
++}
++
++
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')stopSpeech();else refreshReleasedLessons()});
+ await initStorage();
+ await loadQuestions();

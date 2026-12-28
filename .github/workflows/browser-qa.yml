@@ -31,12 +31,16 @@ jobs:
             browser="$(python tests/browser_preflight.py)"
           fi
           echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
-      - name: Candidate regression tests (only when complete suite is present)
+      - name: Reconstruct and verify exact candidate, generate fixtures
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f tests/test_boss_browser.py ]]; then
-            bash tests/run-browser.sh
-          else
-            echo "SMOKE ONLY: browser verified; candidate regression not executed."
-          fi
+          git apply --check tests/candidate.patch
+          git apply tests/candidate.patch
+          echo '166aeb7ccaceb1ef592d00b669016f85fb10ca37b548866ff8297b2f4d0ac193  index.html' | sha256sum -c -
+          python tests/generate_fixture.py
+          python tests/generate_weekend_fixture.py
+          python tests/generate_boss_fixture.py
+      - name: Full isolated candidate desktop and mobile browser suites
+        shell: bash
+        run: bash tests/run-browser.sh

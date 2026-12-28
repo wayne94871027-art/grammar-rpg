@@ -2,11 +2,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CHROMIUM_PATH="$(python tests/browser_preflight.py)"
+status=0
 for script in tests/test_browser.py tests/test_weekend_browser.py tests/test_boss_browser.py; do
   if [[ -f "$script" ]]; then
-    python "$script"
+    echo "=== $script ==="
+    timeout 240s python "$script" || status=1
   else
     echo "BROWSER BLOCKED: missing required browser suite: $script" >&2
-    exit 3
+    status=1
   fi
 done
+exit "$status"

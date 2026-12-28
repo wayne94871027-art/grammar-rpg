@@ -1,0 +1,3 @@
+# Isolated browser QA — not a deployment branch
+Do not merge this branch to main, change Pages source, or add real user records, secrets, or new real textbook materials here. The stable baseline remains v3.7.3. The candidate patch is applied only inside the disposable CI checkout, with its exact SHA256 verified. Test fixtures are generated for isolated local demo profiles; outbound requests are blocked by browser test routing. This does not verify production cloud synchronization or physical device audio.
+For a new candidate, refresh the baseline index reference and candidate patch/hash as necessary on this branch, update synthetic test suites and verify the exact CI run. A smoke-only success or partial test success is not full release approval.
