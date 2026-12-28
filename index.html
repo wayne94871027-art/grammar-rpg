@@ -140,7 +140,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.7.1</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -356,15 +356,23 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
         const [a,d] = await Promise.all([import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js")]);
         const app=a.initializeApp(FIREBASE_CONFIG),db=d.getDatabase(app);
         firebase={...d,db};
-        d.onValue(d.ref(db,".info/connected"),s=>{
-          familyConnected=s.val()===true;
-          if(!familyConnected){cloudReady=false;closeParent();$('connectionStatus').textContent='雲端連線中斷';renderAll();}
-          else if(secureRole||!familyActive)void refreshFamilyPlayers().catch(()=>{});
-        });
         const k=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
         authKit={...k,auth:k.getAuth(app),appModule:a};
         await k.setPersistence(authKit.auth,k.inMemoryPersistence);
         familyActive=(await d.get(d.ref(db,"familyAccess/active"))).val()===true;
+        // Wait for the authenticated/family gate before starting connection callbacks.
+        // Otherwise the initial connected event may request protected players anonymously.
+        d.onValue(d.ref(db,".info/connected"),s=>{
+          const wasConnected=familyConnected;
+          familyConnected=s.val()===true;
+          if(!familyConnected){
+            cloudReady=false;closeParent();
+            $('connectionStatus').textContent=wasConnected===true||secureRole?'雲端連線中斷':'連接雲端中…';
+            renderAll();
+          } else if(familyActive&&!secureRole){
+            $('connectionStatus').textContent='請輸入角色密碼';renderAll();
+          } else void refreshFamilyPlayers().catch(()=>{});
+        });
         document.getElementById("familyAuthBox").hidden=false;
         document.querySelector(".login-note").textContent=familyActive?"輸入角色四位數密碼即可開始，無需其他帳號。":"家庭安全設定準備中，原本密碼目前仍可登入。";
         d.onValue(d.ref(db,"familyAccess/active"),snap=>{const next=snap.val()===true;if(next!==familyActive){familyActive=next;location.reload();}},()=>{cloudReady=false;$("connectionStatus").textContent="無法讀取家庭設定"});
@@ -1122,11 +1130,11 @@ async function refreshFamilyPlayers(){
  const uid=authKit.auth.currentUser?.uid||null;
  try{
   const s=await firebase.get(firebase.ref(firebase.db,'players'));
-  if((authKit.auth.currentUser?.uid||null)!==uid||familyConnected===false)return false;
+  if((authKit.auth.currentUser?.uid||null)!==uid||familyConnected===false||(familyActive&&!secureRole))return false;
   applyPlayersSnapshot(s.val()||{});cloudReady=true;
   $('connectionStatus').textContent=secureRole?.kind==='parent'?'家長身分已驗證':'雲端已連線';
   renderAll();return true;
- }catch(e){cloudReady=false;closeParent();$('connectionStatus').textContent='雲端同步失敗，請重新連線';renderAll();return false;}
+ }catch(e){if((authKit.auth.currentUser?.uid||null)!==uid||(familyActive&&!secureRole)||familyConnected===false)return false;cloudReady=false;closeParent();$('connectionStatus').textContent='雲端同步失敗，請重新連線';renderAll();return false;}
 }
 async function subscribeFamilyPlayers(uid){
  familyUnsub?.();familyUnsub=null;
