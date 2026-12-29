@@ -35,16 +35,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "f7b155a0499e5187f886c379db56c14134f555eb0106c6d04bb7a6314d9ac5cf  index.html" | sha256sum -c -
+          echo "1780ea21921b8c7e25776efcbe8462d1e5d1906ec873ed521ad81c710f90040b  index.html" | sha256sum -c -
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo '1780ea21921b8c7e25776efcbe8462d1e5d1906ec873ed521ad81c710f90040b  index.html' | sha256sum -c -
+          echo 'a683e57ad777e3cc90af4ea0e8e1e837f9acc1399c8ad2121af87ae24eef8cd0  index.html' | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py
       - name: Exact candidate schedule, migration, economy and concurrency model tests
         run: node tests/test_memory_model.cjs
-      - name: Full isolated candidate desktop and mobile browser suites (6 suites)
+      - name: Full isolated candidate desktop and mobile browser suites (7 suites)
         shell: bash
         run: bash tests/run-browser.sh
       - name: Save isolated demo screenshots

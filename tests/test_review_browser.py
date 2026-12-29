@@ -31,7 +31,7 @@ try:
    ctx.route('**/*',route)
    page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
    page.clock.install(time=datetime(2026,12,28,9,tzinfo=timezone.utc))
-   page.add_init_script("""Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-US',localService:false},{lang:'en-GB',localService:true}],cancel(){},speak(u){window.__reviewSpeech={text:u.text,rate:u.rate,local:u.voice.localService}}},configurable:true});Object.defineProperty(window,'SpeechSynthesisUtterance',{value:function(t){this.text=t},configurable:true});""")
+   page.add_init_script("""Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[{lang:'en-US',localService:false},{lang:'en-GB',localService:true}],cancel(){},speak(u){window.__reviewSpeech={text:u.text,rate:u.rate,local:u.voice.localService}}},configurable:true});Object.defineProperty(window,'SpeechSynthesisUtterance',{value:function(t){this.text=t},configurable:true});window.__reviewClips=[];const RealAudio=window.Audio;window.Audio=function(src){const a=new RealAudio(src);a.addEventListener("playing",()=>window.__reviewClips.push(src.slice(0,22)));return a};""")
    page.goto(origin+'index.html?demo=1')
    page.wait_for_function("document.getElementById('bankLabel').textContent.includes('已載入題庫')")
    page.locator(f'[data-local-player="{a}"]').click();page.locator('#mainTabs').wait_for(state='visible')
@@ -64,13 +64,14 @@ try:
     before=stored(page)
     if i==0:
      original.locator('[data-act=review_speak]').first.click()
-     assert page.evaluate('window.__reviewSpeech.local')==True
+     page.wait_for_function('window.__reviewClips.length>0 || window.__reviewSpeech?.local===true')
+     assert page.evaluate('window.__reviewClips.length>0 && !window.__reviewSpeech') # matching natural clip takes precedence
      assert before==stored(page)
     if i==len(qs)-1:
      assert gate.locator('.ar-summary details').count()==10
     gate.locator('[data-act=review_next]').click()
     assert stored(page)==before
-   passed(f'{width}px 10 daily answers correct+wrong: exact original options, selected, translation, detailed reasons, examples, local speech, explicit read gate, no duplicate save')
+   passed(f'{width}px 10 daily answers correct+wrong: exact original options, selected, translation, detailed reasons, examples, static natural speech, explicit read gate, no duplicate save')
    page.locator('[data-tab=report]').click();history=page.locator('#answerHistory');history.wait_for()
    history.locator('details').first.locator('summary').first.click()
    assert history.locator('.ar-summary details').count()==10
