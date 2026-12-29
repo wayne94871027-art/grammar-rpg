@@ -35,18 +35,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "1780ea21921b8c7e25776efcbe8462d1e5d1906ec873ed521ad81c710f90040b  index.html" | sha256sum -c -
+          echo "a683e57ad777e3cc90af4ea0e8e1e837f9acc1399c8ad2121af87ae24eef8cd0  index.html" | sha256sum -c -
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo 'a683e57ad777e3cc90af4ea0e8e1e837f9acc1399c8ad2121af87ae24eef8cd0  index.html' | sha256sum -c -
+          echo 'a46535b81009c90b9b1dc9d0dc63e8606e7f9f130921e798b9b623c1cb620d50  index.html' | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py
       - name: Exact candidate schedule, migration, economy and concurrency model tests
-        run: node tests/test_memory_model.cjs
+        run: |
+          node tests/test_memory_model.cjs
+          node tests/test_sentence_clues.cjs
       - name: Full isolated candidate desktop and mobile browser suites (7 suites)
         shell: bash
-        run: bash tests/run-browser.sh
+        run: |
+          bash tests/run-browser.sh
+          python tests/test_sentence_clues_browser.py
       - name: Save isolated demo screenshots
         if: always()
         uses: actions/upload-artifact@v4
