@@ -61,7 +61,7 @@ try:
      gate(p,translation)
     assert '已完成' in p.locator(f'[data-act=start][data-key={m}]').inner_text()
     assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
-   p.locator('[data-act=start][data-key=daily]').click()
+   p.locator('#startDayBtn').click()
    assert p.locator('.question-card .sentence-clue').count()==0
    assert not bad and not errors,(bad,errors)
    print(f'PASS {course} {width}px today/date isolation, 5 order+5 dictation clues, exact per-variant Chinese, correct/wrong review, completion and no daily clue',flush=True)

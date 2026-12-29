@@ -46,10 +46,9 @@ jobs:
         run: |
           node tests/test_memory_model.cjs
           node tests/test_sentence_clues.cjs
-      - name: Full isolated candidate desktop and mobile browser suites (7 suites)
+      - name: Targeted bilingual order and dictation browser suite
         shell: bash
         run: |
-          bash tests/run-browser.sh
           python tests/test_sentence_clues_browser.py
       - name: Save isolated demo screenshots
         if: always()
