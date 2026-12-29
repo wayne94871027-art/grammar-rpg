@@ -60,8 +60,10 @@ try:
    p.clock.set_fixed_time(datetime(2026,12,28,9,tzinfo=timezone.utc))
    p.goto(origin+'index.html?demo=1');p.wait_for_function("document.getElementById('bankLabel').textContent.includes('已載入題庫')")
    login(p,a);choose(p)
-   initial=stored(p)[a]
+   legacy=stored(p)[a]
    mode(p,'spell').click();card=p.locator('.question-card');card.wait_for()
+   initial=stored(p)[a] # first run initializes/saves the unchanged migrated adventure
+   assert initial['score']==legacy['score'] and initial['gold']==legacy['gold']
    assert card.locator('.spell-clue').is_visible() and '中文：' in card.locator('.spell-clue').inner_text()
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
    p.screenshot(path=str(root/'tests'/f'spelling_hints_{width}.png'),full_page=True)
