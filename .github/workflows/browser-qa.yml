@@ -38,7 +38,7 @@ jobs:
           echo "a683e57ad777e3cc90af4ea0e8e1e837f9acc1399c8ad2121af87ae24eef8cd0  index.html" | sha256sum -c -
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo 'a46535b81009c90b9b1dc9d0dc63e8606e7f9f130921e798b9b623c1cb620d50  index.html' | sha256sum -c -
+          echo '67aabf0cc009ff075751e974bf70a3c7d2f72017860a31598c07752a94c519d3  index.html' | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py

@@ -1,5 +1,10 @@
 --- a/index.html
 +++ b/index.html
+@@ -144,3 +144,3 @@
+ 
+-.spell-clue{margin:10px 0 14px;padding:12px 14px;border:1px solid #c2ae84;border-radius:10px;background:#fff7e4;color:#42351e;line-height:1.6;overflow-wrap:anywhere}.spell-clue strong{display:block;color:#7b4d18}.spell-clue small{display:block;margin-top:4px;color:#665336}.mission-row button.lesson-complete{border-color:#5b9f78;background:#e1f3e5;color:#23563a;font-weight:700}
++.spell-clue,.sentence-clue{margin:10px 0 14px;padding:12px 14px;border:1px solid #c2ae84;border-radius:10px;background:#fff7e4;color:#42351e;line-height:1.6;overflow-wrap:anywhere}.spell-clue strong,.sentence-clue strong{display:block;color:#7b4d18}.spell-clue small,.sentence-clue small{display:block;margin-top:4px;color:#665336}.mission-row button.lesson-complete{border-color:#5b9f78;background:#e1f3e5;color:#23563a;font-weight:700}
+ </style></head>
 @@ -148,3 +148,3 @@
    <header class="masthead">
 -    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.12</div></div></div>
@@ -29,7 +34,7 @@
 +}
 +function renderSentenceClue(it){
 + const translation=it.src.review?.translation||'';
-+ return '<aside class="spell-clue sentence-clue"><strong>中文句意</strong><div>'+esc(translation||'這道舊題尚未收錄中文句意，可以先練習其他題目。')+'</div><small>'+ (it.ref.variant==='order'?'依中文意思，將英文單字或詞組排成句子。':'先理解句意，再播放英文；可反覆聆聽或慢速重聽。')+'</small></aside>';
++ return '<aside class="sentence-clue"><strong>中文句意</strong><div>'+esc(translation||'這道舊題尚未收錄中文句意，可以先練習其他題目。')+'</div><small>'+ (it.ref.variant==='order'?'依中文意思，將英文單字或詞組排成句子。':'先理解句意，再播放英文；可反覆聆聽或慢速重聽。')+'</small></aside>';
 +}
  function orderSource(q){
 @@ -1734,3 +1753,6 @@
