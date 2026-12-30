@@ -1,124 +1,1427 @@
 --- a/index.html
 +++ b/index.html
-@@ -143,10 +143,19 @@
- @media(max-width:600px){.journey-banner{grid-template-columns:1fr}.journey-banner .v3-land{min-height:110px}.journey-grid{grid-template-columns:1fr}.stance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-card{padding:10px}.stance-grid button{white-space:normal;font-size:.84rem}.journey-preview{padding:10px}}
- 
- .spell-clue,.sentence-clue{margin:10px 0 14px;padding:12px 14px;border:1px solid #c2ae84;border-radius:10px;background:#fff7e4;color:#42351e;line-height:1.6;overflow-wrap:anywhere}.spell-clue strong,.sentence-clue strong{display:block;color:#7b4d18}.spell-clue small,.sentence-clue small{display:block;margin-top:4px;color:#665336}.mission-row button.lesson-complete{border-color:#5b9f78;background:#e1f3e5;color:#23563a;font-weight:700}
-+
-+.weekly-skill-panel{margin:12px 0 4px;padding-top:10px;border-top:1px solid #d9dfd2;min-width:0}
-+.weekly-skill-panel h5{font-size:1rem;margin:0 0 6px;color:#285b4c}
-+.weekly-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
-+.weekly-skill-cell{background:#f0f3e9;border:1px solid #dbe5d8;border-radius:9px;min-width:0;padding:8px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
-+.weekly-skill-cell strong{font-size:1rem;color:#285b4c}.weekly-skill-cell small{color:#53665c}
-+.weekly-skill-cell.skill-focus{background:#fff2de;border-color:#d8bb86}
-+.weekly-skill-note{font-size:.82rem;line-height:1.5;color:#59685e;overflow-wrap:anywhere}
-+@media(max-width:380px){.weekly-skill-grid{grid-template-columns:minmax(0,1fr)}}
+@@ -155,7 +155,7 @@
  </style></head>
  <body>
    <header class="masthead">
--    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.13</div></div></div>
-+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.14</div></div></div>
+-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.14</div></div></div>
++    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.15</div></div></div>
      <span id="connectionStatus" class="status">離線試玩</span>
    </header>
    <main class="shell">
-@@ -892,6 +901,83 @@
-  out.weak=[...grammar.values()].filter(g=>g.wrong).sort((a,b)=>b.wrong-a.wrong||b.wrong/b.total-a.wrong/a.total||a.name.localeCompare(b.name)).slice(0,5);
-  return out;
- }
-+// v3.14: course-scoped weekly optional skill and extra-review statistics.
-+// Count only accepted answer snapshots inside the existing per-player transaction.
-+// Recent pre-v3.14 snapshots provide a conservative lower bound; never infer a course
-+// from old cross-course daily aggregates or count a snapshot already in the new totals.
-+const WEEK_SKILL_MODES={vocab:'單字',listening:'聽力',reading:'閱讀',spell:'拼字',order:'句子重組',dictation:'聽寫'};
-+const WEEK_EXTRA_MODES={review:'探索複習',revenge:'錯題修行',raid:'協力首領'};
-+const WEEK_SKILL_KEYS=[...Object.keys(WEEK_SKILL_MODES),...Object.keys(WEEK_EXTRA_MODES)];
-+const weeklySkillObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
-+function weeklySkillCount(r){
-+ return Number.isSafeInteger(r?.attempts)&&r.attempts>=0&&Number.isSafeInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts;
-+}
-+function weeklySkillSnapshot(snap,id,today){
-+ if(snap?.v!==1||!WEEK_SKILL_KEYS.includes(snap.mode)||!allowedCourses(id).includes(snap.course)||typeof snap.correct!=='boolean'||typeof snap.id!=='string'||!snap.id||snap.id.length>120)return '';
-+ if((snap.id.startsWith('studio-')?'studio':'lets_talk')!==snap.course)return '';
-+ if(Object.hasOwn(WEEK_SKILL_MODES,snap.mode)?snap.variant!==snap.mode:!['base','twin'].includes(snap.variant))return '';
-+ const day=memoryDate(snap.at);
-+ return academyCalendarDate(day)&&academyCalendarDate(snap.day)&&snap.day<=day&&day<=today?day:'';
-+}
-+function recordWeeklySkill(p,id,snap,today=TAIPEI_TODAY()){
-+ const day=weeklySkillSnapshot(snap,id,today);
-+ if(!day||snap.weeklySkillV===1||!weeklySkillObject(p.v3))return false;
-+ const a=p.v3;
-+ if(a.weeklySkillDays==null)a.weeklySkillDays={};
-+ if(!weeklySkillObject(a.weeklySkillDays))return false;
-+ const days=a.weeklySkillDays;
-+ if(days[day]==null)days[day]={};
-+ if(!weeklySkillObject(days[day]))return false;
-+ if(days[day][snap.course]==null)days[day][snap.course]={};
-+ const course=days[day][snap.course];
-+ if(!weeklySkillObject(course))return false;
-+ const r=course[snap.mode]??{attempts:0,correct:0};
-+ if(!weeklySkillCount(r)||r.attempts>=Number.MAX_SAFE_INTEGER)return false;
-+ course[snap.mode]={attempts:r.attempts+1,correct:r.correct+(snap.correct?1:0)};
-+ snap.weeklySkillV=1;return true;
-+}
-+function weeklySkillReport(p,id,course,monday,today=TAIPEI_TODAY()){
-+ const totals=Object.fromEntries(WEEK_SKILL_KEYS.map(k=>[k,{attempts:0,correct:0,legacy:0}]));
-+ const out={totals,focus:[],legacy:0,unassigned:0};
-+ if(!allowedCourses(id).includes(course)||!academyCalendarDate(monday)||!academyCalendarDate(today)||weekKey(monday)!==monday||monday>today)return out;
-+ const end=academyDateShift(monday,6),inWeek=d=>academyCalendarDate(d)&&d>=monday&&d<=end&&d<=today;
-+ const known=new Map(),addKnown=(d,k,n)=>known.set(d+'|'+k,(known.get(d+'|'+k)||0)+n);
-+ for(const [d,bucket] of Object.entries(p.v3?.weeklySkillDays||{})){
-+  if(!inWeek(d))continue;
-+  for(const c of allowedCourses(id))for(const k of WEEK_SKILL_KEYS){
-+   const r=bucket?.[c]?.[k];if(!weeklySkillCount(r))continue;
-+   addKnown(d,k,r.attempts);
-+   if(c===course){totals[k].attempts+=r.attempts;totals[k].correct+=r.correct;}
+@@ -1994,6 +1994,32 @@
+ // Optional extensions never invalidate the unchanged legacy days bank.
+ // Only verified references to already released Monday–Friday questions are exposed.
+ // Unknown future challenge/boss fields are deliberately not put into the visible bank.
++function academyCuratedValid(entry,day){
++ const qs=day.questions.filter(q=>entry.sourceIds.includes(q.id));
++ const correct=new Set(),incorrect=new Set(),terms=new Set();
++ for(const q of qs){
++  for(const variant of [q,q.twin]){
++   if(!variant)continue;
++   const sentence=academyEnglish(lessonSentence(variant));
++   if(sentence){
++    correct.add(sentence);
++    for(const option of variant.options||[]){
++     if(option!==variant.answer){
++      const text=academyEnglish(lessonSentence({...variant,answer:option}));if(text)incorrect.add(text);
++     }
++    }
++   }
 +  }
++  for(const variant of [q.listening,q.order,q.dictation]){
++   const text=academyEnglish(variant?.text||variant?.speechText);if(text)correct.add(text);
++  }
++  const v=q.vocab||EXTRAS[q.id]?.vocab;if(v?.answer)terms.add(v.answer);
 + }
-+ const seen=new Set();
-+ for(const snap of Array.isArray(p.v3?.answerReviewHistory)?p.v3.answerReviewHistory:[]){
-+  const d=weeklySkillSnapshot(snap,id,today);
-+  // Deduplicate identical legacy snapshots; legitimate repeat reviews on different dates/times remain separate.
-+  if(!inWeek(d)||snap.weeklySkillV===1)continue;
-+  const key=JSON.stringify([snap.course,snap.id,snap.mode,snap.variant,snap.at]);if(seen.has(key))continue;seen.add(key);
-+  addKnown(d,snap.mode,1);
-+  if(snap.course!==course)continue;
-+  const r=totals[snap.mode];r.attempts++;r.correct+=snap.correct?1:0;r.legacy++;out.legacy++;
-+ }
-+ // The former per-day skill aggregate lacks course identifiers. Report unassigned
-+ // counts for the whole role separately, never fill them into either textbook.
-+ for(const [d,record] of Object.entries(p.v3?.days||{}))if(inWeek(d))for(const k of WEEK_SKILL_KEYS){
-+  const r=record?.skills?.[k];if(weeklySkillCount(r))out.unassigned+=Math.max(0,r.attempts-(known.get(d+'|'+k)||0));
-+ }
-+ out.focus=Object.keys(WEEK_SKILL_MODES).filter(k=>totals[k].attempts>=3&&totals[k].correct<totals[k].attempts)
-+ .sort((a,b)=>totals[a].correct/totals[a].attempts-totals[b].correct/totals[b].attempts||(totals[b].attempts-totals[b].correct)-(totals[a].attempts-totals[a].correct)||a.localeCompare(b)).slice(0,2);
-+ return out;
++ // Curated example sentences must be exact existing source sentences, not invented textbook text.
++ return entry.grammar.every(g=>correct.has(g.correct)&&(!g.incorrect||incorrect.has(g.incorrect))&&entry.sentences.some(s=>s.text===g.correct&&s.meaning))
++  &&entry.vocabulary.every(v=>terms.has(v.term)&&(!v.example||correct.has(v.example)))
++  &&entry.sentences.every(s=>correct.has(s.text)&&!!s.meaning);
 +}
-+function weeklySkillHtml(p,id,course,monday,today){
-+ const s=weeklySkillReport(p,id,course,monday,today),format=r=>r.attempts?r.correct+'/'+r.attempts:'尚無紀錄';
-+ return '<section class="weekly-skill-panel" data-course="'+esc(course)+'" data-week="'+esc(monday)+'"><h5>六項選修能力（答對／作答）</h5><div class="weekly-skill-grid">'+
-+ Object.entries(WEEK_SKILL_MODES).map(([k,label])=>{const r=s.totals[k],focus=s.focus.includes(k);return '<div class="weekly-skill-cell'+(focus?' skill-focus':'')+'" data-mode="'+k+'"><small>'+label+'</small><strong>'+format(r)+'</strong>'+(r.attempts?'<small>錯 '+(r.attempts-r.correct)+' 題'+(focus?' · 可優先複習':r.attempts<3?' · 樣本較少':'')+'</small>':'')+'</div>'}).join('')+
-+ '</div><p class="weekly-skill-note">'+(s.focus.length?'可優先複習：'+s.focus.map(k=>WEEK_SKILL_MODES[k]).join('、')+'。每項至少三筆已記錄作答才建議弱項。':'目前尚無足夠的錯題紀錄可判定優先複習能力（每項至少三筆作答）。')+'</p>'+
-+ '<p class="weekly-skill-note">其他正式複習：'+Object.entries(WEEK_EXTRA_MODES).map(([k,label])=>label+' '+format(s.totals[k])).join(' · ')+'；與每日首答、間隔複習及週末活動分開。</p>'+
-+ (s.legacy||s.unassigned?'<p class="weekly-skill-note">歷史資料：本教材 '+s.legacy+' 筆由舊解析補計；此角色本週 '+s.unassigned+' 筆舊合計無法分教材，不列入各教材正確率。</p>':'')+
-+ '<p class="weekly-skill-note">只統計已保存的作答；舊解析最多保留80筆，缺少紀錄不等於未學習。純練習不列入，選修不必全做。</p></section>';
-+}
- function memoryPanel(p,id){
-  const today=TAIPEI_TODAY(),monday=weekKey(today);
-  return '<section class="v3-panel memory-panel"><h3>個人間隔複習與週報</h3><p class="muted">首答與間隔複習分開統計，以台灣作答日期為準；沒有作答不算錯，缺席可延後。間隔複習不獲得戰鬥獎勵。</p>'+
-@@ -902,7 +988,7 @@
-   [monday,academyDateShift(monday,-7)].map((week,i)=>{
-    const s=memoryWeekly(fullBank,p,id,course,week,today);
-    return '<details class="academy-detail" '+(i===0?'open':'')+'><summary>'+ (i===0?'本週（截至今日）':'上週')+' '+esc(week)+' ～ '+esc(academyDateShift(week,6))+'</summary><p>每日首答：'+(s.first?s.right+'/'+s.first:'尚無紀錄')+' · 間隔複習：'+(s.review?s.reviewRight+'/'+s.review:'尚無紀錄')+'</p>'+
--   (s.weak.length?'<p>首答文法弱項：'+s.weak.map(g=>esc(g.name)+'（錯 '+g.wrong+'/'+g.total+'）').join('、')+'</p>':'<p class="muted">沒有已記錄的文法錯題。</p>')+(s.legacy?'<small>其中 '+s.legacy+' 筆舊首答未保存作答時間，以教材日期列入。</small>':'')+'</details>';
-+   (s.weak.length?'<p>首答文法弱項：'+s.weak.map(g=>esc(g.name)+'（錯 '+g.wrong+'/'+g.total+'）').join('、')+'</p>':'<p class="muted">沒有已記錄的文法錯題。</p>')+(s.legacy?'<small>其中 '+s.legacy+' 筆舊首答未保存作答時間，以教材日期列入。</small>':'')+weeklySkillHtml(p,id,course,week,today)+'</details>';
-   }).join('')+'</div>';
-  }).join('')+'</section>';
- }
-@@ -1099,6 +1185,7 @@
-   const record=p.dailyProgress?.[snap.day]?.answers?.[snap.id];if(record)record.review=snap;
-  }else{
-   const a=adventure(p),rows=Array.isArray(a.answerReviewHistory)?a.answerReviewHistory:[];
-+  recordWeeklySkill(p,currentUser?.id,snap);
-   a.answerReviewHistory=[...rows,snap].slice(-80);
+ function academyReleasedWeeks(data,date=TAIPEI_TODAY()){
+  const w=academyWeek(date);if(!w.open)return {};
+  const root=data?.weeks;if(!root||typeof root!=='object'||Array.isArray(root)||!Object.hasOwn(root,w.monday))return {};
+@@ -2014,7 +2040,14 @@
+   const sentences=academyList(e.sentences,s=>{
+    const text=academyEnglish(s?.text),meaning=academyText(s?.meaning,220);return text?{text,meaning}:null;
+   });
+-  if(grammar.length||vocabulary.length||sentences.length)entries.push({sourceDate:e.sourceDate,sourceIds:[...e.sourceIds],grammar,vocabulary,sentences});
++  if(grammar.length||vocabulary.length||sentences.length){
++   const entry={sourceDate:e.sourceDate,sourceIds:[...e.sourceIds],grammar,vocabulary,sentences};
++   if(e.curated===true){
++    if(!academyCuratedValid(entry,day))continue;
++    entry.curated=true;
++   }
++   entries.push(entry);
++  }
   }
+  const challenge=wcReleasedChallenge(data,w,date),boss=wbReleasedBoss(data,w,date);
+  return entries.length||challenge||boss?{[w.monday]:{summary:entries,...(challenge?{challenge}:{}),...(boss?{boss}:{})}}:{};
+@@ -2028,7 +2061,7 @@
+   const key=week.monday+'|'+day+'|'+speech.length;speech.push({key,text,day});return key;
+  };
+  const days=academySourceDays(data,week,date).map(d=>{
+-  const records=profile?.dailyProgress?.[d.id]?.answers||{},extra=enrich.filter(e=>e.sourceDate===d.id),legends=[],vocab=[],sentences=[];
++  const records=profile?.dailyProgress?.[d.id]?.answers||{},extra=enrich.filter(e=>e.sourceDate===d.id),legends=[],vocab=[],sentences=[],focus=[];
+   const addSentence=(text,meaning,sourceIds)=>{
+    if(!text||sentences.some(s=>s.text===text))return;
+    sentences.push({text,meaning,sourceIds,key:addSpeech(text,d.id)});
+@@ -2054,11 +2087,18 @@
+    }
+   }
+   for(const e of extra){
++   if(e.curated){
++    const speechRows=e.sentences.map(s=>({...s,key:addSpeech(s.text,d.id)}));
++    focus.push({...e,sentences:speechRows});
++    // A checked exact translation may enrich the full detail, without creating another duplicate sentence.
++    for(const s of speechRows){const existing=sentences.find(x=>x.text===s.text);if(existing)existing.meaning=s.meaning;else addSentence(s.text,s.meaning,e.sourceIds)}
++    continue;
++   }
+    for(const g of e.grammar){legends.push({...g,sourceIds:e.sourceIds,derived:false});addSentence(g.correct,'補充句型',e.sourceIds);}
+    for(const v of e.vocabulary){if(!vocab.some(x=>x.term===v.term&&x.meaning===v.meaning))vocab.push({...v,sourceIds:e.sourceIds});addSentence(v.example,'詞彙例句',e.sourceIds);}
+    for(const s of e.sentences)addSentence(s.text,s.meaning,e.sourceIds);
+   }
+-  return {...d,legends,vocab,sentences,answered:d.questions.filter(q=>Object.hasOwn(records,q.id)&&!!records[q.id]).length};
++  return {...d,legends,vocab,sentences,focus,answered:d.questions.filter(q=>Object.hasOwn(records,q.id)&&!!records[q.id]).length};
+  });
+  return {...week,days,wrong,speech,available:days.filter(d=>d.questions.length).length,questionCount:days.reduce((n,d)=>n+d.questions.length,0),answered:days.reduce((n,d)=>n+d.answered,0)};
  }
+@@ -2066,6 +2106,17 @@
+  if(!key)return '';return '<div class="row academy-voice">'+btn('▶ 朗讀','academy_speak','normal|'+key,false,'secondary')+btn('慢速','academy_speak','slow|'+key,false,'secondary')+'</div>';
+ }
+ function academySourceLabel(ids){return '<small class="muted academy-source">來源題號：'+esc(ids.join('、'))+'</small>'}
++// v3.15: a short, curated review from exact verified daily questions; full detail and personal errors stay accessible.
++function academyFocusHtml(m){
++ const days=m.days.filter(d=>d.focus?.length);
++ if(!days.length)return '';
++ return '<section class="academy-section" id="academyHighlights"><h3>本週精選重點</h3><p>依當週已核對題庫整理；先看每天精選文法與中文詞句，再按需要展開完整教材。不是新增課文或額外功課。</p>'+days.map((d,i)=>{
++  const grammar=d.focus.flatMap(e=>e.grammar.map(g=>({...g,sourceIds:e.sourceIds,sentence:e.sentences.find(s=>s.text===g.correct)})));
++  const vocab=d.focus.flatMap(e=>e.vocabulary.map(v=>({...v,sourceIds:e.sourceIds})));
++  const other=d.focus.flatMap(e=>e.sentences.filter(s=>!e.grammar.some(g=>g.correct===s.text)).map(s=>({...s,sourceIds:e.sourceIds})));
++  return '<details class="academy-detail academy-focus" data-source-date="'+esc(d.id)+'" '+(i===0?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">精選 '+grammar.length+' 重點</span></summary><div class="academy-body">'+grammar.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p><p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>'+(g.sentence?'<p>'+esc(g.sentence.meaning)+'</p>'+academySpeechButtons(g.sentence.key):'')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ 常見錯誤</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+(vocab.length?'<h3>重點詞彙</h3>'+vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+academySourceLabel(v.sourceIds)+'</article>').join(''):'')+other.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p>'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join('')+'</div></details>';
++ }).join('')+'</section>';
++}
+ function renderAcademy(){
+  if(!currentUser)return;
+  const p=getP(),m=academyModel(bank,p),el=$('academyContent');$('academyCourse').textContent=courseTitle();
+@@ -2076,8 +2127,8 @@
+  const coverage='<div class="academy-days">'+m.days.map((d,i)=>'<div class="'+(d.questions.length>=10?'academy-full':'')+'"><strong>週'+labels[i]+'</strong><span>'+esc(d.id.slice(5))+'</span><small>'+(!d.questions.length?'未收錄':d.questions.length+'/10 題')+'</small></div>').join('')+'</div>';
+  const audio='<div class="academy-note"><strong>免費英語朗讀</strong><p>正常／慢速支援裝置語音與教材音檔；皆不可用時仍可閱讀句子與解析。</p><p id="academySpeechStatus" class="muted" aria-live="polite">'+'按句子旁的朗讀鍵，不會啟動錄音。'+'</p></div>';
+  const personal='<section class="academy-section"><h3>我的錯題 · '+esc(p.name)+'</h3>'+(m.wrong.length?m.wrong.map(q=>'<details class="academy-detail"><summary>'+esc(q.title)+' <span class="badge">'+(q.mastered?'已掌握':'待複習')+'</span></summary><div class="academy-body"><small>'+esc(q.day)+' · '+esc(q.id)+(q.firstWrong?' · 首答錯誤':' · 錯題池')+'</small><p class="academy-en" lang="en" translate="no">'+esc(q.prompt)+'</p><p>正確答案：<strong>'+esc(q.answer)+'</strong></p><p>'+esc(q.explanation)+'</p>'+(!q.correct?'':'<p class="academy-en" lang="en" translate="no">'+esc(q.correct)+'</p>'+academySpeechButtons(q.key))+'</div></details>').join(''):'<p class="muted">本週現有教材沒有你的錯題紀錄。未作答的題目不列入錯題，也不要求補課。</p>')+'</section>';
+- const lesson='<section class="academy-section"><h3>每日教材重點</h3>'+(m.available?m.days.filter(d=>d.questions.length).map((d,i)=>'<details class="academy-detail academy-lesson" '+(i===0?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">'+d.questions.length+'/10 題</span></summary><div class="academy-body"><h3>文法、句型與正反對照</h3>'+d.legends.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p>'+(g.correct?'<p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>':'<p>'+esc(g.prompt||'')+' → '+esc(g.answer||'')+'</p>')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ '+(g.derived?'此題干擾':'常見錯誤')+'</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+'<h3>重點單字與片語</h3>'+(d.vocab.length?d.vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+(v.example?'<p class="academy-en" lang="en" translate="no">'+esc(v.example)+'</p>':'')+academySourceLabel(v.sourceIds)+'</article>').join(''):'<p class="muted">尚無已核對的單字／片語附註；不額外編造教材。</p>')+'<h3>朗讀與跟讀句子</h3>'+(d.sentences.length?d.sentences.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p class="muted">'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join(''):'<p class="muted">尚無適合朗讀的完整英文句子。</p>')+'</div></details>').join(''):'<p class="muted">本週尚無已核對的平日教材。收到照片並完成正式題庫後，書院會自動顯示；不會以示範題冒充本週課文。</p>')+'</section>';
+- el.innerHTML=heading+coverage+(m.questionCount<50?'<p class="academy-note">只複習已收錄的內容。缺少的日期與不足十題的日期不會補造題目，也沒有補課處罰。</p>':'')+renderWeekendChallenge(p)+'<div id="academyReview">'+personal+audio+lesson+'<p><a href="#weekendChallenge">回到週末綜合修行</a></p></div>';
++ const lesson='<section class="academy-section"><h3>'+ (m.days.some(d=>d.focus?.length)?'完整每日教材（按需展開）':'每日教材重點')+'</h3>'+(m.available?m.days.filter(d=>d.questions.length).map((d,i)=>'<details class="academy-detail academy-lesson" '+(i===0&&!m.days.some(d=>d.focus?.length)?'open':'')+'><summary>'+esc(d.id)+' · '+esc(d.title)+' <span class="badge">'+d.questions.length+'/10 題</span></summary><div class="academy-body"><h3>文法、句型與正反對照</h3>'+d.legends.map(g=>'<article class="academy-item"><strong>'+esc(g.title)+'</strong><p>'+esc(g.explanation)+'</p>'+(g.correct?'<p class="academy-example"><b>✓ 正確</b> <span lang="en" translate="no">'+esc(g.correct)+'</span></p>':'<p>'+esc(g.prompt||'')+' → '+esc(g.answer||'')+'</p>')+(g.incorrect?'<p class="academy-example academy-wrong"><b>✗ '+(g.derived?'此題干擾':'常見錯誤')+'</b> <span lang="en" translate="no">'+esc(g.incorrect)+'</span></p>':'')+academySourceLabel(g.sourceIds)+'</article>').join('')+'<h3>重點單字與片語</h3>'+(d.vocab.length?d.vocab.map(v=>'<article class="academy-item"><strong lang="en" translate="no">'+esc(v.term)+'</strong><p>'+esc(v.meaning)+'</p>'+(v.example?'<p class="academy-en" lang="en" translate="no">'+esc(v.example)+'</p>':'')+academySourceLabel(v.sourceIds)+'</article>').join(''):'<p class="muted">尚無已核對的單字／片語附註；不額外編造教材。</p>')+'<h3>朗讀與跟讀句子</h3>'+(d.sentences.length?d.sentences.map(s=>'<article class="academy-item"><p class="academy-en" lang="en" translate="no">'+esc(s.text)+'</p><p class="muted">'+esc(s.meaning)+'</p>'+academySpeechButtons(s.key)+academySourceLabel(s.sourceIds)+'</article>').join(''):'<p class="muted">尚無適合朗讀的完整英文句子。</p>')+'</div></details>').join(''):'<p class="muted">本週尚無已核對的平日教材。收到照片並完成正式題庫後，書院會自動顯示；不會以示範題冒充本週課文。</p>')+'</section>';
++ el.innerHTML=heading+coverage+(m.questionCount<50?'<p class="academy-note">只複習已收錄的內容。缺少的日期與不足十題的日期不會補造題目，也沒有補課處罰。</p>':'')+renderWeekendChallenge(p)+'<div id="academyReview">'+personal+audio+academyFocusHtml(m)+lesson+'<p><a href="#weekendChallenge">回到週末綜合修行</a></p></div>';
+ }
+ function academySpeak(key){
+  if(!currentUser||activeTab!=='academy')return;
+--- a/questions.json
++++ b/questions.json
+@@ -4206,6 +4206,1306 @@
+             }
+           ]
+         }
++      ],
++      "weeks": {
++        "2026-12-28": {
++          "summary": [
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q01",
++                "studio-20261228-q02",
++                "studio-20261228-q03"
++              ],
++              "grammar": [
++                {
++                  "title": "否定副詞置首的倒裝",
++                  "explanation": "No sooner had + 主詞 + 過去分詞 + than；Hardly/Scarcely had + 主詞 + 過去分詞 + when，表示前一件事才發生，後一件事緊接著發生。",
++                  "correct": "No sooner had the team completed the simulation than a warning light appeared.",
++                  "incorrect": "No sooner did the team completed the simulation than a warning light appeared."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "No sooner had the team completed the simulation than a warning light appeared.",
++                  "meaning": "團隊一完成模擬，警示燈就亮了。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q04",
++                "studio-20261228-q05",
++                "studio-20261228-q06"
++              ],
++              "grammar": [
++                {
++                  "title": "關係代名詞與間接問句",
++                  "explanation": "whose 表所屬，後接名詞；who 可作關係子句的主詞；間接 how 問句用主詞＋動詞直述語序。",
++                  "correct": "NASA sought volunteers whose inner ears worked differently.",
++                  "incorrect": "NASA sought volunteers whom inner ears worked differently."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "NASA sought volunteers whose inner ears worked differently.",
++                  "meaning": "NASA 尋找內耳運作方式不同的志願者。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q07",
++                "studio-20261228-q08"
++              ],
++              "grammar": [
++                {
++                  "title": "prevent from／immune to",
++                  "explanation": "prevent + 受詞 + from V-ing 表阻止；be immune to + 名詞表對某事具有免疫力或不受影響。",
++                  "correct": "Motion sickness prevented many participants from providing useful data.",
++                  "incorrect": "Motion sickness prevented many participants from provide useful data."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "Motion sickness prevented many participants from providing useful data.",
++                  "meaning": "暈動症使許多參與者無法提供有用的資料。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q09",
++                "studio-20261228-q10"
++              ],
++              "grammar": [
++                {
++                  "title": "不定詞表目的、分詞表結果",
++                  "explanation": "to + 原形動詞可說明目的；逗號後 V-ing 可補充前句造成的結果。",
++                  "correct": "The agency visited the college to recruit new volunteers for its research.",
++                  "incorrect": "The agency visited the college to recruiting new volunteers for its research."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The agency visited the college to recruit new volunteers for its research.",
++                  "meaning": "該機構到這所大學是為了替研究招募新志願者。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q04"
++              ],
++              "vocabulary": [
++                {
++                  "term": "simulate",
++                  "meaning": "模擬"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q08"
++              ],
++              "vocabulary": [
++                {
++                  "term": "contradiction",
++                  "meaning": "矛盾、牴觸"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-28",
++              "sourceIds": [
++                "studio-20261228-q09"
++              ],
++              "vocabulary": [
++                {
++                  "term": "recruit",
++                  "meaning": "招募"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q01",
++                "studio-20261229-q02",
++                "studio-20261229-q03"
++              ],
++              "grammar": [
++                {
++                  "title": "程度強調的倒裝",
++                  "explanation": "So + 形容詞／副詞置首，接倒裝與 that 結果子句；Such + be + 名詞主詞 + that，be 隨主詞與時間而變。",
++                  "correct": "So intense were the forces that the researchers ended the trial early.",
++                  "incorrect": "So intense was the forces that the researchers ended the trial early."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "So intense were the forces that the researchers ended the trial early.",
++                  "meaning": "力量如此強烈，以致研究人員提前結束試驗。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q04",
++                "studio-20261229-q05",
++                "studio-20261229-q06"
++              ],
++              "grammar": [
++                {
++                  "title": "to 不一定是不定詞",
++                  "explanation": "consent to do 表同意做；include 接動名詞；adapt to 的 to 是介系詞，後接名詞或動名詞。",
++                  "correct": "The volunteers consented to participate in the study.",
++                  "incorrect": "The volunteers consented to participated in the study."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The volunteers consented to participate in the study.",
++                  "meaning": "志願者同意參與這項研究。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q07",
++                "studio-20261229-q08"
++              ],
++              "grammar": [
++                {
++                  "title": "非限定關係子句與讓步",
++                  "explanation": "逗號後 which 提供補充說明，不用 that；in spite of 後接名詞或動名詞，而 although 接子句。",
++                  "correct": "The results clarified the role of the inner ear, which helped researchers understand motion sickness.",
++                  "incorrect": "The results clarified the role of the inner ear, that helped researchers understand motion sickness."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The results clarified the role of the inner ear, which helped researchers understand motion sickness.",
++                  "meaning": "研究結果釐清了內耳的作用，這有助於研究人員理解暈動症。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q09",
++                "studio-20261229-q10"
++              ],
++              "grammar": [
++                {
++                  "title": "對照原因與鋪路",
++                  "explanation": "not ... but ... 對照兩個平行成分；pave the way for 後接促成的事情。",
++                  "correct": "The volunteers were chosen not because of their fame but because of their unusual ability.",
++                  "incorrect": "The volunteers were chosen not because of their fame nor because of their unusual ability."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The volunteers were chosen not because of their fame but because of their unusual ability.",
++                  "meaning": "志願者被選中不是因為名氣，而是因為他們不同尋常的能力。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q04"
++              ],
++              "vocabulary": [
++                {
++                  "term": "consent",
++                  "meaning": "同意、允許"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q06"
++              ],
++              "vocabulary": [
++                {
++                  "term": "spacecraft",
++                  "meaning": "太空船"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-29",
++              "sourceIds": [
++                "studio-20261229-q10"
++              ],
++              "vocabulary": [
++                {
++                  "term": "indispensable",
++                  "meaning": "不可或缺的"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q01",
++                "studio-20261230-q02",
++                "studio-20261230-q03"
++              ],
++              "grammar": [
++                {
++                  "title": "假設與比較方式",
++                  "explanation": "What if + 過去式可提出假設；unlike 後接名詞作對比；instead of 後接名詞或 V-ing。",
++                  "correct": "What if your favorite comic were available on your phone? Imagine how convenient that would be.",
++                  "incorrect": "What if your favorite comic being available on your phone? Imagine how convenient that would be."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "What if your favorite comic were available on your phone? Imagine how convenient that would be.",
++                  "meaning": "如果你最喜歡的漫畫可以在手機上閱讀呢？想像一下有多方便。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q05",
++                "studio-20261230-q04"
++              ],
++              "grammar": [
++                {
++                  "title": "介系詞 to、使役補語",
++                  "explanation": "look forward to 的 to 是介系詞，後接 V-ing；make + 受詞 + 形容詞描述造成的狀態。",
++                  "correct": "Readers look forward to reading the next chapter every week.",
++                  "incorrect": "Readers look forward to to read the next chapter every week."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "Readers look forward to reading the next chapter every week.",
++                  "meaning": "讀者每週都期待閱讀下一章。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q06",
++                "studio-20261230-q07",
++                "studio-20261230-q09"
++              ],
++              "grammar": [
++                {
++                  "title": "have + 受詞 + p.p.、被動",
++                  "explanation": "have + 受詞 + 過去分詞可表示請人完成某事，也可表示遭遇某事；be + 過去分詞是被動語態。",
++                  "correct": "The artist had her comic adapted into a television series by a production company.",
++                  "incorrect": "The artist had her comic adapting into a television series by a production company."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The artist had her comic adapted into a television series by a production company.",
++                  "meaning": "那位藝術家請一家製作公司把她的漫畫改編成電視劇。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q10",
++                "studio-20261230-q08"
++              ],
++              "grammar": [
++                {
++                  "title": "方法與對照",
++                  "explanation": "by + V-ing 說明手段；some ... others ... 比較同一群體中不同的成員，不需要再加名詞。",
++                  "correct": "The platform reaches new audiences by combining technology with storytelling.",
++                  "incorrect": "The platform reaches new audiences by to combine technology with storytelling."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The platform reaches new audiences by combining technology with storytelling.",
++                  "meaning": "這個平台結合科技和敘事來接觸新的受眾。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q02"
++              ],
++              "vocabulary": [
++                {
++                  "term": "formula",
++                  "meaning": "慣用模式、公式"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q06"
++              ],
++              "vocabulary": [
++                {
++                  "term": "adapt",
++                  "meaning": "改編；調整以適應"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-30",
++              "sourceIds": [
++                "studio-20261230-q08"
++              ],
++              "vocabulary": [
++                {
++                  "term": "genre",
++                  "meaning": "類型、體裁"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q01",
++                "studio-20261231-q02",
++                "studio-20261231-q03"
++              ],
++              "grammar": [
++                {
++                  "title": "數量詞＋of whom／which",
++                  "explanation": "非限定關係子句的 many/some/none of 後指人用 whom，指物用 which，不用 that。",
++                  "correct": "The square was filled with travelers, many of whom had come from abroad.",
++                  "incorrect": "The square was filled with travelers, many of who had come from abroad."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The square was filled with travelers, many of whom had come from abroad.",
++                  "meaning": "廣場上擠滿旅客，其中許多人來自國外。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q04",
++                "studio-20261231-q05",
++                "studio-20261231-q10"
++              ],
++              "grammar": [
++                {
++                  "title": "count down／ring in",
++                  "explanation": "count down to + 時點是倒數至某時刻；count down + 受詞可表倒數剩餘數量；ring in 是迎接新年。",
++                  "correct": "People gathered in the square to count down to midnight."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "People gathered in the square to count down to midnight.",
++                  "meaning": "人們聚集在廣場上，倒數迎接午夜。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q07",
++                "studio-20261231-q06"
++              ],
++              "grammar": [
++                {
++                  "title": "平行結構與手段",
++                  "explanation": "not only...but also... 連接平行成分；by + V-ing 表達採用的方法。",
++                  "correct": "The celebration not only entertained the crowds but also symbolized a new beginning.",
++                  "incorrect": "The celebration not only entertained the crowds or also symbolized a new beginning."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The celebration not only entertained the crowds but also symbolized a new beginning.",
++                  "meaning": "這場慶典不僅娛樂群眾，也象徵新的開始。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q09",
++                "studio-20261231-q08"
++              ],
++              "grammar": [
++                {
++                  "title": "回顧與時間推移",
++                  "explanation": "reflect on 是反思、回顧；As + 子句可表示事件隨時間同步發展。",
++                  "correct": "The end of the year is a good time to reflect on what we have learned.",
++                  "incorrect": "The end of the year is a good time to reflect at what we have learned."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The end of the year is a good time to reflect on what we have learned.",
++                  "meaning": "年底是回顧我們學到了什麼的好時機。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q04"
++              ],
++              "vocabulary": [
++                {
++                  "term": "farewell",
++                  "meaning": "道別"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q08"
++              ],
++              "vocabulary": [
++                {
++                  "term": "unfold",
++                  "meaning": "逐漸發展、展開"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2026-12-31",
++              "sourceIds": [
++                "studio-20261231-q09"
++              ],
++              "vocabulary": [
++                {
++                  "term": "hardship",
++                  "meaning": "艱辛、困難"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q01",
++                "studio-20270101-q02",
++                "studio-20270101-q03",
++                "studio-20270101-q04"
++              ],
++              "grammar": [
++                {
++                  "title": "疑問詞＋to V",
++                  "explanation": "what/how/where/when + to V，或 which + 名詞 + to V 形成名詞性片語，表不知道或選擇該做的事。",
++                  "correct": "Past mistakes can teach us what to do differently next time.",
++                  "incorrect": "Past mistakes can teach us what doing differently next time."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "Past mistakes can teach us what to do differently next time.",
++                  "meaning": "過去的錯誤能教我們下次該採取什麼不同的做法。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q05",
++                "studio-20270101-q06"
++              ],
++              "grammar": [
++                {
++                  "title": "opportunity to／allow somebody to",
++                  "explanation": "opportunity to V 表做某事的機會；allow + 受詞 + to V 表允許某人做某事。",
++                  "correct": "The beginning of a new year offers an opportunity to reflect on our choices.",
++                  "incorrect": "The beginning of a new year offers an opportunity to reflecting on our choices."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The beginning of a new year offers an opportunity to reflect on our choices.",
++                  "meaning": "新年的開始提供我們反思自身選擇的機會。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q07",
++                "studio-20270101-q08",
++                "studio-20270101-q09"
++              ],
++              "grammar": [
++                {
++                  "title": "放下過去的片語",
++                  "explanation": "turn the page on 指翻過某段過去；dwell on 指反覆想著；let go of 指放下。",
++                  "correct": "It's time to turn the page on last year's mistakes.",
++                  "incorrect": "It's time to turn the page at last year's mistakes."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "It's time to turn the page on last year's mistakes.",
++                  "meaning": "是時候把去年的錯誤翻篇了。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q10"
++              ],
++              "grammar": [
++                {
++                  "title": "disappointed／disappointing",
++                  "explanation": "-ed 形容感到失望的人；-ing 形容造成失望的事物。",
++                  "correct": "The students felt disappointed when their project did not work as expected.",
++                  "incorrect": "The students felt disappointment when their project did not work as expected."
++                }
++              ],
++              "sentences": [
++                {
++                  "text": "The students felt disappointed when their project did not work as expected.",
++                  "meaning": "當計畫未如預期成功時，學生們感到失望。"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q05"
++              ],
++              "vocabulary": [
++                {
++                  "term": "opportunity",
++                  "meaning": "機會"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q08"
++              ],
++              "vocabulary": [
++                {
++                  "term": "erase",
++                  "meaning": "擦除、抹去"
++                }
++              ]
++            },
++            {
++              "curated": true,
++              "sourceDate": "2027-01-01",
++              "sourceIds": [
++                "studio-20270101-q10"
++              ],
++              "vocabulary": [
++                {
++                  "term": "disappointment",
++                  "meaning": "失望"
++                }
++              ]
++            }
++          ]
++        }
++      }
++    }
++  },
++  "weeks": {
++    "2026-12-28": {
++      "summary": [
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q01",
++            "20261228-q02",
++            "20261228-q03"
++          ],
++          "grammar": [
++            {
++              "title": "不定代名詞＋形容詞",
++              "explanation": "something、anything、nothing 後面才接描述事物的形容詞；否定句常用 anything。",
++              "correct": "I want to try something new this year.",
++              "incorrect": "I want to try new something this year."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "I want to try something new this year.",
++              "meaning": "我今年想嘗試一些新事物。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q04",
++            "20261228-q05"
++          ],
++          "grammar": [
++            {
++              "title": "part of 與動詞一致",
++              "explanation": "part of 後面是不可數或單數名詞時用單數動詞；後接複數名詞時通常用複數動詞。",
++              "correct": "Part of the money is for my trip.",
++              "incorrect": "Part of the money are for my trip."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "Part of the money is for my trip.",
++              "meaning": "這筆錢有一部分是旅行用的。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q06",
++            "20261228-q07"
++          ],
++          "grammar": [
++            {
++              "title": "plan to V／can V",
++              "explanation": "plan to 後接原形動詞，表示計畫做某事；can 後直接接原形動詞。",
++              "correct": "I plan to take an online class in May.",
++              "incorrect": "I plan taking an online class in May."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "I plan to take an online class in May.",
++              "meaning": "我計畫五月上一門線上課程。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q09",
++            "20261228-q08",
++            "20261228-q10"
++          ],
++          "grammar": [
++            {
++              "title": "時間與頻率",
++              "explanation": "月份前用 in；three times a week 指每週三次；spend time with 指和某人共度時光。",
++              "correct": "To get fit, I swim three times a week.",
++              "incorrect": "To get fit, I swim three time a week."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "To get fit, I swim three times a week.",
++              "meaning": "為了保持健康，我每週游泳三次。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q01"
++          ],
++          "vocabulary": [
++            {
++              "term": "healthy",
++              "meaning": "健康的"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q04"
++          ],
++          "vocabulary": [
++            {
++              "term": "budget",
++              "meaning": "預算；金錢使用計畫"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-28",
++          "sourceIds": [
++            "20261228-q06"
++          ],
++          "vocabulary": [
++            {
++              "term": "schedule",
++              "meaning": "時間表、行程表"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q01",
++            "20261229-q02",
++            "20261229-q03"
++          ],
++          "grammar": [
++            {
++              "title": "敘事中的過去式",
++              "explanation": "過去某時正在發生用 was/were + V-ing；已發生的動作用過去式，did not 後仍用原形。",
++              "correct": "One winter morning, a boy was walking through the forest when he saw some birds.",
++              "incorrect": "One winter morning, a boy were walking through the forest when he saw some birds."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "One winter morning, a boy was walking through the forest when he saw some birds.",
++              "meaning": "某個冬天的早晨，一個男孩正走過森林，這時他看見了一些鳥。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q04",
++            "20261229-q05"
++          ],
++          "grammar": [
++            {
++              "title": "must V／look＋形容詞",
++              "explanation": "must 後用原形動詞，表示推測或必須；look 表「看起來」時接形容詞。",
++              "correct": "Those birds have not eaten all day. They must be hungry.",
++              "incorrect": "Those birds have not eaten all day. They must to be hungry."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "Those birds have not eaten all day. They must be hungry.",
++              "meaning": "那些鳥一整天都沒有吃東西；牠們一定很餓。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q06",
++            "20261229-q07"
++          ],
++          "grammar": [
++            {
++              "title": "room 的兩種意思",
++              "explanation": "room 表空間時不可數，用 enough room；表房間時可數，例如 three rooms。",
++              "correct": "There is enough room for one more animal.",
++              "incorrect": "There are enough room for one more animal."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "There is enough room for one more animal.",
++              "meaning": "這裡有足夠空間再容納一隻動物。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q09",
++            "20261229-q08",
++            "20261229-q10"
++          ],
++          "grammar": [
++            {
++              "title": "禮貌請求與招呼",
++              "explanation": "May I + 原形動詞表示禮貌請求；let + 受詞 + 原形動詞；make yourself at home 是請自在一點的招呼。",
++              "correct": "Please let the frog come in.",
++              "incorrect": "Please let the frog to come in."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "Please let the frog come in.",
++              "meaning": "請讓青蛙進來。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q02"
++          ],
++          "vocabulary": [
++            {
++              "term": "mitten",
++              "meaning": "連指手套"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q05"
++          ],
++          "vocabulary": [
++            {
++              "term": "In a pocket.",
++              "meaning": "在口袋裡"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-29",
++          "sourceIds": [
++            "20261229-q10"
++          ],
++          "vocabulary": [
++            {
++              "term": "hop",
++              "meaning": "跳躍、蹦跳"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q01",
++            "20261230-q04"
++          ],
++          "grammar": [
++            {
++              "title": "ask to／want to",
++              "explanation": "ask 或 want 表示要求／想要自己做某事，後接 to + 原形動詞。",
++              "correct": "The fox asked to come inside the mitten.",
++              "incorrect": "The fox asked coming inside the mitten."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "The fox asked to come inside the mitten.",
++              "meaning": "狐狸請求進到手套裡。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q02",
++            "20261230-q03"
++          ],
++          "grammar": [
++            {
++              "title": "不可數名詞與 everyone",
++              "explanation": "much 修飾不可數名詞；everyone 雖指每個人，動詞仍用單數。",
++              "correct": "There isn't much room in the crowded mitten.",
++              "incorrect": "There isn't many room in the crowded mitten."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "There isn't much room in the crowded mitten.",
++              "meaning": "擁擠的手套裡沒有多少空間。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q07",
++            "20261230-q06",
++            "20261230-q05"
++          ],
++          "grammar": [
++            {
++              "title": "使役、動作與副詞",
++              "explanation": "make + 受詞 + 原形動詞表示使某人做某事；slowly 等副詞描述動作；重複動詞可強調持續。",
++              "correct": "The bird's feathers made the bear sneeze.",
++              "incorrect": "The bird's feathers made the bear to sneeze."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "The bird's feathers made the bear sneeze.",
++              "meaning": "鳥的羽毛讓熊打噴嚏。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q09",
++            "20261230-q08",
++            "20261230-q10"
++          ],
++          "grammar": [
++            {
++              "title": "過去式、片語與建議",
++              "explanation": "fly 的過去式為 flew；pick up 若受詞是代名詞，要放在 pick 與 up 之間；Let's + 原形動詞提出建議。",
++              "correct": "The boy saw his mitten and picked it up.",
++              "incorrect": "The boy saw his mitten and picked up it."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "The boy saw his mitten and picked it up.",
++              "meaning": "男孩看到他的手套，就把它撿起來。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q02"
++          ],
++          "vocabulary": [
++            {
++              "term": "crowded",
++              "meaning": "擁擠的"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q06"
++          ],
++          "vocabulary": [
++            {
++              "term": "squeeze in",
++              "meaning": "擠進去"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-30",
++          "sourceIds": [
++            "20261230-q07"
++          ],
++          "vocabulary": [
++            {
++              "term": "sneeze",
++              "meaning": "打噴嚏"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q02",
++            "20261231-q01",
++            "20261231-q03",
++            "20261231-q04"
++          ],
++          "grammar": [
++            {
++              "title": "時間飛逝的片語",
++              "explanation": "Time flies 表時間過得快；in the blink of an eye 是轉眼間；before you know it 是不知不覺間；from time to time 表偶爾。",
++              "correct": "The summer vacation seemed to end in the blink of an eye.",
++              "incorrect": "The summer vacation seemed to end in the blinking of an eye."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "The summer vacation seemed to end in the blink of an eye.",
++              "meaning": "暑假似乎在一眨眼間就結束了。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q05",
++            "20261231-q06"
++          ],
++          "grammar": [
++            {
++              "title": "make time for／to",
++              "explanation": "make time for 後接人或事；make time to 後接原形動詞，表示抽出時間做某事。",
++              "correct": "Even though Ken is busy, he will make time for his friend.",
++              "incorrect": "Even though Ken is busy, he will make time at his friend."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "Even though Ken is busy, he will make time for his friend.",
++              "meaning": "即使肯很忙，他也會抽時間陪朋友。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q07",
++            "20261231-q08"
++          ],
++          "grammar": [
++            {
++              "title": "時間位置的介系詞",
++              "explanation": "at the end of 表在某段時間的末尾；in the middle of 表在中間。",
++              "correct": "We'll say goodbye at the end of the week.",
++              "incorrect": "We'll say goodbye on the end of the week."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "We'll say goodbye at the end of the week.",
++              "meaning": "我們將在這週結束時道別。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q09",
++            "20261231-q10"
++          ],
++          "grammar": [
++            {
++              "title": "as ... as／may V",
++              "explanation": "as＋形容詞原級＋as 比較程度相同；may 後用原形動詞，表示可能。",
++              "correct": "I hope my new roommate is as kind as Milo.",
++              "incorrect": "I hope my new roommate is as kinder as Milo."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "I hope my new roommate is as kind as Milo.",
++              "meaning": "我希望我的新室友跟米洛一樣親切。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q01"
++          ],
++          "vocabulary": [
++            {
++              "term": "Time flies.",
++              "meaning": "時間飛逝"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q04"
++          ],
++          "vocabulary": [
++            {
++              "term": "from time to time",
++              "meaning": "偶爾"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2026-12-31",
++          "sourceIds": [
++            "20261231-q05"
++          ],
++          "vocabulary": [
++            {
++              "term": "roommate",
++              "meaning": "室友"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q02",
++            "20270101-q01",
++            "20270101-q03",
++            "20270101-q04"
++          ],
++          "grammar": [
++            {
++              "title": "認識朋友的片語",
++              "explanation": "know someone by sight 是認得某人的長相；strike up a conversation 指開啟交談，過去式 struck；hit it off with 是一見如故；see eye to eye on 表對某事意見一致。",
++              "correct": "Yesterday I struck up a conversation with the new student.",
++              "incorrect": "Yesterday I striking up a conversation with the new student."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "Yesterday I struck up a conversation with the new student.",
++              "meaning": "昨天我和新同學聊了起來。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q05",
++            "20270101-q06"
++          ],
++          "grammar": [
++            {
++              "title": "把名字和長相配對",
++              "explanation": "put a face to the name 是見到早已知道名字的人；put a name to the face 是終於知道認得長相的人的名字。",
++              "correct": "I've heard about Amy for years, and today I finally met her. I can put a face to the name."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "I've heard about Amy for years, and today I finally met her. I can put a face to the name.",
++              "meaning": "我聽說艾咪已經好幾年了，今天終於見到她。我可以把名字和長相配對了。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q09",
++            "20270101-q08",
++            "20270101-q07"
++          ],
++          "grammar": [
++            {
++              "title": "問句與間接問句",
++              "explanation": "What is ... like? 詢問特徵；How did ... know? 內的 did 後用 know；嵌入的子句用主詞＋動詞直述語序。",
++              "correct": "How did Ivy know he needed a room?",
++              "incorrect": "How did Ivy know did he need a room?"
++            }
++          ],
++          "sentences": [
++            {
++              "text": "How did Ivy know he needed a room?",
++              "meaning": "艾薇怎麼知道他需要一個房間？"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q10"
++          ],
++          "grammar": [
++            {
++              "title": "would like＋受詞＋to V",
++              "explanation": "would like somebody to do something 表希望某人做某事。",
++              "correct": "I'd like you to meet my new friend.",
++              "incorrect": "I'd like you meeting my new friend."
++            }
++          ],
++          "sentences": [
++            {
++              "text": "I'd like you to meet my new friend.",
++              "meaning": "我想讓你見見我的新朋友。"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q01"
++          ],
++          "vocabulary": [
++            {
++              "term": "know someone by sight",
++              "meaning": "只認得某人的長相"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q02"
++          ],
++          "vocabulary": [
++            {
++              "term": "strike up a conversation",
++              "meaning": "開始交談"
++            }
++          ]
++        },
++        {
++          "curated": true,
++          "sourceDate": "2027-01-01",
++          "sourceIds": [
++            "20270101-q04"
++          ],
++          "vocabulary": [
++            {
++              "term": "see eye to eye",
++              "meaning": "看法一致"
++            }
++          ]
++        }
+       ]
+     }
+   }

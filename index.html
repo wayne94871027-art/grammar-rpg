@@ -143,10 +143,19 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 @media(max-width:600px){.journey-banner{grid-template-columns:1fr}.journey-banner .v3-land{min-height:110px}.journey-grid{grid-template-columns:1fr}.stance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.journey-card{padding:10px}.stance-grid button{white-space:normal;font-size:.84rem}.journey-preview{padding:10px}}
 
 .spell-clue,.sentence-clue{margin:10px 0 14px;padding:12px 14px;border:1px solid #c2ae84;border-radius:10px;background:#fff7e4;color:#42351e;line-height:1.6;overflow-wrap:anywhere}.spell-clue strong,.sentence-clue strong{display:block;color:#7b4d18}.spell-clue small,.sentence-clue small{display:block;margin-top:4px;color:#665336}.mission-row button.lesson-complete{border-color:#5b9f78;background:#e1f3e5;color:#23563a;font-weight:700}
+
+.weekly-skill-panel{margin:12px 0 4px;padding-top:10px;border-top:1px solid #d9dfd2;min-width:0}
+.weekly-skill-panel h5{font-size:1rem;margin:0 0 6px;color:#285b4c}
+.weekly-skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+.weekly-skill-cell{background:#f0f3e9;border:1px solid #dbe5d8;border-radius:9px;min-width:0;padding:8px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+.weekly-skill-cell strong{font-size:1rem;color:#285b4c}.weekly-skill-cell small{color:#53665c}
+.weekly-skill-cell.skill-focus{background:#fff2de;border-color:#d8bb86}
+.weekly-skill-note{font-size:.82rem;line-height:1.5;color:#59685e;overflow-wrap:anywhere}
+@media(max-width:380px){.weekly-skill-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.13</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.14</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -892,6 +901,83 @@ function memoryWeekly(data,p,id,course,monday,date=TAIPEI_TODAY()){
  out.weak=[...grammar.values()].filter(g=>g.wrong).sort((a,b)=>b.wrong-a.wrong||b.wrong/b.total-a.wrong/a.total||a.name.localeCompare(b.name)).slice(0,5);
  return out;
 }
+// v3.14: course-scoped weekly optional skill and extra-review statistics.
+// Count only accepted answer snapshots inside the existing per-player transaction.
+// Recent pre-v3.14 snapshots provide a conservative lower bound; never infer a course
+// from old cross-course daily aggregates or count a snapshot already in the new totals.
+const WEEK_SKILL_MODES={vocab:'單字',listening:'聽力',reading:'閱讀',spell:'拼字',order:'句子重組',dictation:'聽寫'};
+const WEEK_EXTRA_MODES={review:'探索複習',revenge:'錯題修行',raid:'協力首領'};
+const WEEK_SKILL_KEYS=[...Object.keys(WEEK_SKILL_MODES),...Object.keys(WEEK_EXTRA_MODES)];
+const weeklySkillObject=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function weeklySkillCount(r){
+ return Number.isSafeInteger(r?.attempts)&&r.attempts>=0&&Number.isSafeInteger(r.correct)&&r.correct>=0&&r.correct<=r.attempts;
+}
+function weeklySkillSnapshot(snap,id,today){
+ if(snap?.v!==1||!WEEK_SKILL_KEYS.includes(snap.mode)||!allowedCourses(id).includes(snap.course)||typeof snap.correct!=='boolean'||typeof snap.id!=='string'||!snap.id||snap.id.length>120)return '';
+ if((snap.id.startsWith('studio-')?'studio':'lets_talk')!==snap.course)return '';
+ if(Object.hasOwn(WEEK_SKILL_MODES,snap.mode)?snap.variant!==snap.mode:!['base','twin'].includes(snap.variant))return '';
+ const day=memoryDate(snap.at);
+ return academyCalendarDate(day)&&academyCalendarDate(snap.day)&&snap.day<=day&&day<=today?day:'';
+}
+function recordWeeklySkill(p,id,snap,today=TAIPEI_TODAY()){
+ const day=weeklySkillSnapshot(snap,id,today);
+ if(!day||snap.weeklySkillV===1||!weeklySkillObject(p.v3))return false;
+ const a=p.v3;
+ if(a.weeklySkillDays==null)a.weeklySkillDays={};
+ if(!weeklySkillObject(a.weeklySkillDays))return false;
+ const days=a.weeklySkillDays;
+ if(days[day]==null)days[day]={};
+ if(!weeklySkillObject(days[day]))return false;
+ if(days[day][snap.course]==null)days[day][snap.course]={};
+ const course=days[day][snap.course];
+ if(!weeklySkillObject(course))return false;
+ const r=course[snap.mode]??{attempts:0,correct:0};
+ if(!weeklySkillCount(r)||r.attempts>=Number.MAX_SAFE_INTEGER)return false;
+ course[snap.mode]={attempts:r.attempts+1,correct:r.correct+(snap.correct?1:0)};
+ snap.weeklySkillV=1;return true;
+}
+function weeklySkillReport(p,id,course,monday,today=TAIPEI_TODAY()){
+ const totals=Object.fromEntries(WEEK_SKILL_KEYS.map(k=>[k,{attempts:0,correct:0,legacy:0}]));
+ const out={totals,focus:[],legacy:0,unassigned:0};
+ if(!allowedCourses(id).includes(course)||!academyCalendarDate(monday)||!academyCalendarDate(today)||weekKey(monday)!==monday||monday>today)return out;
+ const end=academyDateShift(monday,6),inWeek=d=>academyCalendarDate(d)&&d>=monday&&d<=end&&d<=today;
+ const known=new Map(),addKnown=(d,k,n)=>known.set(d+'|'+k,(known.get(d+'|'+k)||0)+n);
+ for(const [d,bucket] of Object.entries(p.v3?.weeklySkillDays||{})){
+  if(!inWeek(d))continue;
+  for(const c of allowedCourses(id))for(const k of WEEK_SKILL_KEYS){
+   const r=bucket?.[c]?.[k];if(!weeklySkillCount(r))continue;
+   addKnown(d,k,r.attempts);
+   if(c===course){totals[k].attempts+=r.attempts;totals[k].correct+=r.correct;}
+  }
+ }
+ const seen=new Set();
+ for(const snap of Array.isArray(p.v3?.answerReviewHistory)?p.v3.answerReviewHistory:[]){
+  const d=weeklySkillSnapshot(snap,id,today);
+  // Deduplicate identical legacy snapshots; legitimate repeat reviews on different dates/times remain separate.
+  if(!inWeek(d)||snap.weeklySkillV===1)continue;
+  const key=JSON.stringify([snap.course,snap.id,snap.mode,snap.variant,snap.at]);if(seen.has(key))continue;seen.add(key);
+  addKnown(d,snap.mode,1);
+  if(snap.course!==course)continue;
+  const r=totals[snap.mode];r.attempts++;r.correct+=snap.correct?1:0;r.legacy++;out.legacy++;
+ }
+ // The former per-day skill aggregate lacks course identifiers. Report unassigned
+ // counts for the whole role separately, never fill them into either textbook.
+ for(const [d,record] of Object.entries(p.v3?.days||{}))if(inWeek(d))for(const k of WEEK_SKILL_KEYS){
+  const r=record?.skills?.[k];if(weeklySkillCount(r))out.unassigned+=Math.max(0,r.attempts-(known.get(d+'|'+k)||0));
+ }
+ out.focus=Object.keys(WEEK_SKILL_MODES).filter(k=>totals[k].attempts>=3&&totals[k].correct<totals[k].attempts)
+ .sort((a,b)=>totals[a].correct/totals[a].attempts-totals[b].correct/totals[b].attempts||(totals[b].attempts-totals[b].correct)-(totals[a].attempts-totals[a].correct)||a.localeCompare(b)).slice(0,2);
+ return out;
+}
+function weeklySkillHtml(p,id,course,monday,today){
+ const s=weeklySkillReport(p,id,course,monday,today),format=r=>r.attempts?r.correct+'/'+r.attempts:'尚無紀錄';
+ return '<section class="weekly-skill-panel" data-course="'+esc(course)+'" data-week="'+esc(monday)+'"><h5>六項選修能力（答對／作答）</h5><div class="weekly-skill-grid">'+
+ Object.entries(WEEK_SKILL_MODES).map(([k,label])=>{const r=s.totals[k],focus=s.focus.includes(k);return '<div class="weekly-skill-cell'+(focus?' skill-focus':'')+'" data-mode="'+k+'"><small>'+label+'</small><strong>'+format(r)+'</strong>'+(r.attempts?'<small>錯 '+(r.attempts-r.correct)+' 題'+(focus?' · 可優先複習':r.attempts<3?' · 樣本較少':'')+'</small>':'')+'</div>'}).join('')+
+ '</div><p class="weekly-skill-note">'+(s.focus.length?'可優先複習：'+s.focus.map(k=>WEEK_SKILL_MODES[k]).join('、')+'。每項至少三筆已記錄作答才建議弱項。':'目前尚無足夠的錯題紀錄可判定優先複習能力（每項至少三筆作答）。')+'</p>'+
+ '<p class="weekly-skill-note">其他正式複習：'+Object.entries(WEEK_EXTRA_MODES).map(([k,label])=>label+' '+format(s.totals[k])).join(' · ')+'；與每日首答、間隔複習及週末活動分開。</p>'+
+ (s.legacy||s.unassigned?'<p class="weekly-skill-note">歷史資料：本教材 '+s.legacy+' 筆由舊解析補計；此角色本週 '+s.unassigned+' 筆舊合計無法分教材，不列入各教材正確率。</p>':'')+
+ '<p class="weekly-skill-note">只統計已保存的作答；舊解析最多保留80筆，缺少紀錄不等於未學習。純練習不列入，選修不必全做。</p></section>';
+}
 function memoryPanel(p,id){
  const today=TAIPEI_TODAY(),monday=weekKey(today);
  return '<section class="v3-panel memory-panel"><h3>個人間隔複習與週報</h3><p class="muted">首答與間隔複習分開統計，以台灣作答日期為準；沒有作答不算錯，缺席可延後。間隔複習不獲得戰鬥獎勵。</p>'+
@@ -902,7 +988,7 @@ function memoryPanel(p,id){
   [monday,academyDateShift(monday,-7)].map((week,i)=>{
    const s=memoryWeekly(fullBank,p,id,course,week,today);
    return '<details class="academy-detail" '+(i===0?'open':'')+'><summary>'+ (i===0?'本週（截至今日）':'上週')+' '+esc(week)+' ～ '+esc(academyDateShift(week,6))+'</summary><p>每日首答：'+(s.first?s.right+'/'+s.first:'尚無紀錄')+' · 間隔複習：'+(s.review?s.reviewRight+'/'+s.review:'尚無紀錄')+'</p>'+
-   (s.weak.length?'<p>首答文法弱項：'+s.weak.map(g=>esc(g.name)+'（錯 '+g.wrong+'/'+g.total+'）').join('、')+'</p>':'<p class="muted">沒有已記錄的文法錯題。</p>')+(s.legacy?'<small>其中 '+s.legacy+' 筆舊首答未保存作答時間，以教材日期列入。</small>':'')+'</details>';
+   (s.weak.length?'<p>首答文法弱項：'+s.weak.map(g=>esc(g.name)+'（錯 '+g.wrong+'/'+g.total+'）').join('、')+'</p>':'<p class="muted">沒有已記錄的文法錯題。</p>')+(s.legacy?'<small>其中 '+s.legacy+' 筆舊首答未保存作答時間，以教材日期列入。</small>':'')+weeklySkillHtml(p,id,course,week,today)+'</details>';
   }).join('')+'</div>';
  }).join('')+'</section>';
 }
@@ -1099,6 +1185,7 @@ function storeReview(p,snap){
   const record=p.dailyProgress?.[snap.day]?.answers?.[snap.id];if(record)record.review=snap;
  }else{
   const a=adventure(p),rows=Array.isArray(a.answerReviewHistory)?a.answerReviewHistory:[];
+  recordWeeklySkill(p,currentUser?.id,snap);
   a.answerReviewHistory=[...rows,snap].slice(-80);
  }
 }

@@ -35,11 +35,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "67aabf0cc009ff075751e974bf70a3c7d2f72017860a31598c07752a94c519d3  index.html" | sha256sum -c -
+          echo "6cf1e49e263e7272475c1ee8aa51d51f201ebb53a9775592493802f4e599cd66  index.html" | sha256sum -c -
+          echo "fb621e9519d74e184610312a6ec2c5be8d0c7df84d05c0b0abe369bb3a34def5  questions.json" | sha256sum -c -
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo '6cf1e49e263e7272475c1ee8aa51d51f201ebb53a9775592493802f4e599cd66  index.html' | sha256sum -c -
-          echo "fb621e9519d74e184610312a6ec2c5be8d0c7df84d05c0b0abe369bb3a34def5  questions.json" | sha256sum -c -
+          echo 'd686edca7b287482c624252b27ff970eb718f2c14547b30f4804910e655ba35c  index.html' | sha256sum -c -
+          echo "e6ac324cb520f0d3a96a376017840fc39d0d24407e7e8b5c2c95eb082ef8b996  questions.json" | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py
@@ -48,7 +49,8 @@ jobs:
           node tests/test_memory_model.cjs
           node tests/test_sentence_clues.cjs
           node tests/test_weekly_skills_model.cjs
-      - name: Full isolated desktop/mobile browser regression (9 suites)
+          node tests/test_academy_curated.cjs
+      - name: Full isolated desktop/mobile browser regression (10 suites)
         shell: bash
         run: |
           bash tests/run-browser.sh
