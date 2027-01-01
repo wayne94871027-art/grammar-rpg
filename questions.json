@@ -2141,6 +2141,4366 @@
           }
         }
       ]
+    },
+    {
+      "id": "2027-01-04",
+      "title": "01/04 壽司禮儀｜Ready for Sushi?",
+      "bossName": "竹筷小妖",
+      "questions": [
+        {
+          "id": "20270104-q01",
+          "subject": "English",
+          "grammar": "Do 問句與短答",
+          "prompt": "Do you eat sushi often? Yes, I ______.",
+          "options": [
+            "do",
+            "am",
+            "does",
+            "did"
+          ],
+          "answer": "do",
+          "explanation": "現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do.",
+          "review": {
+            "translation": "你常吃壽司嗎？是的，我常吃。",
+            "reasons": [
+              "正確：現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do.",
+              "不選 am：不是 be 動詞問句",
+              "不選 does：主詞 I 用 do",
+              "不選 did：問的是現在習慣"
+            ],
+            "examples": [
+              "Do you like tea? / Yes, I do.",
+              "Do you play tennis? / Yes, I do."
+            ],
+            "detail": "現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do."
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Do you like Japanese food? Yes, I ______.",
+            "options": [
+              "am",
+              "does",
+              "do",
+              "did"
+            ],
+            "answer": "do",
+            "explanation": "現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do.",
+            "review": {
+              "translation": "你喜歡日本料理嗎？是的，我喜歡。",
+              "reasons": [
+                "不選 am：不是 be 動詞問句",
+                "不選 does：主詞 I 用 do",
+                "正確：現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do.",
+                "不選 did：問的是現在習慣"
+              ],
+              "examples": [
+                "Do you like tea? / Yes, I do.",
+                "Do you play tennis? / Yes, I do."
+              ],
+              "detail": "現在簡單式用 Do + you + 原形動詞提問；肯定短答用 Yes, I do."
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "What do people often use to pick up sushi?",
+            "options": [
+              "gloves",
+              "a cup",
+              "chopsticks",
+              "a plate"
+            ],
+            "answer": "chopsticks",
+            "explanation": "chopsticks 是筷子，通常以複數表示一雙。",
+            "review": {
+              "translation": "人們常用什麼夾起壽司？",
+              "reasons": [
+                "不選 gloves：手套",
+                "不選 a cup：杯子",
+                "正確：chopsticks 是筷子，通常以複數表示一雙。",
+                "不選 a plate：盤子"
+              ],
+              "examples": [
+                "I need a pair of chopsticks.",
+                "She eats noodles with chopsticks."
+              ],
+              "detail": "chopsticks 是筷子，通常以複數表示一雙。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q02",
+          "subject": "English",
+          "grammar": "祈使句",
+          "prompt": "______ the sushi with chopsticks.",
+          "options": [
+            "Picks up",
+            "Pick up",
+            "Picking up",
+            "Picked up"
+          ],
+          "answer": "Pick up",
+          "explanation": "肯定祈使句用動詞原形開頭，直接給指示。",
+          "review": {
+            "translation": "用筷子夾起壽司。",
+            "reasons": [
+              "不選 Picks up：第三人稱單數形式不適合祈使句",
+              "正確：肯定祈使句用動詞原形開頭，直接給指示。",
+              "不選 Picking up：不是原形",
+              "不選 Picked up：過去式"
+            ],
+            "examples": [
+              "Open the box.",
+              "Wash your hands."
+            ],
+            "detail": "肯定祈使句用動詞原形開頭，直接給指示。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "______ the noodles with chopsticks.",
+            "options": [
+              "Picks up",
+              "Picking up",
+              "Picked up",
+              "Pick up"
+            ],
+            "answer": "Pick up",
+            "explanation": "肯定祈使句用動詞原形開頭，直接給指示。",
+            "review": {
+              "translation": "用筷子夾起麵條。",
+              "reasons": [
+                "不選 Picks up：第三人稱單數形式不適合祈使句",
+                "不選 Picking up：不是原形",
+                "不選 Picked up：過去式",
+                "正確：肯定祈使句用動詞原形開頭，直接給指示。"
+              ],
+              "examples": [
+                "Open the box.",
+                "Wash your hands."
+              ],
+              "detail": "肯定祈使句用動詞原形開頭，直接給指示。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "Emily is going out for sushi with her friends this evening. She asks Ken for advice because he knows a lot about sushi.",
+            "prompt": "Why does Emily talk to Ken?",
+            "options": [
+              "To learn how to eat sushi.",
+              "To buy a new phone.",
+              "To learn to drive.",
+              "To invite him to a movie."
+            ],
+            "answer": "To learn how to eat sushi.",
+            "explanation": "Emily 想了解吃壽司時的注意事項。",
+            "review": {
+              "translation": "Emily 今晚要和朋友出去吃壽司。她向 Ken 尋求建議，因為他知道很多壽司相關的事。",
+              "reasons": [
+                "正確：Emily 想了解吃壽司時的注意事項。",
+                "不選 To buy a new phone.：不是買手機",
+                "不選 To learn to drive.：不是學開車",
+                "不選 To invite him to a movie.：不是邀請看電影"
+              ],
+              "examples": [
+                "Open the box.",
+                "Wash your hands."
+              ],
+              "detail": "Emily 想了解吃壽司時的注意事項。"
+            }
+          },
+          "order": {
+            "text": "Put the plate on the table.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "肯定祈使句用動詞原形開頭，直接給指示。",
+            "review": {
+              "translation": "把盤子放在桌上。",
+              "reasons": [],
+              "examples": [
+                "Open the box.",
+                "Wash your hands."
+              ],
+              "detail": "肯定祈使句用動詞原形開頭，直接給指示。"
+            }
+          },
+          "dictation": {
+            "text": "Close the box after lunch.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "肯定祈使句用動詞原形開頭，直接給指示。",
+            "review": {
+              "translation": "午餐後關上盒子。",
+              "reasons": [],
+              "examples": [
+                "Open the box.",
+                "Wash your hands."
+              ],
+              "detail": "肯定祈使句用動詞原形開頭，直接給指示。"
+            }
+          },
+          "listening": {
+            "text": "Pick up the noodles with chopsticks.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "Picks up",
+              "Picking up",
+              "Picked up",
+              "Pick up"
+            ],
+            "answer": "Pick up",
+            "explanation": "肯定祈使句用動詞原形開頭，直接給指示。",
+            "review": {
+              "translation": "用筷子夾起麵條。",
+              "reasons": [
+                "不選 Picks up：第三人稱單數形式不適合祈使句",
+                "不選 Picking up：不是原形",
+                "不選 Picked up：過去式",
+                "正確：肯定祈使句用動詞原形開頭，直接給指示。"
+              ],
+              "examples": [
+                "Open the box.",
+                "Wash your hands."
+              ],
+              "detail": "肯定祈使句用動詞原形開頭，直接給指示。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q03",
+          "subject": "English",
+          "grammar": "否定祈使句",
+          "prompt": "Don't ______ wasabi into the soy sauce.",
+          "options": [
+            "mixes",
+            "mixed",
+            "mix",
+            "mixing"
+          ],
+          "answer": "mix",
+          "explanation": "Don't + 原形動詞表示不要做某事。",
+          "review": {
+            "translation": "不要把芥末混進醬油裡。",
+            "reasons": [
+              "不選 mixes：不能加 s",
+              "不選 mixed：不能用過去式",
+              "正確：Don't + 原形動詞表示不要做某事。",
+              "不選 mixing：不能加 ing"
+            ],
+            "examples": [
+              "Don't touch the glass.",
+              "Don't close the door."
+            ],
+            "detail": "Don't + 原形動詞表示不要做某事。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Don't ______ the two drinks together.",
+            "options": [
+              "mix",
+              "mixes",
+              "mixed",
+              "mixing"
+            ],
+            "answer": "mix",
+            "explanation": "Don't + 原形動詞表示不要做某事。",
+            "review": {
+              "translation": "不要把兩種飲料混在一起。",
+              "reasons": [
+                "正確：Don't + 原形動詞表示不要做某事。",
+                "不選 mixes：不能加 s",
+                "不選 mixed：不能用過去式",
+                "不選 mixing：不能加 ing"
+              ],
+              "examples": [
+                "Don't touch the glass.",
+                "Don't close the door."
+              ],
+              "detail": "Don't + 原形動詞表示不要做某事。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270104-q04",
+          "subject": "English",
+          "grammar": "with 表工具",
+          "prompt": "You can pick up sushi ______ your fingers.",
+          "options": [
+            "on",
+            "from",
+            "at",
+            "with"
+          ],
+          "answer": "with",
+          "explanation": "with + 工具或身體部位，說明用什麼做事。",
+          "review": {
+            "translation": "你可以用手指拿起壽司。",
+            "reasons": [
+              "不選 on：表示在上面",
+              "不選 from：表示來源",
+              "不選 at：表示地點或時間",
+              "正確：with + 工具或身體部位，說明用什麼做事。"
+            ],
+            "examples": [
+              "She writes with a pencil.",
+              "He eats with a spoon."
+            ],
+            "detail": "with + 工具或身體部位，說明用什麼做事。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I eat rice ______ a spoon.",
+            "options": [
+              "on",
+              "with",
+              "from",
+              "at"
+            ],
+            "answer": "with",
+            "explanation": "with + 工具或身體部位，說明用什麼做事。",
+            "review": {
+              "translation": "我用湯匙吃飯。",
+              "reasons": [
+                "不選 on：表示在上面",
+                "正確：with + 工具或身體部位，說明用什麼做事。",
+                "不選 from：表示來源",
+                "不選 at：表示地點或時間"
+              ],
+              "examples": [
+                "She writes with a pencil.",
+                "He eats with a spoon."
+              ],
+              "detail": "with + 工具或身體部位，說明用什麼做事。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means one of the parts of your hand?",
+            "options": [
+              "rock",
+              "finger",
+              "bowl",
+              "bite"
+            ],
+            "answer": "finger",
+            "explanation": "finger 指手指。",
+            "review": {
+              "translation": "哪個詞指手的一部分？",
+              "reasons": [
+                "不選 rock：岩石",
+                "正確：finger 指手指。",
+                "不選 bowl：碗",
+                "不選 bite：一口"
+              ],
+              "examples": [
+                "I hurt my finger.",
+                "She points with one finger."
+              ],
+              "detail": "finger 指手指。"
+            }
+          },
+          "order": {
+            "text": "She eats soup with a spoon.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "with + 工具或身體部位，說明用什麼做事。",
+            "review": {
+              "translation": "她用湯匙喝湯。",
+              "reasons": [],
+              "examples": [
+                "She writes with a pencil.",
+                "He eats with a spoon."
+              ],
+              "detail": "with + 工具或身體部位，說明用什麼做事。"
+            }
+          },
+          "dictation": {
+            "text": "He writes with a blue pen.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "with + 工具或身體部位，說明用什麼做事。",
+            "review": {
+              "translation": "他用藍色原子筆寫字。",
+              "reasons": [],
+              "examples": [
+                "She writes with a pencil.",
+                "He eats with a spoon."
+              ],
+              "detail": "with + 工具或身體部位，說明用什麼做事。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q05",
+          "subject": "English",
+          "grammar": "現在進行式表安排",
+          "prompt": "I'm ______ sushi with my friends tonight.",
+          "options": [
+            "eating",
+            "eat",
+            "eats",
+            "ate"
+          ],
+          "answer": "eating",
+          "explanation": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+          "review": {
+            "translation": "我今晚要和朋友吃壽司。",
+            "reasons": [
+              "正確：am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+              "不選 eat：am 後此用法接 V-ing",
+              "不選 eats：不是 I 的動詞形式",
+              "不選 ate：過去式"
+            ],
+            "examples": [
+              "I'm visiting Grandma tonight.",
+              "She is meeting her friend tomorrow."
+            ],
+            "detail": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I'm ______ noodles with my sister tonight.",
+            "options": [
+              "eat",
+              "eats",
+              "eating",
+              "ate"
+            ],
+            "answer": "eating",
+            "explanation": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+            "review": {
+              "translation": "我今晚要和妹妹吃麵。",
+              "reasons": [
+                "不選 eat：am 後此用法接 V-ing",
+                "不選 eats：不是 I 的動詞形式",
+                "正確：am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+                "不選 ate：過去式"
+              ],
+              "examples": [
+                "I'm visiting Grandma tonight.",
+                "She is meeting her friend tomorrow."
+              ],
+              "detail": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "I am meeting my friends tonight.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+            "review": {
+              "translation": "我今晚要和朋友見面。",
+              "reasons": [],
+              "examples": [
+                "I'm visiting Grandma tonight.",
+                "She is meeting her friend tomorrow."
+              ],
+              "detail": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。"
+            }
+          },
+          "dictation": {
+            "text": "We are cooking dinner together tonight.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+            "review": {
+              "translation": "我們今晚要一起做晚餐。",
+              "reasons": [],
+              "examples": [
+                "I'm visiting Grandma tonight.",
+                "She is meeting her friend tomorrow."
+              ],
+              "detail": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。"
+            }
+          },
+          "listening": {
+            "text": "I'm eating noodles with my sister tonight.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "eat",
+              "eats",
+              "eating",
+              "ate"
+            ],
+            "answer": "eating",
+            "explanation": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+            "review": {
+              "translation": "我今晚要和妹妹吃麵。",
+              "reasons": [
+                "不選 eat：am 後此用法接 V-ing",
+                "不選 eats：不是 I 的動詞形式",
+                "正確：am/is/are + V-ing 加上未來時間，可以表示已安排的活動。",
+                "不選 ate：過去式"
+              ],
+              "examples": [
+                "I'm visiting Grandma tonight.",
+                "She is meeting her friend tomorrow."
+              ],
+              "detail": "am/is/are + V-ing 加上未來時間，可以表示已安排的活動。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q06",
+          "subject": "English",
+          "grammar": "can + 原形動詞",
+          "prompt": "You can ______ your fingers.",
+          "options": [
+            "uses",
+            "use",
+            "using",
+            "used"
+          ],
+          "answer": "use",
+          "explanation": "can 後面直接接動詞原形，表示能力或許可。",
+          "review": {
+            "translation": "你可以用手指。",
+            "reasons": [
+              "不選 uses：can 後不加 s",
+              "正確：can 後面直接接動詞原形，表示能力或許可。",
+              "不選 using：不是原形",
+              "不選 used：過去式"
+            ],
+            "examples": [
+              "You can sit here.",
+              "I can cook rice."
+            ],
+            "detail": "can 後面直接接動詞原形，表示能力或許可。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We can ______ chopsticks at lunch.",
+            "options": [
+              "uses",
+              "using",
+              "used",
+              "use"
+            ],
+            "answer": "use",
+            "explanation": "can 後面直接接動詞原形，表示能力或許可。",
+            "review": {
+              "translation": "我們午餐時可以使用筷子。",
+              "reasons": [
+                "不選 uses：can 後不加 s",
+                "不選 using：不是原形",
+                "不選 used：過去式",
+                "正確：can 後面直接接動詞原形，表示能力或許可。"
+              ],
+              "examples": [
+                "You can sit here.",
+                "I can cook rice."
+              ],
+              "detail": "can 後面直接接動詞原形，表示能力或許可。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "The lesson says you may use chopsticks or your fingers to pick up sushi. It suggests touching the fish side to the soy sauce.",
+            "prompt": "Which advice matches the lesson?",
+            "options": [
+              "Dip the fish side in soy sauce.",
+              "Use a fork only.",
+              "Cut every piece.",
+              "Mix everything in the sauce."
+            ],
+            "answer": "Dip the fish side in soy sauce.",
+            "explanation": "課文提到讓魚肉那面沾醬油。",
+            "review": {
+              "translation": "課文表示可以用筷子或手指拿壽司，並建議魚肉那一面沾醬油。",
+              "reasons": [
+                "正確：課文提到讓魚肉那面沾醬油。",
+                "不選 Use a fork only.：不只限叉子",
+                "不選 Cut every piece.：課文不建議切",
+                "不選 Mix everything in the sauce.：不建議全混"
+              ],
+              "examples": [
+                "You can sit here.",
+                "I can cook rice."
+              ],
+              "detail": "課文提到讓魚肉那面沾醬油。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q07",
+          "subject": "English",
+          "grammar": "between + 複數名詞",
+          "prompt": "Eat the ginger ______ pieces of sushi, not together with them.",
+          "options": [
+            "under",
+            "during",
+            "between",
+            "behind"
+          ],
+          "answer": "between",
+          "explanation": "between 表在兩者或可分辨的事物之間。",
+          "review": {
+            "translation": "在吃完一塊、吃下一塊壽司之間吃薑片，不要一起吃。",
+            "reasons": [
+              "不選 under：在下面",
+              "不選 during：在某段時間內，不能表兩餐間隔",
+              "正確：between 表在兩者或可分辨的事物之間。",
+              "不選 behind：在後方"
+            ],
+            "examples": [
+              "The shop is between two schools.",
+              "I rest between classes."
+            ],
+            "detail": "between 表在兩者或可分辨的事物之間。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I have a snack ______ breakfast and lunch.",
+            "options": [
+              "between",
+              "under",
+              "during",
+              "behind"
+            ],
+            "answer": "between",
+            "explanation": "between 表在兩者或可分辨的事物之間。",
+            "review": {
+              "translation": "我在早餐和午餐之間吃點心。",
+              "reasons": [
+                "正確：between 表在兩者或可分辨的事物之間。",
+                "不選 under：在下面",
+                "不選 during：在某段時間內，不能表兩餐間隔",
+                "不選 behind：在後方"
+              ],
+              "examples": [
+                "The shop is between two schools.",
+                "I rest between classes."
+              ],
+              "detail": "between 表在兩者或可分辨的事物之間。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270104-q08",
+          "subject": "English",
+          "grammar": "in a single bite",
+          "prompt": "She ate the small cookie in a single ______.",
+          "options": [
+            "bites",
+            "biting",
+            "bit",
+            "bite"
+          ],
+          "answer": "bite",
+          "explanation": "bite 當可數名詞為一口食物；in a single bite 表示一口吃完。",
+          "review": {
+            "translation": "她一口吃掉那塊小餅乾。",
+            "reasons": [
+              "不選 bites：one/a single 後接單數",
+              "不選 biting：是動詞 ing",
+              "不選 bit：不是此處表示食物一口的名詞",
+              "正確：bite 當可數名詞為一口食物；in a single bite 表示一口吃完。"
+            ],
+            "examples": [
+              "He ate the grape in one bite.",
+              "May I have a bite?"
+            ],
+            "detail": "bite 當可數名詞為一口食物；in a single bite 表示一口吃完。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "He finished the tiny piece of sushi in one ______.",
+            "options": [
+              "bites",
+              "bite",
+              "biting",
+              "bit"
+            ],
+            "answer": "bite",
+            "explanation": "bite 當可數名詞為一口食物；in a single bite 表示一口吃完。",
+            "review": {
+              "translation": "他一口吃完那小塊壽司。",
+              "reasons": [
+                "不選 bites：one/a single 後接單數",
+                "正確：bite 當可數名詞為一口食物；in a single bite 表示一口吃完。",
+                "不選 biting：是動詞 ing",
+                "不選 bit：不是此處表示食物一口的名詞"
+              ],
+              "examples": [
+                "He ate the grape in one bite.",
+                "May I have a bite?"
+              ],
+              "detail": "bite 當可數名詞為一口食物；in a single bite 表示一口吃完。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which verb means to put things together and stir them?",
+            "options": [
+              "cut",
+              "mix",
+              "dip",
+              "carry"
+            ],
+            "answer": "mix",
+            "explanation": "mix 表示混合。",
+            "review": {
+              "translation": "哪個動詞表示把東西放在一起攪拌？",
+              "reasons": [
+                "不選 cut：切",
+                "正確：mix 表示混合。",
+                "不選 dip：沾",
+                "不選 carry：搬運"
+              ],
+              "examples": [
+                "Mix the eggs and milk.",
+                "He mixed the colors."
+              ],
+              "detail": "mix 表示混合。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q09",
+          "subject": "English",
+          "grammar": "dip ... into",
+          "prompt": "Dip the fish ______ the soy sauce.",
+          "options": [
+            "into",
+            "above",
+            "away",
+            "across"
+          ],
+          "answer": "into",
+          "explanation": "dip + 物品 + into + 液體，表示把物品沾入液體。",
+          "review": {
+            "translation": "把魚肉沾進醬油。",
+            "reasons": [
+              "正確：dip + 物品 + into + 液體，表示把物品沾入液體。",
+              "不選 above：在上方，沒有浸入",
+              "不選 away：遠離",
+              "不選 across：穿越"
+            ],
+            "examples": [
+              "Dip the bread into the soup.",
+              "She dipped her brush into the paint."
+            ],
+            "detail": "dip + 物品 + into + 液體，表示把物品沾入液體。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Dip the spoon ______ the soup.",
+            "options": [
+              "above",
+              "away",
+              "into",
+              "across"
+            ],
+            "answer": "into",
+            "explanation": "dip + 物品 + into + 液體，表示把物品沾入液體。",
+            "review": {
+              "translation": "把湯匙浸入湯中。",
+              "reasons": [
+                "不選 above：在上方，沒有浸入",
+                "不選 away：遠離",
+                "正確：dip + 物品 + into + 液體，表示把物品沾入液體。",
+                "不選 across：穿越"
+              ],
+              "examples": [
+                "Dip the bread into the soup.",
+                "She dipped her brush into the paint."
+              ],
+              "detail": "dip + 物品 + into + 液體，表示把物品沾入液體。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "Ken explains that pickled ginger is eaten after one piece of sushi and before the next. He says not to eat it together with the sushi.",
+            "prompt": "When does Ken suggest eating ginger?",
+            "options": [
+              "Only before breakfast.",
+              "With every bite of sushi.",
+              "After a week.",
+              "Between pieces of sushi."
+            ],
+            "answer": "Between pieces of sushi.",
+            "explanation": "between 表示在兩塊壽司之間。",
+            "review": {
+              "translation": "Ken 說醃薑應該在吃完一塊壽司與下一塊之間吃，而不是和壽司同時吃。",
+              "reasons": [
+                "不選 Only before breakfast.：沒有提早餐",
+                "不選 With every bite of sushi.：文中說不要一起吃",
+                "不選 After a week.：不是一週後",
+                "正確：between 表示在兩塊壽司之間。"
+              ],
+              "examples": [
+                "Dip the bread into the soup.",
+                "She dipped her brush into the paint."
+              ],
+              "detail": "between 表示在兩塊壽司之間。"
+            }
+          },
+          "listening": {
+            "text": "Dip the spoon into the soup.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "above",
+              "away",
+              "into",
+              "across"
+            ],
+            "answer": "into",
+            "explanation": "dip + 物品 + into + 液體，表示把物品沾入液體。",
+            "review": {
+              "translation": "把湯匙浸入湯中。",
+              "reasons": [
+                "不選 above：在上方，沒有浸入",
+                "不選 away：遠離",
+                "正確：dip + 物品 + into + 液體，表示把物品沾入液體。",
+                "不選 across：穿越"
+              ],
+              "examples": [
+                "Dip the bread into the soup.",
+                "She dipped her brush into the paint."
+              ],
+              "detail": "dip + 物品 + into + 液體，表示把物品沾入液體。"
+            }
+          }
+        },
+        {
+          "id": "20270104-q10",
+          "subject": "English",
+          "grammar": "right away",
+          "prompt": "Your sushi is ready now. Eat it ______.",
+          "options": [
+            "last night",
+            "right away",
+            "next month",
+            "in the past"
+          ],
+          "answer": "right away",
+          "explanation": "right away 表立刻，常用於指示動作何時進行。",
+          "review": {
+            "translation": "你的壽司現在好了。立刻吃吧。",
+            "reasons": [
+              "不選 last night：昨晚",
+              "正確：right away 表立刻，常用於指示動作何時進行。",
+              "不選 next month：下個月",
+              "不選 in the past：過去"
+            ],
+            "examples": [
+              "Please come right away.",
+              "I'll call you right away."
+            ],
+            "detail": "right away 表立刻，常用於指示動作何時進行。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Please answer the phone ______; don't wait.",
+            "options": [
+              "last night",
+              "next month",
+              "in the past",
+              "right away"
+            ],
+            "answer": "right away",
+            "explanation": "right away 表立刻，常用於指示動作何時進行。",
+            "review": {
+              "translation": "請立刻接電話，不要等。",
+              "reasons": [
+                "不選 last night：昨晚",
+                "不選 next month：下個月",
+                "不選 in the past：過去",
+                "正確：right away 表立刻，常用於指示動作何時進行。"
+              ],
+              "examples": [
+                "Please come right away.",
+                "I'll call you right away."
+              ],
+              "detail": "right away 表立刻，常用於指示動作何時進行。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2027-01-05",
+      "title": "01/05 各國問候方式（上）｜Nice to See You!",
+      "bossName": "迎風靈狐",
+      "questions": [
+        {
+          "id": "20270105-q01",
+          "subject": "English",
+          "grammar": "in different ways",
+          "prompt": "People greet their friends ______ different ways.",
+          "options": [
+            "on",
+            "in",
+            "at",
+            "to"
+          ],
+          "answer": "in",
+          "explanation": "in + 形容詞 + ways 表以某種方式。",
+          "review": {
+            "translation": "人們以不同的方式向朋友打招呼。",
+            "reasons": [
+              "不選 on：不搭配 ways 表方式",
+              "正確：in + 形容詞 + ways 表以某種方式。",
+              "不選 at：通常用於時間地點",
+              "不選 to：表示方向"
+            ],
+            "examples": [
+              "We learn in fun ways.",
+              "People travel in different ways."
+            ],
+            "detail": "in + 形容詞 + ways 表以某種方式。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We solve problems ______ different ways.",
+            "options": [
+              "on",
+              "at",
+              "to",
+              "in"
+            ],
+            "answer": "in",
+            "explanation": "in + 形容詞 + ways 表以某種方式。",
+            "review": {
+              "translation": "我們用不同的方法解決問題。",
+              "reasons": [
+                "不選 on：不搭配 ways 表方式",
+                "不選 at：通常用於時間地點",
+                "不選 to：表示方向",
+                "正確：in + 形容詞 + ways 表以某種方式。"
+              ],
+              "examples": [
+                "We learn in fun ways.",
+                "People travel in different ways."
+              ],
+              "detail": "in + 形容詞 + ways 表以某種方式。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means to say hello to someone?",
+            "options": [
+              "gather",
+              "mix",
+              "mark",
+              "greet"
+            ],
+            "answer": "greet",
+            "explanation": "greet 表問候。",
+            "review": {
+              "translation": "哪個詞指向某人打招呼？",
+              "reasons": [
+                "不選 gather：聚集",
+                "不選 mix：混合",
+                "不選 mark：標記",
+                "正確：greet 表問候。"
+              ],
+              "examples": [
+                "We greet our neighbors.",
+                "She greeted me warmly."
+              ],
+              "detail": "greet 表問候。"
+            }
+          },
+          "reading": {
+            "passage": "People have different greetings around the world. In many countries, a handshake is common when people meet for the first time.",
+            "prompt": "What is one common greeting in many countries?",
+            "options": [
+              "A handshake.",
+              "A song.",
+              "A gift.",
+              "A meal."
+            ],
+            "answer": "A handshake.",
+            "explanation": "文章指出許多地方常以握手打招呼。",
+            "review": {
+              "translation": "世界各地的人有不同的問候方式。在許多國家，人們第一次見面常握手。",
+              "reasons": [
+                "正確：文章指出許多地方常以握手打招呼。",
+                "不選 A song.：不是唱歌",
+                "不選 A gift.：不是禮物",
+                "不選 A meal.：不是一餐"
+              ],
+              "examples": [
+                "We learn in fun ways.",
+                "People travel in different ways."
+              ],
+              "detail": "文章指出許多地方常以握手打招呼。"
+            }
+          },
+          "order": {
+            "text": "We learn English in fun ways.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "in + 形容詞 + ways 表以某種方式。",
+            "review": {
+              "translation": "我們用有趣的方式學英文。",
+              "reasons": [],
+              "examples": [
+                "We learn in fun ways.",
+                "People travel in different ways."
+              ],
+              "detail": "in + 形容詞 + ways 表以某種方式。"
+            }
+          },
+          "dictation": {
+            "text": "They work in different ways.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "in + 形容詞 + ways 表以某種方式。",
+            "review": {
+              "translation": "他們用不同的方式工作。",
+              "reasons": [],
+              "examples": [
+                "We learn in fun ways.",
+                "People travel in different ways."
+              ],
+              "detail": "in + 形容詞 + ways 表以某種方式。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q02",
+          "subject": "English",
+          "grammar": "when + 現在簡單式",
+          "prompt": "People shake hands ______ they meet.",
+          "options": [
+            "but",
+            "and",
+            "when",
+            "than"
+          ],
+          "answer": "when",
+          "explanation": "when 表當……時；描述平常發生的情況可用現在簡單式。",
+          "review": {
+            "translation": "人們碰面時會握手。",
+            "reasons": [
+              "不選 but：表轉折",
+              "不選 and：不能表當……的時間關係",
+              "正確：when 表當……時；描述平常發生的情況可用現在簡單式。",
+              "不選 than：比較用"
+            ],
+            "examples": [
+              "I smile when I see Dad.",
+              "She waves when she meets friends."
+            ],
+            "detail": "when 表當……時；描述平常發生的情況可用現在簡單式。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We say hello ______ we see our teacher.",
+            "options": [
+              "when",
+              "but",
+              "and",
+              "than"
+            ],
+            "answer": "when",
+            "explanation": "when 表當……時；描述平常發生的情況可用現在簡單式。",
+            "review": {
+              "translation": "我們看到老師時會打招呼。",
+              "reasons": [
+                "正確：when 表當……時；描述平常發生的情況可用現在簡單式。",
+                "不選 but：表轉折",
+                "不選 and：不能表當……的時間關係",
+                "不選 than：比較用"
+              ],
+              "examples": [
+                "I smile when I see Dad.",
+                "She waves when she meets friends."
+              ],
+              "detail": "when 表當……時；描述平常發生的情況可用現在簡單式。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "We say hello when we see our teacher.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "when",
+              "but",
+              "and",
+              "than"
+            ],
+            "answer": "when",
+            "explanation": "when 表當……時；描述平常發生的情況可用現在簡單式。",
+            "review": {
+              "translation": "我們看到老師時會打招呼。",
+              "reasons": [
+                "正確：when 表當……時；描述平常發生的情況可用現在簡單式。",
+                "不選 but：表轉折",
+                "不選 and：不能表當……的時間關係",
+                "不選 than：比較用"
+              ],
+              "examples": [
+                "I smile when I see Dad.",
+                "She waves when she meets friends."
+              ],
+              "detail": "when 表當……時；描述平常發生的情況可用現在簡單式。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q03",
+          "subject": "English",
+          "grammar": "if 條件句",
+          "prompt": "______ they are close friends, they may hug.",
+          "options": [
+            "Until",
+            "Although",
+            "After",
+            "If"
+          ],
+          "answer": "If",
+          "explanation": "if 表如果，描述可能情況。",
+          "review": {
+            "translation": "如果他們是親近的朋友，他們可能會擁抱。",
+            "reasons": [
+              "不選 Until：直到",
+              "不選 Although：雖然，不是條件",
+              "不選 After：在……之後",
+              "正確：if 表如果，描述可能情況。"
+            ],
+            "examples": [
+              "If it rains, take an umbrella.",
+              "If you feel tired, rest."
+            ],
+            "detail": "if 表如果，描述可能情況。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "______ you know her well, you can say hello.",
+            "options": [
+              "Until",
+              "If",
+              "Although",
+              "After"
+            ],
+            "answer": "If",
+            "explanation": "if 表如果，描述可能情況。",
+            "review": {
+              "translation": "如果你很了解她，你可以打聲招呼。",
+              "reasons": [
+                "不選 Until：直到",
+                "正確：if 表如果，描述可能情況。",
+                "不選 Although：雖然，不是條件",
+                "不選 After：在……之後"
+              ],
+              "examples": [
+                "If it rains, take an umbrella.",
+                "If you feel tired, rest."
+              ],
+              "detail": "if 表如果，描述可能情況。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270105-q04",
+          "subject": "English",
+          "grammar": "each other",
+          "prompt": "The two sisters hugged ______.",
+          "options": [
+            "each other",
+            "each",
+            "other",
+            "another"
+          ],
+          "answer": "each other",
+          "explanation": "each other 表彼此、互相，兩個或以上的人有相互動作。",
+          "review": {
+            "translation": "那兩姊妹互相擁抱。",
+            "reasons": [
+              "正確：each other 表彼此、互相，兩個或以上的人有相互動作。",
+              "不選 each：不能單獨表彼此",
+              "不選 other：需限定詞",
+              "不選 another：另一個，不表互相"
+            ],
+            "examples": [
+              "The two friends help each other.",
+              "We call each other every week."
+            ],
+            "detail": "each other 表彼此、互相，兩個或以上的人有相互動作。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The teammates smiled at ______ after the game.",
+            "options": [
+              "each",
+              "other",
+              "each other",
+              "another"
+            ],
+            "answer": "each other",
+            "explanation": "each other 表彼此、互相，兩個或以上的人有相互動作。",
+            "review": {
+              "translation": "隊友們賽後彼此微笑。",
+              "reasons": [
+                "不選 each：不能單獨表彼此",
+                "不選 other：需限定詞",
+                "正確：each other 表彼此、互相，兩個或以上的人有相互動作。",
+                "不選 another：另一個，不表互相"
+              ],
+              "examples": [
+                "The two friends help each other.",
+                "We call each other every week."
+              ],
+              "detail": "each other 表彼此、互相，兩個或以上的人有相互動作。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which action means to put your arms around someone?",
+            "options": [
+              "bow",
+              "shake",
+              "hug",
+              "dip"
+            ],
+            "answer": "hug",
+            "explanation": "hug 表擁抱。",
+            "review": {
+              "translation": "哪個動作指用雙臂抱住某人？",
+              "reasons": [
+                "不選 bow：鞠躬",
+                "不選 shake：搖動、握手",
+                "正確：hug 表擁抱。",
+                "不選 dip：沾"
+              ],
+              "examples": [
+                "The boy hugged his dad.",
+                "They hugged at the station."
+              ],
+              "detail": "hug 表擁抱。"
+            }
+          },
+          "reading": {
+            "passage": "In some Asian countries, people bow to greet others. In other places, they put their palms together.",
+            "prompt": "What do some people do with their palms?",
+            "options": [
+              "Put them in their pockets.",
+              "Paint them blue.",
+              "Hold a cup with them.",
+              "Put them together."
+            ],
+            "answer": "Put them together.",
+            "explanation": "文中說有些人以雙手合十問候。",
+            "review": {
+              "translation": "一些亞洲國家的人會鞠躬問候。在其他地方，他們會合起手掌。",
+              "reasons": [
+                "不選 Put them in their pockets.：未提把手放口袋",
+                "不選 Paint them blue.：未提塗藍",
+                "不選 Hold a cup with them.：未提拿杯子",
+                "正確：文中說有些人以雙手合十問候。"
+              ],
+              "examples": [
+                "The two friends help each other.",
+                "We call each other every week."
+              ],
+              "detail": "文中說有些人以雙手合十問候。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q05",
+          "subject": "English",
+          "grammar": "will be fun + V-ing",
+          "prompt": "It will be fun ______ videos with our friends.",
+          "options": [
+            "make",
+            "making",
+            "made",
+            "makes"
+          ],
+          "answer": "making",
+          "explanation": "It will be fun + V-ing 表做某事會很有趣。",
+          "review": {
+            "translation": "和朋友一起拍影片會很有趣。",
+            "reasons": [
+              "不選 make：此句以動名詞表示活動，不能直接接原形",
+              "正確：It will be fun + V-ing 表做某事會很有趣。",
+              "不選 made：過去式",
+              "不選 makes：第三人稱單數"
+            ],
+            "examples": [
+              "It will be fun drawing together.",
+              "It will be fun baking cookies."
+            ],
+            "detail": "It will be fun + V-ing 表做某事會很有趣。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "It will be fun ______ paper animals with my cousin.",
+            "options": [
+              "make",
+              "made",
+              "makes",
+              "making"
+            ],
+            "answer": "making",
+            "explanation": "It will be fun + V-ing 表做某事會很有趣。",
+            "review": {
+              "translation": "和表親一起做紙動物會很有趣。",
+              "reasons": [
+                "不選 make：此句以動名詞表示活動，不能直接接原形",
+                "不選 made：過去式",
+                "不選 makes：第三人稱單數",
+                "正確：It will be fun + V-ing 表做某事會很有趣。"
+              ],
+              "examples": [
+                "It will be fun drawing together.",
+                "It will be fun baking cookies."
+              ],
+              "detail": "It will be fun + V-ing 表做某事會很有趣。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "It will be fun making paper animals with my cousin.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "make",
+              "made",
+              "makes",
+              "making"
+            ],
+            "answer": "making",
+            "explanation": "It will be fun + V-ing 表做某事會很有趣。",
+            "review": {
+              "translation": "和表親一起做紙動物會很有趣。",
+              "reasons": [
+                "不選 make：此句以動名詞表示活動，不能直接接原形",
+                "不選 made：過去式",
+                "不選 makes：第三人稱單數",
+                "正確：It will be fun + V-ing 表做某事會很有趣。"
+              ],
+              "examples": [
+                "It will be fun drawing together.",
+                "It will be fun baking cookies."
+              ],
+              "detail": "It will be fun + V-ing 表做某事會很有趣。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q06",
+          "subject": "English",
+          "grammar": "may + 原形動詞",
+          "prompt": "Good friends may ______ each other.",
+          "options": [
+            "hugs",
+            "hugged",
+            "hug",
+            "hugging"
+          ],
+          "answer": "hug",
+          "explanation": "may 後接原形動詞，表示可能。",
+          "review": {
+            "translation": "好朋友可能會互相擁抱。",
+            "reasons": [
+              "不選 hugs：may 後不能加 s",
+              "不選 hugged：過去式",
+              "正確：may 後接原形動詞，表示可能。",
+              "不選 hugging：不是原形"
+            ],
+            "examples": [
+              "She may stay here.",
+              "They may visit us."
+            ],
+            "detail": "may 後接原形動詞，表示可能。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The children may ______ their grandma.",
+            "options": [
+              "hug",
+              "hugs",
+              "hugged",
+              "hugging"
+            ],
+            "answer": "hug",
+            "explanation": "may 後接原形動詞，表示可能。",
+            "review": {
+              "translation": "孩子們可能會擁抱奶奶。",
+              "reasons": [
+                "正確：may 後接原形動詞，表示可能。",
+                "不選 hugs：may 後不能加 s",
+                "不選 hugged：過去式",
+                "不選 hugging：不是原形"
+              ],
+              "examples": [
+                "She may stay here.",
+                "They may visit us."
+              ],
+              "detail": "may 後接原形動詞，表示可能。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "They may bow to the teacher.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "may 後接原形動詞，表示可能。",
+            "review": {
+              "translation": "他們可能會向老師鞠躬。",
+              "reasons": [],
+              "examples": [
+                "She may stay here.",
+                "They may visit us."
+              ],
+              "detail": "may 後接原形動詞，表示可能。"
+            }
+          },
+          "dictation": {
+            "text": "She may hug her old friend.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "may 後接原形動詞，表示可能。",
+            "review": {
+              "translation": "她可能會擁抱她的老朋友。",
+              "reasons": [],
+              "examples": [
+                "She may stay here.",
+                "They may visit us."
+              ],
+              "detail": "may 後接原形動詞，表示可能。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q07",
+          "subject": "English",
+          "grammar": "kiss someone on the cheek",
+          "prompt": "She kissed her baby ______ the cheek.",
+          "options": [
+            "in",
+            "with",
+            "from",
+            "on"
+          ],
+          "answer": "on",
+          "explanation": "kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。",
+          "review": {
+            "translation": "她親了寶寶的臉頰。",
+            "reasons": [
+              "不選 in：非此碰觸搭配",
+              "不選 with：表示工具",
+              "不選 from：表示來源",
+              "正確：kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。"
+            ],
+            "examples": [
+              "Mom kissed me on the forehead.",
+              "Dad patted me on the back."
+            ],
+            "detail": "kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The coach patted Ben ______ the shoulder.",
+            "options": [
+              "in",
+              "on",
+              "with",
+              "from"
+            ],
+            "answer": "on",
+            "explanation": "kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。",
+            "review": {
+              "translation": "教練拍了 Ben 的肩膀。",
+              "reasons": [
+                "不選 in：非此碰觸搭配",
+                "正確：kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。",
+                "不選 with：表示工具",
+                "不選 from：表示來源"
+              ],
+              "examples": [
+                "Mom kissed me on the forehead.",
+                "Dad patted me on the back."
+              ],
+              "detail": "kiss/pat/hit + 人 + on the + 身體部位，用 on 指明碰觸位置。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means to bend your body as a greeting?",
+            "options": [
+              "kiss",
+              "bow",
+              "smile",
+              "wave"
+            ],
+            "answer": "bow",
+            "explanation": "bow 作動詞指鞠躬。",
+            "review": {
+              "translation": "哪個詞表示彎身打招呼？",
+              "reasons": [
+                "不選 kiss：親吻",
+                "正確：bow 作動詞指鞠躬。",
+                "不選 smile：微笑",
+                "不選 wave：揮手"
+              ],
+              "examples": [
+                "They bowed to their teacher.",
+                "He bowed on the stage."
+              ],
+              "detail": "bow 作動詞指鞠躬。"
+            }
+          },
+          "reading": {
+            "passage": "The lesson describes another greeting in parts of Europe and South America. Friends may kiss each other on the cheek.",
+            "prompt": "Where do these friends give a kiss?",
+            "options": [
+              "On the foot.",
+              "On the knee.",
+              "On the cheek.",
+              "On the elbow."
+            ],
+            "answer": "On the cheek.",
+            "explanation": "課文提到臉頰。",
+            "review": {
+              "translation": "課文描述歐洲和南美洲部分地區的另一種問候方式，朋友可能互親臉頰。",
+              "reasons": [
+                "不選 On the foot.：不是腳",
+                "不選 On the knee.：不是膝蓋",
+                "正確：課文提到臉頰。",
+                "不選 On the elbow.：不是手肘"
+              ],
+              "examples": [
+                "Mom kissed me on the forehead.",
+                "Dad patted me on the back."
+              ],
+              "detail": "課文提到臉頰。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q08",
+          "subject": "English",
+          "grammar": "Let's + 原形動詞",
+          "prompt": "Let's ______ about greetings.",
+          "options": [
+            "talk",
+            "talks",
+            "talked",
+            "talking"
+          ],
+          "answer": "talk",
+          "explanation": "Let's + 原形動詞表示邀請或提議一起做事。",
+          "review": {
+            "translation": "我們來談談打招呼方式吧。",
+            "reasons": [
+              "正確：Let's + 原形動詞表示邀請或提議一起做事。",
+              "不選 talks：Let's 後不加 s",
+              "不選 talked：不是過去式",
+              "不選 talking：不是原形"
+            ],
+            "examples": [
+              "Let's go outside.",
+              "Let's draw a picture."
+            ],
+            "detail": "Let's + 原形動詞表示邀請或提議一起做事。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Let's ______ about our weekend.",
+            "options": [
+              "talks",
+              "talked",
+              "talk",
+              "talking"
+            ],
+            "answer": "talk",
+            "explanation": "Let's + 原形動詞表示邀請或提議一起做事。",
+            "review": {
+              "translation": "我們來談談週末吧。",
+              "reasons": [
+                "不選 talks：Let's 後不加 s",
+                "不選 talked：不是過去式",
+                "正確：Let's + 原形動詞表示邀請或提議一起做事。",
+                "不選 talking：不是原形"
+              ],
+              "examples": [
+                "Let's go outside.",
+                "Let's draw a picture."
+              ],
+              "detail": "Let's + 原形動詞表示邀請或提議一起做事。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "Let's greet our new classmates.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "Let's + 原形動詞表示邀請或提議一起做事。",
+            "review": {
+              "translation": "我們來問候新同學吧。",
+              "reasons": [],
+              "examples": [
+                "Let's go outside.",
+                "Let's draw a picture."
+              ],
+              "detail": "Let's + 原形動詞表示邀請或提議一起做事。"
+            }
+          },
+          "dictation": {
+            "text": "Let's talk about our school.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "Let's + 原形動詞表示邀請或提議一起做事。",
+            "review": {
+              "translation": "我們談談我們的學校吧。",
+              "reasons": [],
+              "examples": [
+                "Let's go outside.",
+                "Let's draw a picture."
+              ],
+              "detail": "Let's + 原形動詞表示邀請或提議一起做事。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q09",
+          "subject": "English",
+          "grammar": "with words",
+          "prompt": "People can greet others ______ words.",
+          "options": [
+            "to",
+            "with",
+            "into",
+            "under"
+          ],
+          "answer": "with",
+          "explanation": "with 表用某方式或工具，可以用 with words 表用言語。",
+          "review": {
+            "translation": "人們可以用言語問候別人。",
+            "reasons": [
+              "不選 to：表示方向",
+              "正確：with 表用某方式或工具，可以用 with words 表用言語。",
+              "不選 into：進入",
+              "不選 under：在下方"
+            ],
+            "examples": [
+              "He answered with a smile.",
+              "She writes with chalk."
+            ],
+            "detail": "with 表用某方式或工具，可以用 with words 表用言語。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "She welcomed us ______ a smile.",
+            "options": [
+              "to",
+              "into",
+              "under",
+              "with"
+            ],
+            "answer": "with",
+            "explanation": "with 表用某方式或工具，可以用 with words 表用言語。",
+            "review": {
+              "translation": "她微笑著歡迎我們。",
+              "reasons": [
+                "不選 to：表示方向",
+                "不選 into：進入",
+                "不選 under：在下方",
+                "正確：with 表用某方式或工具，可以用 with words 表用言語。"
+              ],
+              "examples": [
+                "He answered with a smile.",
+                "She writes with chalk."
+              ],
+              "detail": "with 表用某方式或工具，可以用 with words 表用言語。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "She welcomed us with a smile.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "to",
+              "into",
+              "under",
+              "with"
+            ],
+            "answer": "with",
+            "explanation": "with 表用某方式或工具，可以用 with words 表用言語。",
+            "review": {
+              "translation": "她微笑著歡迎我們。",
+              "reasons": [
+                "不選 to：表示方向",
+                "不選 into：進入",
+                "不選 under：在下方",
+                "正確：with 表用某方式或工具，可以用 with words 表用言語。"
+              ],
+              "examples": [
+                "He answered with a smile.",
+                "She writes with chalk."
+              ],
+              "detail": "with 表用某方式或工具，可以用 with words 表用言語。"
+            }
+          }
+        },
+        {
+          "id": "20270105-q10",
+          "subject": "English",
+          "grammar": "There are + 複數名詞",
+          "prompt": "There ______ many ways to greet people.",
+          "options": [
+            "is",
+            "am",
+            "are",
+            "be"
+          ],
+          "answer": "are",
+          "explanation": "There are + 複數名詞，表示有多個人或事物。",
+          "review": {
+            "translation": "打招呼有很多種方式。",
+            "reasons": [
+              "不選 is：用於單數",
+              "不選 am：搭配 I",
+              "正確：There are + 複數名詞，表示有多個人或事物。",
+              "不選 be：不是限定動詞"
+            ],
+            "examples": [
+              "There are three chairs.",
+              "There are many books."
+            ],
+            "detail": "There are + 複數名詞，表示有多個人或事物。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "There ______ two ways to get there.",
+            "options": [
+              "are",
+              "is",
+              "am",
+              "be"
+            ],
+            "answer": "are",
+            "explanation": "There are + 複數名詞，表示有多個人或事物。",
+            "review": {
+              "translation": "有兩種方式可以到那裡。",
+              "reasons": [
+                "正確：There are + 複數名詞，表示有多個人或事物。",
+                "不選 is：用於單數",
+                "不選 am：搭配 I",
+                "不選 be：不是限定動詞"
+              ],
+              "examples": [
+                "There are three chairs.",
+                "There are many books."
+              ],
+              "detail": "There are + 複數名詞，表示有多個人或事物。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "2027-01-06",
+      "title": "01/06 各國問候方式（下）｜Nice to See You!",
+      "bossName": "友誼石靈",
+      "questions": [
+        {
+          "id": "20270106-q01",
+          "subject": "English",
+          "grammar": "start by + V-ing",
+          "prompt": "They start by ______ hands.",
+          "options": [
+            "shake",
+            "shakes",
+            "shaking",
+            "shook"
+          ],
+          "answer": "shaking",
+          "explanation": "start by + V-ing，表示從做某件事開始。",
+          "review": {
+            "translation": "他們先握手。",
+            "reasons": [
+              "不選 shake：介系詞 by 後不能直接接原形",
+              "不選 shakes：不合介系詞用法",
+              "正確：start by + V-ing，表示從做某件事開始。",
+              "不選 shook：過去式"
+            ],
+            "examples": [
+              "Start by opening the book.",
+              "We start by washing the fruit."
+            ],
+            "detail": "start by + V-ing，表示從做某件事開始。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We start by ______ the bottle.",
+            "options": [
+              "shaking",
+              "shake",
+              "shakes",
+              "shook"
+            ],
+            "answer": "shaking",
+            "explanation": "start by + V-ing，表示從做某件事開始。",
+            "review": {
+              "translation": "我們從搖晃瓶子開始。",
+              "reasons": [
+                "正確：start by + V-ing，表示從做某件事開始。",
+                "不選 shake：介系詞 by 後不能直接接原形",
+                "不選 shakes：不合介系詞用法",
+                "不選 shook：過去式"
+              ],
+              "examples": [
+                "Start by opening the book.",
+                "We start by washing the fruit."
+              ],
+              "detail": "start by + V-ing，表示從做某件事開始。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "We start by reading the instructions.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "start by + V-ing，表示從做某件事開始。",
+            "review": {
+              "translation": "我們從讀說明開始。",
+              "reasons": [],
+              "examples": [
+                "Start by opening the book.",
+                "We start by washing the fruit."
+              ],
+              "detail": "start by + V-ing，表示從做某件事開始。"
+            }
+          },
+          "dictation": {
+            "text": "They start by opening the window.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "start by + V-ing，表示從做某件事開始。",
+            "review": {
+              "translation": "他們從打開窗戶開始。",
+              "reasons": [],
+              "examples": [
+                "Start by opening the book.",
+                "We start by washing the fruit."
+              ],
+              "detail": "start by + V-ing，表示從做某件事開始。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q02",
+          "subject": "English",
+          "grammar": "I wonder if",
+          "prompt": "I wonder ______ he knows this greeting.",
+          "options": [
+            "what",
+            "who",
+            "where",
+            "if"
+          ],
+          "answer": "if",
+          "explanation": "I wonder if + 子句，表示我想知道是否……。",
+          "review": {
+            "translation": "我想知道他是否知道這種問候方式。",
+            "reasons": [
+              "不選 what：後方子句已有完整意思",
+              "不選 who：後方已有主詞",
+              "不選 where：問地點，不是是否",
+              "正確：I wonder if + 子句，表示我想知道是否……。"
+            ],
+            "examples": [
+              "I wonder if she is home.",
+              "I wonder if he likes music."
+            ],
+            "detail": "I wonder if + 子句，表示我想知道是否……。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I wonder ______ we can visit tomorrow.",
+            "options": [
+              "what",
+              "if",
+              "who",
+              "where"
+            ],
+            "answer": "if",
+            "explanation": "I wonder if + 子句，表示我想知道是否……。",
+            "review": {
+              "translation": "我想知道我們明天是否能去拜訪。",
+              "reasons": [
+                "不選 what：後方子句已有完整意思",
+                "正確：I wonder if + 子句，表示我想知道是否……。",
+                "不選 who：後方已有主詞",
+                "不選 where：問地點，不是是否"
+              ],
+              "examples": [
+                "I wonder if she is home.",
+                "I wonder if he likes music."
+              ],
+              "detail": "I wonder if + 子句，表示我想知道是否……。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means the part of your body inside your mouth that helps you taste?",
+            "options": [
+              "cheek",
+              "tongue",
+              "palm",
+              "thumb"
+            ],
+            "answer": "tongue",
+            "explanation": "tongue 是舌頭。",
+            "review": {
+              "translation": "哪個詞指嘴巴裡幫助你品嘗味道的部位？",
+              "reasons": [
+                "不選 cheek：臉頰",
+                "正確：tongue 是舌頭。",
+                "不選 palm：手掌",
+                "不選 thumb：拇指"
+              ],
+              "examples": [
+                "My tongue feels cold.",
+                "The dog stuck out its tongue."
+              ],
+              "detail": "tongue 是舌頭。"
+            }
+          },
+          "order": {
+            "text": "I wonder if he likes this book.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "I wonder if + 子句，表示我想知道是否……。",
+            "review": {
+              "translation": "我想知道他是否喜歡這本書。",
+              "reasons": [],
+              "examples": [
+                "I wonder if she is home.",
+                "I wonder if he likes music."
+              ],
+              "detail": "I wonder if + 子句，表示我想知道是否……。"
+            }
+          },
+          "dictation": {
+            "text": "I wonder if she is coming.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "I wonder if + 子句，表示我想知道是否……。",
+            "review": {
+              "translation": "我想知道她是否會來。",
+              "reasons": [],
+              "examples": [
+                "I wonder if she is home.",
+                "I wonder if he likes music."
+              ],
+              "detail": "I wonder if + 子句，表示我想知道是否……。"
+            }
+          },
+          "listening": {
+            "text": "I wonder if we can visit tomorrow.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "what",
+              "if",
+              "who",
+              "where"
+            ],
+            "answer": "if",
+            "explanation": "I wonder if + 子句，表示我想知道是否……。",
+            "review": {
+              "translation": "我想知道我們明天是否能去拜訪。",
+              "reasons": [
+                "不選 what：後方子句已有完整意思",
+                "正確：I wonder if + 子句，表示我想知道是否……。",
+                "不選 who：後方已有主詞",
+                "不選 where：問地點，不是是否"
+              ],
+              "examples": [
+                "I wonder if she is home.",
+                "I wonder if he likes music."
+              ],
+              "detail": "I wonder if + 子句，表示我想知道是否……。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q03",
+          "subject": "English",
+          "grammar": "間接問句語序",
+          "prompt": "I wonder if ______ ready.",
+          "options": [
+            "he is",
+            "is he",
+            "he be",
+            "he are"
+          ],
+          "answer": "he is",
+          "explanation": "wonder 後面的問句用直述語序：主詞在動詞或助動詞前。",
+          "review": {
+            "translation": "我想知道他是否準備好了。",
+            "reasons": [
+              "正確：wonder 後面的問句用直述語序：主詞在動詞或助動詞前。",
+              "不選 is he：直接問句的倒裝",
+              "不選 he be：缺正確 be 變化",
+              "不選 he are：he 搭配 is"
+            ],
+            "examples": [
+              "I wonder if he can come.",
+              "I wonder if she is busy."
+            ],
+            "detail": "wonder 後面的問句用直述語序：主詞在動詞或助動詞前。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I wonder if ______ at home.",
+            "options": [
+              "is he",
+              "he be",
+              "he is",
+              "he are"
+            ],
+            "answer": "he is",
+            "explanation": "wonder 後面的問句用直述語序：主詞在動詞或助動詞前。",
+            "review": {
+              "translation": "我想知道他是否在家。",
+              "reasons": [
+                "不選 is he：直接問句的倒裝",
+                "不選 he be：缺正確 be 變化",
+                "正確：wonder 後面的問句用直述語序：主詞在動詞或助動詞前。",
+                "不選 he are：he 搭配 is"
+              ],
+              "examples": [
+                "I wonder if he can come.",
+                "I wonder if she is busy."
+              ],
+              "detail": "wonder 後面的問句用直述語序：主詞在動詞或助動詞前。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270106-q04",
+          "subject": "English",
+          "grammar": "less ... than",
+          "prompt": "A fist bump is less formal ______ a handshake.",
+          "options": [
+            "then",
+            "than",
+            "as",
+            "that"
+          ],
+          "answer": "than",
+          "explanation": "less + 形容詞 + than 表比……較不……。",
+          "review": {
+            "translation": "碰拳比握手不那麼正式。",
+            "reasons": [
+              "不選 then：表示然後",
+              "正確：less + 形容詞 + than 表比……較不……。",
+              "不選 as：less 比較用 than",
+              "不選 that：不引出比較對象"
+            ],
+            "examples": [
+              "This bag is less heavy than that one.",
+              "The room is less noisy than the hall."
+            ],
+            "detail": "less + 形容詞 + than 表比……較不……。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "This greeting is less formal ______ that one.",
+            "options": [
+              "then",
+              "as",
+              "that",
+              "than"
+            ],
+            "answer": "than",
+            "explanation": "less + 形容詞 + than 表比……較不……。",
+            "review": {
+              "translation": "這種問候方式比那種不那麼正式。",
+              "reasons": [
+                "不選 then：表示然後",
+                "不選 as：less 比較用 than",
+                "不選 that：不引出比較對象",
+                "正確：less + 形容詞 + than 表比……較不……。"
+              ],
+              "examples": [
+                "This bag is less heavy than that one.",
+                "The room is less noisy than the hall."
+              ],
+              "detail": "less + 形容詞 + than 表比……較不……。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word describes a greeting suitable for an important ceremony?",
+            "options": [
+              "tiny",
+              "crowded",
+              "magic",
+              "formal"
+            ],
+            "answer": "formal",
+            "explanation": "formal 表正式的。",
+            "review": {
+              "translation": "哪個詞形容適合重要典禮的問候方式？",
+              "reasons": [
+                "不選 tiny：極小的",
+                "不選 crowded：擁擠的",
+                "不選 magic：有魔力的",
+                "正確：formal 表正式的。"
+              ],
+              "examples": [
+                "He wore formal clothes.",
+                "The letter sounds formal."
+              ],
+              "detail": "formal 表正式的。"
+            }
+          },
+          "reading": {
+            "passage": "Mason likes a fist bump. He thinks it is not as formal as shaking hands.",
+            "prompt": "Why does Mason like a fist bump?",
+            "options": [
+              "It is less formal.",
+              "It takes an hour.",
+              "It is a kind of food.",
+              "It is a letter."
+            ],
+            "answer": "It is less formal.",
+            "explanation": "Mason 認為碰拳較不正式。",
+            "review": {
+              "translation": "Mason 喜歡碰拳。他認為這不如握手正式。",
+              "reasons": [
+                "正確：Mason 認為碰拳較不正式。",
+                "不選 It takes an hour.：沒有說需要一小時",
+                "不選 It is a kind of food.：不是食物",
+                "不選 It is a letter.：不是信"
+              ],
+              "examples": [
+                "This bag is less heavy than that one.",
+                "The room is less noisy than the hall."
+              ],
+              "detail": "Mason 認為碰拳較不正式。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q05",
+          "subject": "English",
+          "grammar": "introduce ... to ...",
+          "prompt": "Please introduce Mason ______ your friends.",
+          "options": [
+            "at",
+            "with",
+            "to",
+            "into"
+          ],
+          "answer": "to",
+          "explanation": "introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+          "review": {
+            "translation": "請把 Mason 介紹給你的朋友。",
+            "reasons": [
+              "不選 at：表示地點",
+              "不選 with：表示一起或工具",
+              "正確：introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+              "不選 into：表示進入"
+            ],
+            "examples": [
+              "Let me introduce my friend to you.",
+              "I introduced Jane to my brother."
+            ],
+            "detail": "introduce + 人 + to + 人，表示把某人介紹給另一個人。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I introduced my sister ______ our teacher.",
+            "options": [
+              "to",
+              "at",
+              "with",
+              "into"
+            ],
+            "answer": "to",
+            "explanation": "introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+            "review": {
+              "translation": "我把妹妹介紹給老師。",
+              "reasons": [
+                "正確：introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+                "不選 at：表示地點",
+                "不選 with：表示一起或工具",
+                "不選 into：表示進入"
+              ],
+              "examples": [
+                "Let me introduce my friend to you.",
+                "I introduced Jane to my brother."
+              ],
+              "detail": "introduce + 人 + to + 人，表示把某人介紹給另一個人。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "Betty searches online for more greetings. She reads that people in parts of Zambia may begin with a handshake and end by squeezing a thumb.",
+            "prompt": "What does the greeting begin with?",
+            "options": [
+              "A song.",
+              "A handshake.",
+              "A bow.",
+              "A kiss."
+            ],
+            "answer": "A handshake.",
+            "explanation": "課文說先握手。",
+            "review": {
+              "translation": "Betty 上網查更多問候方式。她讀到尚比亞部分地區的人會先握手，最後擠握拇指。",
+              "reasons": [
+                "不選 A song.：不是歌曲",
+                "正確：課文說先握手。",
+                "不選 A bow.：不是鞠躬",
+                "不選 A kiss.：不是親吻"
+              ],
+              "examples": [
+                "Let me introduce my friend to you.",
+                "I introduced Jane to my brother."
+              ],
+              "detail": "課文說先握手。"
+            }
+          },
+          "order": {
+            "text": "Let me introduce you to Lucy.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+            "review": {
+              "translation": "讓我把你介紹給 Lucy。",
+              "reasons": [],
+              "examples": [
+                "Let me introduce my friend to you.",
+                "I introduced Jane to my brother."
+              ],
+              "detail": "introduce + 人 + to + 人，表示把某人介紹給另一個人。"
+            }
+          },
+          "dictation": {
+            "text": "He introduced his dad to me.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+            "review": {
+              "translation": "他把他的爸爸介紹給我。",
+              "reasons": [],
+              "examples": [
+                "Let me introduce my friend to you.",
+                "I introduced Jane to my brother."
+              ],
+              "detail": "introduce + 人 + to + 人，表示把某人介紹給另一個人。"
+            }
+          },
+          "listening": {
+            "text": "I introduced my sister to our teacher.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "to",
+              "at",
+              "with",
+              "into"
+            ],
+            "answer": "to",
+            "explanation": "introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+            "review": {
+              "translation": "我把妹妹介紹給老師。",
+              "reasons": [
+                "正確：introduce + 人 + to + 人，表示把某人介紹給另一個人。",
+                "不選 at：表示地點",
+                "不選 with：表示一起或工具",
+                "不選 into：表示進入"
+              ],
+              "examples": [
+                "Let me introduce my friend to you.",
+                "I introduced Jane to my brother."
+              ],
+              "detail": "introduce + 人 + to + 人，表示把某人介紹給另一個人。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q06",
+          "subject": "English",
+          "grammar": "Nice to see you",
+          "prompt": "Nice ______ see you again!",
+          "options": [
+            "for",
+            "at",
+            "in",
+            "to"
+          ],
+          "answer": "to",
+          "explanation": "Nice to see you 是 It's nice to see you 的口語省略。",
+          "review": {
+            "translation": "很高興再次見到你！",
+            "reasons": [
+              "不選 for：不接原形 see 表此句型",
+              "不選 at：表示地點",
+              "不選 in：表示在裡面",
+              "正確：Nice to see you 是 It's nice to see you 的口語省略。"
+            ],
+            "examples": [
+              "Nice to meet you.",
+              "It's nice to see you again."
+            ],
+            "detail": "Nice to see you 是 It's nice to see you 的口語省略。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "It's nice ______ meet your family.",
+            "options": [
+              "for",
+              "to",
+              "at",
+              "in"
+            ],
+            "answer": "to",
+            "explanation": "Nice to see you 是 It's nice to see you 的口語省略。",
+            "review": {
+              "translation": "很高興認識你的家人。",
+              "reasons": [
+                "不選 for：不接原形 see 表此句型",
+                "正確：Nice to see you 是 It's nice to see you 的口語省略。",
+                "不選 at：表示地點",
+                "不選 in：表示在裡面"
+              ],
+              "examples": [
+                "Nice to meet you.",
+                "It's nice to see you again."
+              ],
+              "detail": "Nice to see you 是 It's nice to see you 的口語省略。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270106-q07",
+          "subject": "English",
+          "grammar": "way of + V-ing",
+          "prompt": "A smile is a way of ______ friendship.",
+          "options": [
+            "showing",
+            "show",
+            "shows",
+            "showed"
+          ],
+          "answer": "showing",
+          "explanation": "way of + V-ing 表做某事的方法。",
+          "review": {
+            "translation": "微笑是一種展現友誼的方式。",
+            "reasons": [
+              "正確：way of + V-ing 表做某事的方法。",
+              "不選 show：介系詞 of 後接動名詞",
+              "不選 shows：第三人稱動詞",
+              "不選 showed：過去式"
+            ],
+            "examples": [
+              "This is a way of learning.",
+              "It's a way of helping others."
+            ],
+            "detail": "way of + V-ing 表做某事的方法。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "A card is a way of ______ thanks.",
+            "options": [
+              "show",
+              "shows",
+              "showing",
+              "showed"
+            ],
+            "answer": "showing",
+            "explanation": "way of + V-ing 表做某事的方法。",
+            "review": {
+              "translation": "卡片是一種表達感謝的方式。",
+              "reasons": [
+                "不選 show：介系詞 of 後接動名詞",
+                "不選 shows：第三人稱動詞",
+                "正確：way of + V-ing 表做某事的方法。",
+                "不選 showed：過去式"
+              ],
+              "examples": [
+                "This is a way of learning.",
+                "It's a way of helping others."
+              ],
+              "detail": "way of + V-ing 表做某事的方法。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means the relationship between friends?",
+            "options": [
+              "schedule",
+              "budget",
+              "friendship",
+              "jewel"
+            ],
+            "answer": "friendship",
+            "explanation": "friendship 表友誼。",
+            "review": {
+              "translation": "哪個詞表示朋友之間的關係？",
+              "reasons": [
+                "不選 schedule：時間表",
+                "不選 budget：預算",
+                "正確：friendship 表友誼。",
+                "不選 jewel：珠寶"
+              ],
+              "examples": [
+                "Our friendship is important.",
+                "Thanks for your friendship."
+              ],
+              "detail": "friendship 表友誼。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q08",
+          "subject": "English",
+          "grammar": "end with",
+          "prompt": "They end the greeting ______ a thumb squeeze.",
+          "options": [
+            "to",
+            "with",
+            "in",
+            "under"
+          ],
+          "answer": "with",
+          "explanation": "end with + 名詞，表示以某事物結束。",
+          "review": {
+            "translation": "他們以擠握拇指結束問候。",
+            "reasons": [
+              "不選 to：表示方向",
+              "正確：end with + 名詞，表示以某事物結束。",
+              "不選 in：表示在某範圍內",
+              "不選 under：表示在下方"
+            ],
+            "examples": [
+              "The story ends with a song.",
+              "We ended the meal with fruit."
+            ],
+            "detail": "end with + 名詞，表示以某事物結束。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We end our class ______ a song.",
+            "options": [
+              "to",
+              "in",
+              "under",
+              "with"
+            ],
+            "answer": "with",
+            "explanation": "end with + 名詞，表示以某事物結束。",
+            "review": {
+              "translation": "我們以一首歌結束課程。",
+              "reasons": [
+                "不選 to：表示方向",
+                "不選 in：表示在某範圍內",
+                "不選 under：表示在下方",
+                "正確：end with + 名詞，表示以某事物結束。"
+              ],
+              "examples": [
+                "The story ends with a song.",
+                "We ended the meal with fruit."
+              ],
+              "detail": "end with + 名詞，表示以某事物結束。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270106-q09",
+          "subject": "English",
+          "grammar": "did + 原形動詞",
+          "prompt": "How did Betty ______ out about the greeting?",
+          "options": [
+            "found",
+            "finds",
+            "find",
+            "finding"
+          ],
+          "answer": "find",
+          "explanation": "過去簡單式問句使用 did，後面的主要動詞用原形。",
+          "review": {
+            "translation": "Betty 怎麼知道這種問候方式的？",
+            "reasons": [
+              "不選 found：did 已表示過去",
+              "不選 finds：did 後不加 s",
+              "正確：過去簡單式問句使用 did，後面的主要動詞用原形。",
+              "不選 finding：不是原形"
+            ],
+            "examples": [
+              "Where did you go?",
+              "What did he say?"
+            ],
+            "detail": "過去簡單式問句使用 did，後面的主要動詞用原形。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Where did you ______ the lost key?",
+            "options": [
+              "find",
+              "found",
+              "finds",
+              "finding"
+            ],
+            "answer": "find",
+            "explanation": "過去簡單式問句使用 did，後面的主要動詞用原形。",
+            "review": {
+              "translation": "你在哪裡找到遺失的鑰匙？",
+              "reasons": [
+                "正確：過去簡單式問句使用 did，後面的主要動詞用原形。",
+                "不選 found：did 已表示過去",
+                "不選 finds：did 後不加 s",
+                "不選 finding：不是原形"
+              ],
+              "examples": [
+                "Where did you go?",
+                "What did he say?"
+              ],
+              "detail": "過去簡單式問句使用 did，後面的主要動詞用原形。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "Where did you find the lost key?",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "find",
+              "found",
+              "finds",
+              "finding"
+            ],
+            "answer": "find",
+            "explanation": "過去簡單式問句使用 did，後面的主要動詞用原形。",
+            "review": {
+              "translation": "你在哪裡找到遺失的鑰匙？",
+              "reasons": [
+                "正確：過去簡單式問句使用 did，後面的主要動詞用原形。",
+                "不選 found：did 已表示過去",
+                "不選 finds：did 後不加 s",
+                "不選 finding：不是原形"
+              ],
+              "examples": [
+                "Where did you go?",
+                "What did he say?"
+              ],
+              "detail": "過去簡單式問句使用 did，後面的主要動詞用原形。"
+            }
+          }
+        },
+        {
+          "id": "20270106-q10",
+          "subject": "English",
+          "grammar": "stick out",
+          "prompt": "In some places, people stick ______ their tongues to greet others.",
+          "options": [
+            "down",
+            "after",
+            "under",
+            "out"
+          ],
+          "answer": "out",
+          "explanation": "stick out 表伸出或突出。",
+          "review": {
+            "translation": "在某些地方，人們伸出舌頭向別人問候。",
+            "reasons": [
+              "不選 down：向下",
+              "不選 after：在……之後",
+              "不選 under：在下方",
+              "正確：stick out 表伸出或突出。"
+            ],
+            "examples": [
+              "The dog's tongue sticks out.",
+              "Stick out your hand."
+            ],
+            "detail": "stick out 表伸出或突出。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The child stuck ______ his tongue while making a silly face.",
+            "options": [
+              "down",
+              "out",
+              "after",
+              "under"
+            ],
+            "answer": "out",
+            "explanation": "stick out 表伸出或突出。",
+            "review": {
+              "translation": "那孩子做鬼臉時伸出了舌頭。",
+              "reasons": [
+                "不選 down：向下",
+                "正確：stick out 表伸出或突出。",
+                "不選 after：在……之後",
+                "不選 under：在下方"
+              ],
+              "examples": [
+                "The dog's tongue sticks out.",
+                "Stick out your hand."
+              ],
+              "detail": "stick out 表伸出或突出。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "Mason tells Betty that some people in New Zealand touch noses as a greeting. Betty knows about this and finds it interesting.",
+            "prompt": "Which body part is used in this greeting?",
+            "options": [
+              "The foot.",
+              "The knee.",
+              "The nose.",
+              "The ear."
+            ],
+            "answer": "The nose.",
+            "explanation": "課文提到碰鼻子。",
+            "review": {
+              "translation": "Mason 告訴 Betty，紐西蘭有些人會碰鼻子打招呼。Betty 知道這件事，覺得有趣。",
+              "reasons": [
+                "不選 The foot.：不是腳",
+                "不選 The knee.：不是膝蓋",
+                "正確：課文提到碰鼻子。",
+                "不選 The ear.：不是耳朵"
+              ],
+              "examples": [
+                "The dog's tongue sticks out.",
+                "Stick out your hand."
+              ],
+              "detail": "課文提到碰鼻子。"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2027-01-07",
+      "title": "01/07 阿里巴巴與四十大盜（上）｜Ali Baba and the Forty Thieves",
+      "bossName": "秘洞守衛",
+      "questions": [
+        {
+          "id": "20270107-q01",
+          "subject": "English",
+          "grammar": "過去進行式＋when",
+          "prompt": "Ali Baba was ______ wood when he heard a noise.",
+          "options": [
+            "gather",
+            "gathers",
+            "gathered",
+            "gathering"
+          ],
+          "answer": "gathering",
+          "explanation": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。",
+          "review": {
+            "translation": "阿里巴巴正在撿柴時聽見了聲音。",
+            "reasons": [
+              "不選 gather：was 後此用法接 V-ing",
+              "不選 gathers：現在單數動詞",
+              "不選 gathered：不是進行式",
+              "正確：was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。"
+            ],
+            "examples": [
+              "I was reading when the phone rang.",
+              "She was walking when it rained."
+            ],
+            "detail": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Tom was ______ leaves when his friend arrived.",
+            "options": [
+              "gather",
+              "gathering",
+              "gathers",
+              "gathered"
+            ],
+            "answer": "gathering",
+            "explanation": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。",
+            "review": {
+              "translation": "Tom 正在收集樹葉時，他的朋友到了。",
+              "reasons": [
+                "不選 gather：was 後此用法接 V-ing",
+                "正確：was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。",
+                "不選 gathers：現在單數動詞",
+                "不選 gathered：不是進行式"
+              ],
+              "examples": [
+                "I was reading when the phone rang.",
+                "She was walking when it rained."
+              ],
+              "detail": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means a person who cuts wood for a living?",
+            "options": [
+              "teacher",
+              "woodcutter",
+              "driver",
+              "singer"
+            ],
+            "answer": "woodcutter",
+            "explanation": "woodcutter 是樵夫。",
+            "review": {
+              "translation": "哪個詞指以砍柴為生的人？",
+              "reasons": [
+                "不選 teacher：老師",
+                "正確：woodcutter 是樵夫。",
+                "不選 driver：司機",
+                "不選 singer：歌手"
+              ],
+              "examples": [
+                "The woodcutter carried an ax.",
+                "A woodcutter worked in the forest."
+              ],
+              "detail": "woodcutter 是樵夫。"
+            }
+          },
+          "reading": {
+            "passage": "Ali Baba is a woodcutter. One day, he hears a sound in the forest and hides behind a tree. A group of riders appears.",
+            "prompt": "Where does Ali Baba hide?",
+            "options": [
+              "Under a bridge.",
+              "Inside his house.",
+              "Behind a tree.",
+              "Beside a river."
+            ],
+            "answer": "Behind a tree.",
+            "explanation": "他躲在樹後。",
+            "review": {
+              "translation": "阿里巴巴是樵夫。有一天他在森林聽見聲音，躲在樹後。一群騎馬的人出現。",
+              "reasons": [
+                "不選 Under a bridge.：不是橋下",
+                "不選 Inside his house.：不是家裡",
+                "正確：他躲在樹後。",
+                "不選 Beside a river.：不是河旁"
+              ],
+              "examples": [
+                "I was reading when the phone rang.",
+                "She was walking when it rained."
+              ],
+              "detail": "他躲在樹後。"
+            }
+          },
+          "order": {
+            "text": "He was reading when I arrived.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。",
+            "review": {
+              "translation": "我抵達時他正在讀書。",
+              "reasons": [],
+              "examples": [
+                "I was reading when the phone rang.",
+                "She was walking when it rained."
+              ],
+              "detail": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。"
+            }
+          },
+          "dictation": {
+            "text": "She was singing when the bell rang.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。",
+            "review": {
+              "translation": "鈴響時她正在唱歌。",
+              "reasons": [],
+              "examples": [
+                "I was reading when the phone rang.",
+                "She was walking when it rained."
+              ],
+              "detail": "was/were + V-ing 表過去正在做的事；when 後接突然發生的動作。"
+            }
+          }
+        },
+        {
+          "id": "20270107-q02",
+          "subject": "English",
+          "grammar": "was/were 主詞一致",
+          "prompt": "Ali Baba ______ hiding behind a tree.",
+          "options": [
+            "was",
+            "were",
+            "is",
+            "be"
+          ],
+          "answer": "was",
+          "explanation": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+          "review": {
+            "translation": "阿里巴巴當時正躲在樹後。",
+            "reasons": [
+              "正確：過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+              "不選 were：此主詞為單數",
+              "不選 is：現在式",
+              "不選 be：未變化"
+            ],
+            "examples": [
+              "He was sleeping at noon.",
+              "The girls were talking."
+            ],
+            "detail": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The boy ______ cutting wood yesterday morning.",
+            "options": [
+              "were",
+              "is",
+              "was",
+              "be"
+            ],
+            "answer": "was",
+            "explanation": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+            "review": {
+              "translation": "那男孩昨天早上正在砍柴。",
+              "reasons": [
+                "不選 were：此主詞為單數",
+                "不選 is：現在式",
+                "正確：過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+                "不選 be：未變化"
+              ],
+              "examples": [
+                "He was sleeping at noon.",
+                "The girls were talking."
+              ],
+              "detail": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "The boy was cutting wood yesterday morning.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "were",
+              "is",
+              "was",
+              "be"
+            ],
+            "answer": "was",
+            "explanation": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+            "review": {
+              "translation": "那男孩昨天早上正在砍柴。",
+              "reasons": [
+                "不選 were：此主詞為單數",
+                "不選 is：現在式",
+                "正確：過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。",
+                "不選 be：未變化"
+              ],
+              "examples": [
+                "He was sleeping at noon.",
+                "The girls were talking."
+              ],
+              "detail": "過去進行式單數主詞 he/she/I 用 was；we/they/you 用 were。"
+            }
+          }
+        },
+        {
+          "id": "20270107-q03",
+          "subject": "English",
+          "grammar": "when + 過去式",
+          "prompt": "He was working when he ______ a strange sound.",
+          "options": [
+            "hear",
+            "heard",
+            "hears",
+            "hearing"
+          ],
+          "answer": "heard",
+          "explanation": "when 連接過去突然發生的事情；用過去式 heard。",
+          "review": {
+            "translation": "他正在工作時聽見奇怪的聲音。",
+            "reasons": [
+              "不選 hear：非過去式",
+              "正確：when 連接過去突然發生的事情；用過去式 heard。",
+              "不選 hears：現在單數",
+              "不選 hearing：缺限定動詞"
+            ],
+            "examples": [
+              "I heard a sound last night.",
+              "She was reading when she heard a bell."
+            ],
+            "detail": "when 連接過去突然發生的事情；用過去式 heard。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I was sleeping when I ______ the doorbell.",
+            "options": [
+              "hear",
+              "hears",
+              "hearing",
+              "heard"
+            ],
+            "answer": "heard",
+            "explanation": "when 連接過去突然發生的事情；用過去式 heard。",
+            "review": {
+              "translation": "我正在睡覺時聽見門鈴聲。",
+              "reasons": [
+                "不選 hear：非過去式",
+                "不選 hears：現在單數",
+                "不選 hearing：缺限定動詞",
+                "正確：when 連接過去突然發生的事情；用過去式 heard。"
+              ],
+              "examples": [
+                "I heard a sound last night.",
+                "She was reading when she heard a bell."
+              ],
+              "detail": "when 連接過去突然發生的事情；用過去式 heard。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270107-q04",
+          "subject": "English",
+          "grammar": "to + 原形動詞表目的",
+          "prompt": "Ali Baba went into the forest ______ wood.",
+          "options": [
+            "cutting",
+            "cuts",
+            "to cut",
+            "cut to"
+          ],
+          "answer": "to cut",
+          "explanation": "to + 原形動詞可表示去做某件事的目的。",
+          "review": {
+            "translation": "阿里巴巴走進森林去砍柴。",
+            "reasons": [
+              "不選 cutting：此處要表前往的目的",
+              "不選 cuts：不能直接接限定動詞",
+              "正確：to + 原形動詞可表示去做某件事的目的。",
+              "不選 cut to：語序不對"
+            ],
+            "examples": [
+              "We went out to buy bread.",
+              "She came here to help us."
+            ],
+            "detail": "to + 原形動詞可表示去做某件事的目的。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The worker went outside ______ wood for the fire.",
+            "options": [
+              "to cut",
+              "cutting",
+              "cuts",
+              "cut to"
+            ],
+            "answer": "to cut",
+            "explanation": "to + 原形動詞可表示去做某件事的目的。",
+            "review": {
+              "translation": "工人出去砍柴生火。",
+              "reasons": [
+                "正確：to + 原形動詞可表示去做某件事的目的。",
+                "不選 cutting：此處要表前往的目的",
+                "不選 cuts：不能直接接限定動詞",
+                "不選 cut to：語序不對"
+              ],
+              "examples": [
+                "We went out to buy bread.",
+                "She came here to help us."
+              ],
+              "detail": "to + 原形動詞可表示去做某件事的目的。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270107-q05",
+          "subject": "English",
+          "grammar": "into view",
+          "prompt": "The riders came ______ view near the forest.",
+          "options": [
+            "on",
+            "at",
+            "with",
+            "into"
+          ],
+          "answer": "into",
+          "explanation": "into view 表出現在視線中。",
+          "review": {
+            "translation": "騎馬的人在森林附近出現在視線中。",
+            "reasons": [
+              "不選 on：into view 是固定片語",
+              "不選 at：不是固定搭配",
+              "不選 with：表示一起",
+              "正確：into view 表出現在視線中。"
+            ],
+            "examples": [
+              "The moon came into view.",
+              "A boat sailed into view."
+            ],
+            "detail": "into view 表出現在視線中。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The train came ______ view as we waited.",
+            "options": [
+              "on",
+              "into",
+              "at",
+              "with"
+            ],
+            "answer": "into",
+            "explanation": "into view 表出現在視線中。",
+            "review": {
+              "translation": "我們等待時，火車映入眼簾。",
+              "reasons": [
+                "不選 on：into view 是固定片語",
+                "正確：into view 表出現在視線中。",
+                "不選 at：不是固定搭配",
+                "不選 with：表示一起"
+              ],
+              "examples": [
+                "The moon came into view.",
+                "A boat sailed into view."
+              ],
+              "detail": "into view 表出現在視線中。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word is the plural form of thief?",
+            "options": [
+              "thiefs",
+              "thieves",
+              "thief",
+              "thiefes"
+            ],
+            "answer": "thieves",
+            "explanation": "thief 複數改 f 為 ves，成 thieves。",
+            "review": {
+              "translation": "哪個詞是 thief（小偷）的複數？",
+              "reasons": [
+                "不選 thiefs：拼字不合",
+                "正確：thief 複數改 f 為 ves，成 thieves。",
+                "不選 thief：單數",
+                "不選 thiefes：拼字不合"
+              ],
+              "examples": [
+                "Two thieves ran away.",
+                "The thieves hid nearby."
+              ],
+              "detail": "thief 複數改 f 為 ves，成 thieves。"
+            }
+          },
+          "reading": {
+            "passage": "Ali Baba sees the leader standing by a large rock. When the leader says a special phrase, the rock opens. The group carries treasure inside.",
+            "prompt": "What opens after the leader speaks?",
+            "options": [
+              "A window.",
+              "A book.",
+              "The rock.",
+              "A bag."
+            ],
+            "answer": "The rock.",
+            "explanation": "岩石像門一樣打開。",
+            "review": {
+              "translation": "阿里巴巴看到首領站在大岩石旁。首領說出特殊詞語時，岩石打開，這群人把寶藏帶進去。",
+              "reasons": [
+                "不選 A window.：不是窗戶",
+                "不選 A book.：不是書",
+                "正確：岩石像門一樣打開。",
+                "不選 A bag.：不是袋子"
+              ],
+              "examples": [
+                "The moon came into view.",
+                "A boat sailed into view."
+              ],
+              "detail": "岩石像門一樣打開。"
+            }
+          },
+          "order": {
+            "text": "A bus slowly came into view.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "into view 表出現在視線中。",
+            "review": {
+              "translation": "一輛公車慢慢映入眼簾。",
+              "reasons": [],
+              "examples": [
+                "The moon came into view.",
+                "A boat sailed into view."
+              ],
+              "detail": "into view 表出現在視線中。"
+            }
+          },
+          "dictation": {
+            "text": "The ship sailed into view.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "into view 表出現在視線中。",
+            "review": {
+              "translation": "船駛入視線中。",
+              "reasons": [],
+              "examples": [
+                "The moon came into view.",
+                "A boat sailed into view."
+              ],
+              "detail": "into view 表出現在視線中。"
+            }
+          },
+          "listening": {
+            "text": "The train came into view as we waited.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "on",
+              "into",
+              "at",
+              "with"
+            ],
+            "answer": "into",
+            "explanation": "into view 表出現在視線中。",
+            "review": {
+              "translation": "我們等待時，火車映入眼簾。",
+              "reasons": [
+                "不選 on：into view 是固定片語",
+                "正確：into view 表出現在視線中。",
+                "不選 at：不是固定搭配",
+                "不選 with：表示一起"
+              ],
+              "examples": [
+                "The moon came into view.",
+                "A boat sailed into view."
+              ],
+              "detail": "into view 表出現在視線中。"
+            }
+          }
+        },
+        {
+          "id": "20270107-q06",
+          "subject": "English",
+          "grammar": "過去式不規則動詞 hide",
+          "prompt": "He ______ behind a tree when he heard the sound.",
+          "options": [
+            "hid",
+            "hide",
+            "hides",
+            "hiding"
+          ],
+          "answer": "hid",
+          "explanation": "hide 的過去式是 hid，表示藏起來。",
+          "review": {
+            "translation": "他聽到聲音時躲到樹後。",
+            "reasons": [
+              "正確：hide 的過去式是 hid，表示藏起來。",
+              "不選 hide：原形",
+              "不選 hides：現在單數",
+              "不選 hiding：缺限定動詞"
+            ],
+            "examples": [
+              "The cat hid under the bed.",
+              "He hid behind a chair."
+            ],
+            "detail": "hide 的過去式是 hid，表示藏起來。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The child ______ behind the door during the game.",
+            "options": [
+              "hide",
+              "hides",
+              "hid",
+              "hiding"
+            ],
+            "answer": "hid",
+            "explanation": "hide 的過去式是 hid，表示藏起來。",
+            "review": {
+              "translation": "那孩子遊戲時躲在門後。",
+              "reasons": [
+                "不選 hide：原形",
+                "不選 hides：現在單數",
+                "正確：hide 的過去式是 hid，表示藏起來。",
+                "不選 hiding：缺限定動詞"
+              ],
+              "examples": [
+                "The cat hid under the bed.",
+                "He hid behind a chair."
+              ],
+              "detail": "hide 的過去式是 hid，表示藏起來。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270107-q07",
+          "subject": "English",
+          "grammar": "home 當方向副詞",
+          "prompt": "He took a little gold ______.",
+          "options": [
+            "to home",
+            "home",
+            "at home",
+            "in home"
+          ],
+          "answer": "home",
+          "explanation": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。",
+          "review": {
+            "translation": "他帶了一點黃金回家。",
+            "reasons": [
+              "不選 to home：home 表方向時不加 to",
+              "正確：go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。",
+              "不選 at home：在家，並非回家的方向",
+              "不選 in home：非此用法"
+            ],
+            "examples": [
+              "Dad brought a cake home.",
+              "I went home after class."
+            ],
+            "detail": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I carried my schoolbag ______.",
+            "options": [
+              "to home",
+              "at home",
+              "in home",
+              "home"
+            ],
+            "answer": "home",
+            "explanation": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。",
+            "review": {
+              "translation": "我把書包帶回家。",
+              "reasons": [
+                "不選 to home：home 表方向時不加 to",
+                "不選 at home：在家，並非回家的方向",
+                "不選 in home：非此用法",
+                "正確：go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。"
+              ],
+              "examples": [
+                "Dad brought a cake home.",
+                "I went home after class."
+              ],
+              "detail": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "Tom took his new book home.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。",
+            "review": {
+              "translation": "Tom 把新書帶回家。",
+              "reasons": [],
+              "examples": [
+                "Dad brought a cake home.",
+                "I went home after class."
+              ],
+              "detail": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。"
+            }
+          },
+          "dictation": {
+            "text": "We carried the flowers home.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。",
+            "review": {
+              "translation": "我們把花帶回家。",
+              "reasons": [],
+              "examples": [
+                "Dad brought a cake home.",
+                "I went home after class."
+              ],
+              "detail": "go/take/bring/carry + (受詞) + home 表回家或帶回家；home 前不需 to。"
+            }
+          }
+        },
+        {
+          "id": "20270107-q08",
+          "subject": "English",
+          "grammar": "a little + 不可數名詞",
+          "prompt": "Ali Baba took just a ______ gold with him.",
+          "options": [
+            "few",
+            "many",
+            "little",
+            "several"
+          ],
+          "answer": "little",
+          "explanation": "a little 修飾不可數名詞，意思是一點。",
+          "review": {
+            "translation": "阿里巴巴只帶了一點黃金離開。",
+            "reasons": [
+              "不選 few：few 修飾可數複數",
+              "不選 many：不能修飾不可數名詞",
+              "正確：a little 修飾不可數名詞，意思是一點。",
+              "不選 several：修飾可數複數"
+            ],
+            "examples": [
+              "I need a little water.",
+              "She put a little salt in the soup."
+            ],
+            "detail": "a little 修飾不可數名詞，意思是一點。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "She added just a ______ sugar to the tea.",
+            "options": [
+              "little",
+              "few",
+              "many",
+              "several"
+            ],
+            "answer": "little",
+            "explanation": "a little 修飾不可數名詞，意思是一點。",
+            "review": {
+              "translation": "她只在茶裡加了一點糖。",
+              "reasons": [
+                "正確：a little 修飾不可數名詞，意思是一點。",
+                "不選 few：few 修飾可數複數",
+                "不選 many：不能修飾不可數名詞",
+                "不選 several：修飾可數複數"
+              ],
+              "examples": [
+                "I need a little water.",
+                "She put a little salt in the soup."
+              ],
+              "detail": "a little 修飾不可數名詞，意思是一點。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270107-q09",
+          "subject": "English",
+          "grammar": "didn't + 原形動詞",
+          "prompt": "The door didn't ______ when Cassim said the wrong words.",
+          "options": [
+            "opens",
+            "opened",
+            "opening",
+            "open"
+          ],
+          "answer": "open",
+          "explanation": "didn't 已表示過去，後面動詞要用原形。",
+          "review": {
+            "translation": "Cassim 說錯話時，門沒有打開。",
+            "reasons": [
+              "不選 opens：didn't 後不能加 s",
+              "不選 opened：didn't 後不用過去式",
+              "不選 opening：不是原形",
+              "正確：didn't 已表示過去，後面動詞要用原形。"
+            ],
+            "examples": [
+              "I didn't see him.",
+              "She didn't open the box."
+            ],
+            "detail": "didn't 已表示過去，後面動詞要用原形。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "The box didn't ______ when I pressed the button.",
+            "options": [
+              "opens",
+              "open",
+              "opened",
+              "opening"
+            ],
+            "answer": "open",
+            "explanation": "didn't 已表示過去，後面動詞要用原形。",
+            "review": {
+              "translation": "我按按鈕時，盒子沒有打開。",
+              "reasons": [
+                "不選 opens：didn't 後不能加 s",
+                "正確：didn't 已表示過去，後面動詞要用原形。",
+                "不選 opened：didn't 後不用過去式",
+                "不選 opening：不是原形"
+              ],
+              "examples": [
+                "I didn't see him.",
+                "She didn't open the box."
+              ],
+              "detail": "didn't 已表示過去，後面動詞要用原形。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "The box didn't open when I pressed the button.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "opens",
+              "open",
+              "opened",
+              "opening"
+            ],
+            "answer": "open",
+            "explanation": "didn't 已表示過去，後面動詞要用原形。",
+            "review": {
+              "translation": "我按按鈕時，盒子沒有打開。",
+              "reasons": [
+                "不選 opens：didn't 後不能加 s",
+                "正確：didn't 已表示過去，後面動詞要用原形。",
+                "不選 opened：didn't 後不用過去式",
+                "不選 opening：不是原形"
+              ],
+              "examples": [
+                "I didn't see him.",
+                "She didn't open the box."
+              ],
+              "detail": "didn't 已表示過去，後面動詞要用原形。"
+            }
+          }
+        },
+        {
+          "id": "20270107-q10",
+          "subject": "English",
+          "grammar": "forget + 名詞",
+          "prompt": "Cassim ______ the magic words when he wanted to leave.",
+          "options": [
+            "forgot",
+            "forget",
+            "forgets",
+            "forgetting"
+          ],
+          "answer": "forgot",
+          "explanation": "forget 表忘記，過去式為 forgot；後面可接忘記的事物。",
+          "review": {
+            "translation": "Cassim 想離開時忘了魔法咒語。",
+            "reasons": [
+              "正確：forget 表忘記，過去式為 forgot；後面可接忘記的事物。",
+              "不選 forget：現在原形",
+              "不選 forgets：現在第三人稱",
+              "不選 forgetting：缺限定動詞"
+            ],
+            "examples": [
+              "I forgot my keys yesterday.",
+              "He forgot her name."
+            ],
+            "detail": "forget 表忘記，過去式為 forgot；後面可接忘記的事物。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Tom ______ his password yesterday.",
+            "options": [
+              "forget",
+              "forgets",
+              "forgot",
+              "forgetting"
+            ],
+            "answer": "forgot",
+            "explanation": "forget 表忘記，過去式為 forgot；後面可接忘記的事物。",
+            "review": {
+              "translation": "Tom 昨天忘了密碼。",
+              "reasons": [
+                "不選 forget：現在原形",
+                "不選 forgets：現在第三人稱",
+                "正確：forget 表忘記，過去式為 forgot；後面可接忘記的事物。",
+                "不選 forgetting：缺限定動詞"
+              ],
+              "examples": [
+                "I forgot my keys yesterday.",
+                "He forgot her name."
+              ],
+              "detail": "forget 表忘記，過去式為 forgot；後面可接忘記的事物。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which adjective means all of something?",
+            "options": [
+              "tiny",
+              "empty",
+              "whole",
+              "formal"
+            ],
+            "answer": "whole",
+            "explanation": "whole 表整個。",
+            "review": {
+              "translation": "哪個形容詞指整個、全部的？",
+              "reasons": [
+                "不選 tiny：極小的",
+                "不選 empty：空的",
+                "正確：whole 表整個。",
+                "不選 formal：正式的"
+              ],
+              "examples": [
+                "We read the whole book.",
+                "He cleaned the whole room."
+              ],
+              "detail": "whole 表整個。"
+            }
+          },
+          "reading": {
+            "passage": "Cassim hears about the treasure from his brother. He enters the cave and gathers gold. When he wants to go out, he cannot remember the magic words.",
+            "prompt": "Why can't Cassim open the door?",
+            "options": [
+              "He loses a key.",
+              "He falls asleep.",
+              "He breaks a lamp.",
+              "He forgets the magic words."
+            ],
+            "answer": "He forgets the magic words.",
+            "explanation": "他忘記咒語。",
+            "review": {
+              "translation": "Cassim 從他的兄弟那裡聽到寶藏的事。他進入洞穴收集黃金。想離開時，他記不起咒語。",
+              "reasons": [
+                "不選 He loses a key.：不是弄丟鑰匙",
+                "不選 He falls asleep.：沒有睡著",
+                "不選 He breaks a lamp.：沒有打破燈",
+                "正確：他忘記咒語。"
+              ],
+              "examples": [
+                "I forgot my keys yesterday.",
+                "He forgot her name."
+              ],
+              "detail": "他忘記咒語。"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "2027-01-08",
+      "title": "01/08 阿里巴巴與四十大盜（下）｜Ali Baba and the Forty Thieves",
+      "bossName": "符印幻獸",
+      "questions": [
+        {
+          "id": "20270108-q01",
+          "subject": "English",
+          "grammar": "was going to + 原形動詞",
+          "prompt": "Cassim was going to ______ the cave with the treasure.",
+          "options": [
+            "leave",
+            "leaves",
+            "left",
+            "leaving"
+          ],
+          "answer": "leave",
+          "explanation": "was/were going to + V 表過去原本的打算。",
+          "review": {
+            "translation": "Cassim 原本打算帶著寶物離開洞穴。",
+            "reasons": [
+              "正確：was/were going to + V 表過去原本的打算。",
+              "不選 leaves：to 後不加 s",
+              "不選 left：過去式不合",
+              "不選 leaving：to 後要原形"
+            ],
+            "examples": [
+              "I was going to call you.",
+              "They were going to visit the park."
+            ],
+            "detail": "was/were going to + V 表過去原本的打算。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "She was going to ______ the house at noon.",
+            "options": [
+              "leaves",
+              "left",
+              "leave",
+              "leaving"
+            ],
+            "answer": "leave",
+            "explanation": "was/were going to + V 表過去原本的打算。",
+            "review": {
+              "translation": "她原本打算中午離開家。",
+              "reasons": [
+                "不選 leaves：to 後不加 s",
+                "不選 left：過去式不合",
+                "正確：was/were going to + V 表過去原本的打算。",
+                "不選 leaving：to 後要原形"
+              ],
+              "examples": [
+                "I was going to call you.",
+                "They were going to visit the park."
+              ],
+              "detail": "was/were going to + V 表過去原本的打算。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "order": {
+            "text": "She was going to visit her aunt.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "was/were going to + V 表過去原本的打算。",
+            "review": {
+              "translation": "她原本打算去拜訪阿姨。",
+              "reasons": [],
+              "examples": [
+                "I was going to call you.",
+                "They were going to visit the park."
+              ],
+              "detail": "was/were going to + V 表過去原本的打算。"
+            }
+          },
+          "dictation": {
+            "text": "I was going to buy some fruit.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "was/were going to + V 表過去原本的打算。",
+            "review": {
+              "translation": "我原本打算買些水果。",
+              "reasons": [],
+              "examples": [
+                "I was going to call you.",
+                "They were going to visit the park."
+              ],
+              "detail": "was/were going to + V 表過去原本的打算。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q02",
+          "subject": "English",
+          "grammar": "過去進行式＋when",
+          "prompt": "Morgiana was ______ when she noticed the mark.",
+          "options": [
+            "walk",
+            "walking",
+            "walks",
+            "walked"
+          ],
+          "answer": "walking",
+          "explanation": "was/were + V-ing 表當時正在做的事，when 接另一動作。",
+          "review": {
+            "translation": "Morgiana 當時正在走路，突然注意到記號。",
+            "reasons": [
+              "不選 walk：不是進行式",
+              "正確：was/were + V-ing 表當時正在做的事，when 接另一動作。",
+              "不選 walks：現在第三人稱",
+              "不選 walked：不是 V-ing"
+            ],
+            "examples": [
+              "The children were playing when it rained.",
+              "I was drawing when he called."
+            ],
+            "detail": "was/were + V-ing 表當時正在做的事，when 接另一動作。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "He was ______ when his friend waved.",
+            "options": [
+              "walk",
+              "walks",
+              "walked",
+              "walking"
+            ],
+            "answer": "walking",
+            "explanation": "was/were + V-ing 表當時正在做的事，when 接另一動作。",
+            "review": {
+              "translation": "他當時正在走路，朋友向他揮手。",
+              "reasons": [
+                "不選 walk：不是進行式",
+                "不選 walks：現在第三人稱",
+                "不選 walked：不是 V-ing",
+                "正確：was/were + V-ing 表當時正在做的事，when 接另一動作。"
+              ],
+              "examples": [
+                "The children were playing when it rained.",
+                "I was drawing when he called."
+              ],
+              "detail": "was/were + V-ing 表當時正在做的事，when 接另一動作。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "listening": {
+            "text": "He was walking when his friend waved.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "walk",
+              "walks",
+              "walked",
+              "walking"
+            ],
+            "answer": "walking",
+            "explanation": "was/were + V-ing 表當時正在做的事，when 接另一動作。",
+            "review": {
+              "translation": "他當時正在走路，朋友向他揮手。",
+              "reasons": [
+                "不選 walk：不是進行式",
+                "不選 walks：現在第三人稱",
+                "不選 walked：不是 V-ing",
+                "正確：was/were + V-ing 表當時正在做的事，when 接另一動作。"
+              ],
+              "examples": [
+                "The children were playing when it rained.",
+                "I was drawing when he called."
+              ],
+              "detail": "was/were + V-ing 表當時正在做的事，when 接另一動作。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q03",
+          "subject": "English",
+          "grammar": "不定代名詞＋else",
+          "prompt": "The leader wanted to try something ______ after the first plan failed.",
+          "options": [
+            "other",
+            "another",
+            "else",
+            "others"
+          ],
+          "answer": "else",
+          "explanation": "something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+          "review": {
+            "translation": "第一個計畫失敗後，首領想試試別的辦法。",
+            "reasons": [
+              "不選 other：通常放名詞前",
+              "不選 another：不能放在 something 後",
+              "正確：something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+              "不選 others：複數代名詞不合"
+            ],
+            "examples": [
+              "Would you like something else?",
+              "I don't want anything else."
+            ],
+            "detail": "something、anything、nothing 等不定代名詞後接 else，指其他事物。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I finished my work. I want to do something ______.",
+            "options": [
+              "else",
+              "other",
+              "another",
+              "others"
+            ],
+            "answer": "else",
+            "explanation": "something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+            "review": {
+              "translation": "我完成工作了，想做些別的事。",
+              "reasons": [
+                "正確：something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+                "不選 other：通常放名詞前",
+                "不選 another：不能放在 something 後",
+                "不選 others：複數代名詞不合"
+              ],
+              "examples": [
+                "Would you like something else?",
+                "I don't want anything else."
+              ],
+              "detail": "something、anything、nothing 等不定代名詞後接 else，指其他事物。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means a place like a large hole in a mountain?",
+            "options": [
+              "cave",
+              "symbol",
+              "finger",
+              "jewel"
+            ],
+            "answer": "cave",
+            "explanation": "cave 是洞穴。",
+            "review": {
+              "translation": "哪個詞指山中像大洞的地方？",
+              "reasons": [
+                "正確：cave 是洞穴。",
+                "不選 symbol：符號",
+                "不選 finger：手指",
+                "不選 jewel：珠寶"
+              ],
+              "examples": [
+                "A bat flew out of the cave.",
+                "The cave was dark."
+              ],
+              "detail": "cave 是洞穴。"
+            }
+          },
+          "order": {
+            "text": "We want to try something else.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+            "review": {
+              "translation": "我們想試試別的東西。",
+              "reasons": [],
+              "examples": [
+                "Would you like something else?",
+                "I don't want anything else."
+              ],
+              "detail": "something、anything、nothing 等不定代名詞後接 else，指其他事物。"
+            }
+          },
+          "dictation": {
+            "text": "Do you need anything else?",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "something、anything、nothing 等不定代名詞後接 else，指其他事物。",
+            "review": {
+              "translation": "你還需要別的東西嗎？",
+              "reasons": [],
+              "examples": [
+                "Would you like something else?",
+                "I don't want anything else."
+              ],
+              "detail": "something、anything、nothing 等不定代名詞後接 else，指其他事物。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q04",
+          "subject": "English",
+          "grammar": "疑問詞＋else",
+          "prompt": "Who ______ knows the secret?",
+          "options": [
+            "other",
+            "another",
+            "others",
+            "else"
+          ],
+          "answer": "else",
+          "explanation": "who/where/what + else 表還有誰、別的地方或別的什麼。",
+          "review": {
+            "translation": "還有誰知道這個秘密？",
+            "reasons": [
+              "不選 other：不能此處單獨放在 who 後",
+              "不選 another：不是此搭配",
+              "不選 others：不接 who",
+              "正確：who/where/what + else 表還有誰、別的地方或別的什麼。"
+            ],
+            "examples": [
+              "Who else wants a ticket?",
+              "What else can you see?"
+            ],
+            "detail": "who/where/what + else 表還有誰、別的地方或別的什麼。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "Who ______ will come to our party?",
+            "options": [
+              "other",
+              "else",
+              "another",
+              "others"
+            ],
+            "answer": "else",
+            "explanation": "who/where/what + else 表還有誰、別的地方或別的什麼。",
+            "review": {
+              "translation": "還有誰會來我們的派對？",
+              "reasons": [
+                "不選 other：不能此處單獨放在 who 後",
+                "正確：who/where/what + else 表還有誰、別的地方或別的什麼。",
+                "不選 another：不是此搭配",
+                "不選 others：不接 who"
+              ],
+              "examples": [
+                "Who else wants a ticket?",
+                "What else can you see?"
+              ],
+              "detail": "who/where/what + else 表還有誰、別的地方或別的什麼。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270108-q05",
+          "subject": "English",
+          "grammar": "which 間接問句",
+          "prompt": "I can't tell ______ house is Ali Baba's.",
+          "options": [
+            "which",
+            "who",
+            "where",
+            "how"
+          ],
+          "answer": "which",
+          "explanation": "which + 名詞 + 直述語序，用來詢問哪一個。",
+          "review": {
+            "translation": "我分辨不出哪間房子是阿里巴巴的。",
+            "reasons": [
+              "正確：which + 名詞 + 直述語序，用來詢問哪一個。",
+              "不選 who：問人，後面不能直接接 house/bag",
+              "不選 where：問地點，不修飾名詞",
+              "不選 how：問方法"
+            ],
+            "examples": [
+              "I know which bag is yours.",
+              "Tell me which book you want."
+            ],
+            "detail": "which + 名詞 + 直述語序，用來詢問哪一個。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I don't know ______ bag is yours.",
+            "options": [
+              "who",
+              "where",
+              "which",
+              "how"
+            ],
+            "answer": "which",
+            "explanation": "which + 名詞 + 直述語序，用來詢問哪一個。",
+            "review": {
+              "translation": "我不知道哪個袋子是你的。",
+              "reasons": [
+                "不選 who：問人，後面不能直接接 house/bag",
+                "不選 where：問地點，不修飾名詞",
+                "正確：which + 名詞 + 直述語序，用來詢問哪一個。",
+                "不選 how：問方法"
+              ],
+              "examples": [
+                "I know which bag is yours.",
+                "Tell me which book you want."
+              ],
+              "detail": "which + 名詞 + 直述語序，用來詢問哪一個。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "reading": {
+            "passage": "The thieves want to find Ali Baba because he has learned their secret. They put a mark on his house. Morgiana sees that mark.",
+            "prompt": "Why are the thieves looking for Ali Baba?",
+            "options": [
+              "He has their horse.",
+              "He sold their food.",
+              "He is their teacher.",
+              "He knows their secret."
+            ],
+            "answer": "He knows their secret.",
+            "explanation": "他知道盜賊的秘密。",
+            "review": {
+              "translation": "盜賊想找到阿里巴巴，因為他知道了他們的秘密。他們在他的房子上做記號。Morgiana 看到了記號。",
+              "reasons": [
+                "不選 He has their horse.：未提馬",
+                "不選 He sold their food.：未提食物",
+                "不選 He is their teacher.：不是老師",
+                "正確：他知道盜賊的秘密。"
+              ],
+              "examples": [
+                "I know which bag is yours.",
+                "Tell me which book you want."
+              ],
+              "detail": "他知道盜賊的秘密。"
+            }
+          },
+          "order": {
+            "text": "I know which hat is yours.",
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "which + 名詞 + 直述語序，用來詢問哪一個。",
+            "review": {
+              "translation": "我知道哪頂帽子是你的。",
+              "reasons": [],
+              "examples": [
+                "I know which bag is yours.",
+                "Tell me which book you want."
+              ],
+              "detail": "which + 名詞 + 直述語序，用來詢問哪一個。"
+            }
+          },
+          "dictation": {
+            "text": "Tell me which picture you like.",
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "which + 名詞 + 直述語序，用來詢問哪一個。",
+            "review": {
+              "translation": "告訴我你喜歡哪張圖片。",
+              "reasons": [],
+              "examples": [
+                "I know which bag is yours.",
+                "Tell me which book you want."
+              ],
+              "detail": "which + 名詞 + 直述語序，用來詢問哪一個。"
+            }
+          },
+          "listening": {
+            "text": "I don't know which bag is yours.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "who",
+              "where",
+              "which",
+              "how"
+            ],
+            "answer": "which",
+            "explanation": "which + 名詞 + 直述語序，用來詢問哪一個。",
+            "review": {
+              "translation": "我不知道哪個袋子是你的。",
+              "reasons": [
+                "不選 who：問人，後面不能直接接 house/bag",
+                "不選 where：問地點，不修飾名詞",
+                "正確：which + 名詞 + 直述語序，用來詢問哪一個。",
+                "不選 how：問方法"
+              ],
+              "examples": [
+                "I know which bag is yours.",
+                "Tell me which book you want."
+              ],
+              "detail": "which + 名詞 + 直述語序，用來詢問哪一個。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q06",
+          "subject": "English",
+          "grammar": "間接問句語序",
+          "prompt": "I can't tell which house ______ his.",
+          "options": [
+            "are",
+            "is",
+            "am",
+            "be"
+          ],
+          "answer": "is",
+          "explanation": "在 know/tell 後接 which 問句時，使用直述語序。",
+          "review": {
+            "translation": "我無法分辨哪間房子是他的。",
+            "reasons": [
+              "不選 are：house/phone 單數",
+              "正確：在 know/tell 後接 which 問句時，使用直述語序。",
+              "不選 am：只搭配 I",
+              "不選 be：不是正確限定動詞"
+            ],
+            "examples": [
+              "I know which key works.",
+              "Tell me which bus we need."
+            ],
+            "detail": "在 know/tell 後接 which 問句時，使用直述語序。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "I don't know which phone ______ hers.",
+            "options": [
+              "are",
+              "am",
+              "be",
+              "is"
+            ],
+            "answer": "is",
+            "explanation": "在 know/tell 後接 which 問句時，使用直述語序。",
+            "review": {
+              "translation": "我不知道哪支手機是她的。",
+              "reasons": [
+                "不選 are：house/phone 單數",
+                "不選 am：只搭配 I",
+                "不選 be：不是正確限定動詞",
+                "正確：在 know/tell 後接 which 問句時，使用直述語序。"
+              ],
+              "examples": [
+                "I know which key works.",
+                "Tell me which bus we need."
+              ],
+              "detail": "在 know/tell 後接 which 問句時，使用直述語序。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270108-q07",
+          "subject": "English",
+          "grammar": "plan to + 原形動詞",
+          "prompt": "The thieves planned ______ later.",
+          "options": [
+            "returning",
+            "returned",
+            "to return",
+            "returns"
+          ],
+          "answer": "to return",
+          "explanation": "plan to + 原形動詞 表打算做某事。",
+          "review": {
+            "translation": "盜賊計畫稍後回來。",
+            "reasons": [
+              "不選 returning：不合此 plan 搭配",
+              "不選 returned：過去式",
+              "正確：plan to + 原形動詞 表打算做某事。",
+              "不選 returns：第三人稱現在式"
+            ],
+            "examples": [
+              "We plan to visit the zoo.",
+              "She plans to read a story."
+            ],
+            "detail": "plan to + 原形動詞 表打算做某事。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We plan ______ after lunch.",
+            "options": [
+              "to return",
+              "returning",
+              "returned",
+              "returns"
+            ],
+            "answer": "to return",
+            "explanation": "plan to + 原形動詞 表打算做某事。",
+            "review": {
+              "translation": "我們計畫午餐後回來。",
+              "reasons": [
+                "正確：plan to + 原形動詞 表打算做某事。",
+                "不選 returning：不合此 plan 搭配",
+                "不選 returned：過去式",
+                "不選 returns：第三人稱現在式"
+              ],
+              "examples": [
+                "We plan to visit the zoo.",
+                "She plans to read a story."
+              ],
+              "detail": "plan to + 原形動詞 表打算做某事。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        },
+        {
+          "id": "20270108-q08",
+          "subject": "English",
+          "grammar": "the same + 單數名詞",
+          "prompt": "She marked several doors with ______ symbol.",
+          "options": [
+            "same",
+            "a same",
+            "some same",
+            "the same"
+          ],
+          "answer": "the same",
+          "explanation": "the same + 名詞表示相同的事物。",
+          "review": {
+            "translation": "她用相同的符號標記了幾扇門。",
+            "reasons": [
+              "不選 same：此搭配需 the",
+              "不選 a same：same 前慣用 the",
+              "不選 some same：不合此結構",
+              "正確：the same + 名詞表示相同的事物。"
+            ],
+            "examples": [
+              "We wore the same color.",
+              "They chose the same book."
+            ],
+            "detail": "the same + 名詞表示相同的事物。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We drew pictures with ______ symbol in the corner.",
+            "options": [
+              "same",
+              "the same",
+              "a same",
+              "some same"
+            ],
+            "answer": "the same",
+            "explanation": "the same + 名詞表示相同的事物。",
+            "review": {
+              "translation": "我們在圖畫角落畫了相同的符號。",
+              "reasons": [
+                "不選 same：此搭配需 the",
+                "正確：the same + 名詞表示相同的事物。",
+                "不選 a same：same 前慣用 the",
+                "不選 some same：不合此結構"
+              ],
+              "examples": [
+                "We wore the same color.",
+                "They chose the same book."
+              ],
+              "detail": "the same + 名詞表示相同的事物。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which word means a sign that stands for an idea or thing?",
+            "options": [
+              "whisper",
+              "symbol",
+              "oil",
+              "thief"
+            ],
+            "answer": "symbol",
+            "explanation": "symbol 表符號或象徵。",
+            "review": {
+              "translation": "哪個詞指代表概念或事物的記號？",
+              "reasons": [
+                "不選 whisper：低聲說話",
+                "正確：symbol 表符號或象徵。",
+                "不選 oil：油",
+                "不選 thief：小偷"
+              ],
+              "examples": [
+                "A heart is a symbol of love.",
+                "Draw a symbol on the paper."
+              ],
+              "detail": "symbol 表符號或象徵。"
+            }
+          },
+          "reading": {
+            "passage": "Morgiana copies the mark onto several other houses. When the thieves see the marks, they no longer know which house is the right one.",
+            "prompt": "Why does Morgiana copy the mark?",
+            "options": [
+              "To paint a picture for school.",
+              "To help them find the right house.",
+              "To confuse the thieves.",
+              "To sell the houses."
+            ],
+            "answer": "To confuse the thieves.",
+            "explanation": "她用相同記號讓盜賊無法辨認。",
+            "review": {
+              "translation": "Morgiana 把記號複製到好幾間其他房子。盜賊看到記號後已不知道哪間才是正確的房子。",
+              "reasons": [
+                "不選 To paint a picture for school.：不是學校作業",
+                "不選 To help them find the right house.：結果相反",
+                "正確：她用相同記號讓盜賊無法辨認。",
+                "不選 To sell the houses.：不是賣房子"
+              ],
+              "examples": [
+                "We wore the same color.",
+                "They chose the same book."
+              ],
+              "detail": "她用相同記號讓盜賊無法辨認。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q09",
+          "subject": "English",
+          "grammar": "find + 受詞 + V-ing",
+          "prompt": "She found the thieves ______ inside the jars.",
+          "options": [
+            "hiding",
+            "hide",
+            "hides",
+            "to hide"
+          ],
+          "answer": "hiding",
+          "explanation": "find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+          "review": {
+            "translation": "她發現盜賊正藏在罐子裡。",
+            "reasons": [
+              "正確：find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+              "不選 hide：此處表示發現正在做的事，用 V-ing",
+              "不選 hides：不是補語形式",
+              "不選 to hide：不合此 find 搭配"
+            ],
+            "examples": [
+              "I found my cat sleeping.",
+              "She found him reading."
+            ],
+            "detail": "find + 人/物 + V-ing 表發現某人或某物正在做某事。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "We found the kitten ______ under the bed.",
+            "options": [
+              "hide",
+              "hides",
+              "hiding",
+              "to hide"
+            ],
+            "answer": "hiding",
+            "explanation": "find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+            "review": {
+              "translation": "我們發現小貓正躲在床下。",
+              "reasons": [
+                "不選 hide：此處表示發現正在做的事，用 V-ing",
+                "不選 hides：不是補語形式",
+                "正確：find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+                "不選 to hide：不合此 find 搭配"
+              ],
+              "examples": [
+                "I found my cat sleeping.",
+                "She found him reading."
+              ],
+              "detail": "find + 人/物 + V-ing 表發現某人或某物正在做某事。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          },
+          "vocab": {
+            "prompt": "Which verb means to speak very quietly?",
+            "options": [
+              "demand",
+              "shout",
+              "whisper",
+              "mark"
+            ],
+            "answer": "whisper",
+            "explanation": "whisper 表低語。",
+            "review": {
+              "translation": "哪個動詞表示非常小聲地說話？",
+              "reasons": [
+                "不選 demand：強烈要求",
+                "不選 shout：大喊",
+                "正確：whisper 表低語。",
+                "不選 mark：做記號"
+              ],
+              "examples": [
+                "Please whisper in the library.",
+                "He whispered to his friend."
+              ],
+              "detail": "whisper 表低語。"
+            }
+          },
+          "reading": {
+            "passage": "Morgiana hears quiet voices coming from large jars. She realizes that people are hiding inside and manages to drive them away. Ali Baba thanks her.",
+            "prompt": "How does Ali Baba feel about Morgiana's help?",
+            "options": [
+              "Angry with her.",
+              "Bored with her.",
+              "Afraid of her.",
+              "Thankful."
+            ],
+            "answer": "Thankful.",
+            "explanation": "阿里巴巴向她道謝。",
+            "review": {
+              "translation": "Morgiana 聽見大罐子裡傳出低語。她發現有人藏在裡面，成功趕走他們。阿里巴巴感謝她。",
+              "reasons": [
+                "不選 Angry with her.：他道謝",
+                "不選 Bored with her.：未提無聊",
+                "不選 Afraid of her.：未表示害怕她",
+                "正確：阿里巴巴向她道謝。"
+              ],
+              "examples": [
+                "I found my cat sleeping.",
+                "She found him reading."
+              ],
+              "detail": "阿里巴巴向她道謝。"
+            }
+          },
+          "listening": {
+            "text": "We found the kitten hiding under the bed.",
+            "prompt": "Listen and choose the word or phrase you hear.",
+            "options": [
+              "hide",
+              "hides",
+              "hiding",
+              "to hide"
+            ],
+            "answer": "hiding",
+            "explanation": "find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+            "review": {
+              "translation": "我們發現小貓正躲在床下。",
+              "reasons": [
+                "不選 hide：此處表示發現正在做的事，用 V-ing",
+                "不選 hides：不是補語形式",
+                "正確：find + 人/物 + V-ing 表發現某人或某物正在做某事。",
+                "不選 to hide：不合此 find 搭配"
+              ],
+              "examples": [
+                "I found my cat sleeping.",
+                "She found him reading."
+              ],
+              "detail": "find + 人/物 + V-ing 表發現某人或某物正在做某事。"
+            }
+          }
+        },
+        {
+          "id": "20270108-q10",
+          "subject": "English",
+          "grammar": "from then on",
+          "prompt": "______ then on, Ali Baba and his family lived happily.",
+          "options": [
+            "At",
+            "From",
+            "On",
+            "To"
+          ],
+          "answer": "From",
+          "explanation": "from then on 表從那時起。",
+          "review": {
+            "translation": "從那時起，阿里巴巴和家人過著幸福的生活。",
+            "reasons": [
+              "不選 At：at that time 表當時，非此片語",
+              "正確：from then on 表從那時起。",
+              "不選 On：不合固定搭配",
+              "不選 To：表示方向"
+            ],
+            "examples": [
+              "From then on, we walked to school.",
+              "From then on, he studied every day."
+            ],
+            "detail": "from then on 表從那時起。"
+          },
+          "hint": "作答後檢視句意與解析。",
+          "twin": {
+            "prompt": "______ then on, the two friends met every week.",
+            "options": [
+              "At",
+              "On",
+              "To",
+              "From"
+            ],
+            "answer": "From",
+            "explanation": "from then on 表從那時起。",
+            "review": {
+              "translation": "從那時起，兩位朋友每週見面。",
+              "reasons": [
+                "不選 At：at that time 表當時，非此片語",
+                "不選 On：不合固定搭配",
+                "不選 To：表示方向",
+                "正確：from then on 表從那時起。"
+              ],
+              "examples": [
+                "From then on, we walked to school.",
+                "From then on, he studied every day."
+              ],
+              "detail": "from then on 表從那時起。"
+            },
+            "hint": "作答後檢視句意與解析。"
+          }
+        }
+      ]
     }
   ],
   "tracks": {
@@ -9169,6 +13529,490 @@
             ]
           }
         }
+      }
+    }
+  },
+  "weeks": {
+    "2027-01-04": {
+      "challenge": {
+        "schema": 1,
+        "questions": [
+          {
+            "id": "20270104-wc01",
+            "type": "grammar",
+            "sourceDate": "2027-01-04",
+            "sourceIds": [
+              "20270104-q03"
+            ],
+            "prompt": "Don't ______ the hot pan.",
+            "explanation": "Don't + 原形動詞 表不要做某事。",
+            "options": [
+              "touch",
+              "touches",
+              "touching",
+              "touched"
+            ],
+            "answer": "touch",
+            "review": {
+              "translation": "不要碰那個熱平底鍋。",
+              "reasons": [
+                "正確：Don't + 原形動詞 表不要做某事。",
+                "不選 touches：祈使句後不加 s",
+                "不選 touching：非原形",
+                "不選 touched：過去式"
+              ],
+              "examples": [
+                "Don't run here.",
+                "Don't open that drawer."
+              ],
+              "detail": "Don't + 原形動詞 表不要做某事。"
+            }
+          },
+          {
+            "id": "20270104-wc02",
+            "type": "grammar",
+            "sourceDate": "2027-01-05",
+            "sourceIds": [
+              "20270105-q01"
+            ],
+            "prompt": "We celebrate birthdays ______ different ways.",
+            "explanation": "in different ways 表以不同方式。",
+            "options": [
+              "on",
+              "at",
+              "in",
+              "to"
+            ],
+            "answer": "in",
+            "review": {
+              "translation": "我們以不同的方式慶祝生日。",
+              "reasons": [
+                "不選 on：不搭配 ways 表方式",
+                "不選 at：表時間或地點",
+                "正確：in different ways 表以不同方式。",
+                "不選 to：表方向"
+              ],
+              "examples": [
+                "They cook in simple ways.",
+                "We study in new ways."
+              ],
+              "detail": "in different ways 表以不同方式。"
+            }
+          },
+          {
+            "id": "20270104-wc03",
+            "type": "grammar",
+            "sourceDate": "2027-01-06",
+            "sourceIds": [
+              "20270106-q01"
+            ],
+            "prompt": "Start by ______ your name on the paper.",
+            "explanation": "start by + V-ing 表從做某事開始。",
+            "options": [
+              "writing",
+              "write",
+              "writes",
+              "wrote"
+            ],
+            "answer": "writing",
+            "review": {
+              "translation": "先把你的名字寫在紙上。",
+              "reasons": [
+                "正確：start by + V-ing 表從做某事開始。",
+                "不選 write：介系詞 by 後接 V-ing",
+                "不選 writes：非此用法",
+                "不選 wrote：過去式"
+              ],
+              "examples": [
+                "Start by looking at the map.",
+                "Start by counting the cards."
+              ],
+              "detail": "start by + V-ing 表從做某事開始。"
+            }
+          },
+          {
+            "id": "20270104-wc04",
+            "type": "grammar",
+            "sourceDate": "2027-01-07",
+            "sourceIds": [
+              "20270107-q01"
+            ],
+            "prompt": "We were ______ lunch when the phone rang.",
+            "explanation": "were + V-ing 表過去正在做的事。",
+            "options": [
+              "have",
+              "has",
+              "having",
+              "had"
+            ],
+            "answer": "having",
+            "review": {
+              "translation": "電話響時我們正在吃午餐。",
+              "reasons": [
+                "不選 have：過去進行式用 V-ing",
+                "不選 has：現在第三人稱",
+                "正確：were + V-ing 表過去正在做的事。",
+                "不選 had：不是進行式"
+              ],
+              "examples": [
+                "They were walking when it snowed.",
+                "I was eating when she came."
+              ],
+              "detail": "were + V-ing 表過去正在做的事。"
+            }
+          },
+          {
+            "id": "20270104-wc05",
+            "type": "vocab",
+            "sourceDate": "2027-01-04",
+            "sourceIds": [
+              "20270104-q08"
+            ],
+            "prompt": "Which word means a small amount of food taken into the mouth at once?",
+            "explanation": "bite 此處作名詞，是一口食物。",
+            "options": [
+              "bite",
+              "palm",
+              "finger",
+              "sauce"
+            ],
+            "answer": "bite",
+            "review": {
+              "translation": "哪個詞表示一次放入口中的一小口食物？",
+              "reasons": [
+                "正確：bite 此處作名詞，是一口食物。",
+                "不選 palm：手掌",
+                "不選 finger：手指",
+                "不選 sauce：醬汁"
+              ],
+              "examples": [
+                "Take a bite of the apple.",
+                "She ate it in one bite."
+              ],
+              "detail": "bite 此處作名詞，是一口食物。"
+            }
+          },
+          {
+            "id": "20270104-wc06",
+            "type": "vocab",
+            "sourceDate": "2027-01-08",
+            "sourceIds": [
+              "20270108-q08"
+            ],
+            "prompt": "Which verb means to put a sign on something?",
+            "explanation": "mark 表做記號。",
+            "options": [
+              "hide",
+              "mark",
+              "greet",
+              "mix"
+            ],
+            "answer": "mark",
+            "review": {
+              "translation": "哪個動詞表示在東西上做記號？",
+              "reasons": [
+                "不選 hide：隱藏",
+                "正確：mark 表做記號。",
+                "不選 greet：問候",
+                "不選 mix：混合"
+              ],
+              "examples": [
+                "Mark your answer on the page.",
+                "He marked his bag with a sticker."
+              ],
+              "detail": "mark 表做記號。"
+            }
+          },
+          {
+            "id": "20270104-wc07",
+            "type": "reading",
+            "sourceDate": "2027-01-07",
+            "sourceIds": [
+              "20270107-q09"
+            ],
+            "prompt": "Why does Cassim need the special phrase?",
+            "explanation": "他需要說出正確詞語才能打開入口。",
+            "options": [
+              "To order lunch.",
+              "To open the entrance.",
+              "To greet a friend.",
+              "To count the bags."
+            ],
+            "answer": "To open the entrance.",
+            "review": {
+              "translation": "Cassim 進入洞穴，但入口關上了。他試著說不同食物的名字，卻毫無動靜。",
+              "reasons": [
+                "不選 To order lunch.：不是點午餐",
+                "正確：他需要說出正確詞語才能打開入口。",
+                "不選 To greet a friend.：不是問候朋友",
+                "不選 To count the bags.：不是數袋子"
+              ],
+              "examples": [
+                "The door opened slowly.",
+                "She remembered the words."
+              ],
+              "detail": "他需要說出正確詞語才能打開入口。"
+            },
+            "passage": "Cassim enters the cave, but the entrance closes. He tries different food names, and nothing happens."
+          },
+          {
+            "id": "20270104-wc08",
+            "type": "listening",
+            "sourceDate": "2027-01-06",
+            "sourceIds": [
+              "20270106-q02"
+            ],
+            "prompt": "Listen and choose the word you hear.",
+            "explanation": "I wonder if 表我想知道是否……。",
+            "options": [
+              "what",
+              "if",
+              "who",
+              "where"
+            ],
+            "answer": "if",
+            "review": {
+              "translation": "我想知道他是否今天會來。",
+              "reasons": [
+                "不選 what：疑問詞 what",
+                "正確：I wonder if 表我想知道是否……。",
+                "不選 who：疑問詞 who",
+                "不選 where：疑問詞 where"
+              ],
+              "examples": [
+                "I wonder if it is cold.",
+                "I wonder if you have time."
+              ],
+              "detail": "I wonder if 表我想知道是否……。"
+            },
+            "text": "I wonder if he will come today."
+          },
+          {
+            "id": "20270104-wc09",
+            "type": "order",
+            "sourceDate": "2027-01-08",
+            "sourceIds": [
+              "20270108-q03"
+            ],
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "不定代名詞後接 else。",
+            "text": "We can do something else.",
+            "answer": "We can do something else.",
+            "review": {
+              "translation": "我們可以做些別的事。",
+              "reasons": [],
+              "examples": [
+                "Do you want anything else?",
+                "Someone else can help."
+              ],
+              "detail": "不定代名詞後接 else。"
+            }
+          },
+          {
+            "id": "20270104-wc10",
+            "type": "dictation",
+            "sourceDate": "2027-01-05",
+            "sourceIds": [
+              "20270105-q07"
+            ],
+            "prompt": "聽完後輸入完整英文句子。",
+            "explanation": "kiss + 人 + on the + 身體部位。",
+            "text": "She kissed him on the forehead.",
+            "answer": "She kissed him on the forehead.",
+            "review": {
+              "translation": "她親了他的額頭。",
+              "reasons": [],
+              "examples": [
+                "Dad kissed her on the cheek.",
+                "She patted him on the back."
+              ],
+              "detail": "kiss + 人 + on the + 身體部位。"
+            }
+          }
+        ]
+      },
+      "boss": {
+        "schema": 1,
+        "questions": [
+          {
+            "id": "20270104-wb01",
+            "type": "grammar",
+            "sourceDate": "2027-01-08",
+            "sourceIds": [
+              "20270108-q01"
+            ],
+            "prompt": "They were going to ______ the museum.",
+            "explanation": "were going to + V 表過去的打算。",
+            "options": [
+              "visit",
+              "visited",
+              "visits",
+              "visiting"
+            ],
+            "answer": "visit",
+            "review": {
+              "translation": "他們原本打算參觀博物館。",
+              "reasons": [
+                "正確：were going to + V 表過去的打算。",
+                "不選 visited：going to 後用原形",
+                "不選 visits：不能加 s",
+                "不選 visiting：不是原形"
+              ],
+              "examples": [
+                "He was going to buy a bike.",
+                "I was going to make soup."
+              ],
+              "detail": "were going to + V 表過去的打算。"
+            }
+          },
+          {
+            "id": "20270104-wb02",
+            "type": "vocab",
+            "sourceDate": "2027-01-06",
+            "sourceIds": [
+              "20270106-q10"
+            ],
+            "prompt": "Which word means the thick finger on the side of your hand?",
+            "explanation": "thumb 是拇指。",
+            "options": [
+              "tongue",
+              "cheek",
+              "palm",
+              "thumb"
+            ],
+            "answer": "thumb",
+            "review": {
+              "translation": "哪個詞指手掌側邊較粗的手指？",
+              "reasons": [
+                "不選 tongue：舌頭",
+                "不選 cheek：臉頰",
+                "不選 palm：手掌",
+                "正確：thumb 是拇指。"
+              ],
+              "examples": [
+                "He raised his thumb.",
+                "She pressed the button with her thumb."
+              ],
+              "detail": "thumb 是拇指。"
+            }
+          },
+          {
+            "id": "20270104-wb03",
+            "type": "reading",
+            "sourceDate": "2027-01-08",
+            "sourceIds": [
+              "20270108-q09"
+            ],
+            "prompt": "What helps Morgiana discover a problem?",
+            "explanation": "她察覺罐子裡傳出異常聲音。",
+            "options": [
+              "The color of a flower.",
+              "A note from Cassim.",
+              "The sounds from the jars.",
+              "A broken window."
+            ],
+            "answer": "The sounds from the jars.",
+            "review": {
+              "translation": "在阿里巴巴家，Morgiana 注意到一些罐子發出異常聲音。她查看罐子裡有什麼。",
+              "reasons": [
+                "不選 The color of a flower.：未提花的顏色",
+                "不選 A note from Cassim.：未收到字條",
+                "正確：她察覺罐子裡傳出異常聲音。",
+                "不選 A broken window.：未提窗戶破損"
+              ],
+              "examples": [
+                "I heard a strange noise.",
+                "She checked the box."
+              ],
+              "detail": "她察覺罐子裡傳出異常聲音。"
+            },
+            "passage": "At Ali Baba's house, Morgiana notices that some jars are making unusual sounds. She checks what is inside them."
+          },
+          {
+            "id": "20270104-wb04",
+            "type": "listening",
+            "sourceDate": "2027-01-04",
+            "sourceIds": [
+              "20270104-q06"
+            ],
+            "prompt": "Listen and choose the word you hear.",
+            "explanation": "can 後用原形動詞。",
+            "options": [
+              "eats",
+              "eating",
+              "ate",
+              "eat"
+            ],
+            "answer": "eat",
+            "review": {
+              "translation": "你可以用筷子吃麵。",
+              "reasons": [
+                "不選 eats：有 s 的形式",
+                "不選 eating：進行式",
+                "不選 ate：過去式",
+                "正確：can 後用原形動詞。"
+              ],
+              "examples": [
+                "You can drink water.",
+                "We can share the food."
+              ],
+              "detail": "can 後用原形動詞。"
+            },
+            "text": "You can eat noodles with chopsticks."
+          },
+          {
+            "id": "20270104-wb05",
+            "type": "order",
+            "sourceDate": "2027-01-07",
+            "sourceIds": [
+              "20270107-q07"
+            ],
+            "prompt": "依中文句意排列英文詞語。",
+            "explanation": "home 當方向副詞，不加 to。",
+            "text": "I brought the candy box home yesterday.",
+            "answer": "I brought the candy box home yesterday.",
+            "review": {
+              "translation": "我昨天把那盒糖果帶回家。",
+              "reasons": [],
+              "examples": [
+                "We took our bags home.",
+                "He drove home after work."
+              ],
+              "detail": "home 當方向副詞，不加 to。"
+            }
+          },
+          {
+            "id": "20270104-wb06",
+            "type": "grammar",
+            "sourceDate": "2027-01-06",
+            "sourceIds": [
+              "20270106-q04"
+            ],
+            "prompt": "This letter is less formal ______ the first one.",
+            "explanation": "less + 形容詞 + than 表較不……。",
+            "options": [
+              "then",
+              "that",
+              "to",
+              "than"
+            ],
+            "answer": "than",
+            "review": {
+              "translation": "這封信比第一封沒那麼正式。",
+              "reasons": [
+                "不選 then：表示然後",
+                "不選 that：不是比較連接詞",
+                "不選 to：表方向",
+                "正確：less + 形容詞 + than 表較不……。"
+              ],
+              "examples": [
+                "The room is less bright than ours.",
+                "This game is less difficult than that one."
+              ],
+              "detail": "less + 形容詞 + than 表較不……。"
+            }
+          }
+        ]
       }
     }
   }
