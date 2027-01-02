@@ -150,12 +150,16 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
 .weekly-skill-cell{background:#f0f3e9;border:1px solid #dbe5d8;border-radius:9px;min-width:0;padding:8px;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
 .weekly-skill-cell strong{font-size:1rem;color:#285b4c}.weekly-skill-cell small{color:#53665c}
 .weekly-skill-cell.skill-focus{background:#fff2de;border-color:#d8bb86}
+.learning-priority{border:1px solid #c28c43;border-left:4px solid #b57928;border-radius:10px;background:#fff8ec;padding:12px;margin:10px 0;min-width:0;overflow-wrap:anywhere}
+.learning-priority h4{margin:0 0 8px;color:#754311}.learning-priority p{margin:6px 0}.learning-priority small{display:block;color:#665747;line-height:1.5;margin-top:4px}
+.priority-list{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.priority-chip{font-size:.88rem;font-weight:750;color:#754311;background:#f2dfb8;border:1px solid #c28c43;border-radius:8px;padding:5px 8px}
+button.priority-mission{outline:2px solid #b57928;outline-offset:-2px;background:#fff2de;color:#754311;font-weight:800}
 .weekly-skill-note{font-size:.82rem;line-height:1.5;color:#59685e;overflow-wrap:anywhere}
 @media(max-width:380px){.weekly-skill-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
   <header class="masthead">
-    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.14</div></div></div>
+    <div class="brand"><span class="seal">墨</span><div><div class="brand-name">墨韻奇譚</div><div class="brand-sub">ENGLISH QUEST · 雙教材修行 v3.14.1</div></div></div>
     <span id="connectionStatus" class="status">離線試玩</span>
   </header>
   <main class="shell">
@@ -234,6 +238,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
       <button class="secondary" data-act="practice" data-key="daily">純練習</button>
       <button class="secondary" data-act="rest">回家休養</button>
     </div>
+    <div id="learningPriorityHome" aria-live="polite"></div>
     <div id="journeyPreview" class="journey-preview"></div>
     <div id="battleArea" class="arena">
       <div class="idle-scene"><div class="creature art-hero"></div><div class="idle-text"><h2>準備就緒！</h2><p>選擇學習日期，踏上修行旅途。</p><p class="muted">答對可攻擊、賺取紋銀；錯題會加入複習池。</p></div><div class="creature art-fox"></div></div>
@@ -281,7 +286,7 @@ body.signed-in .leaderboard td:nth-child(7):before{content:"待複習"}
     <article class="v3-panel"><h3>3｜訂正錯題</h3><p>每答一題，不論對錯都會停留在完整解析；對照原題與選項、閱讀正解後按「閱讀完畢，進入下一題」。完成可在學習報告回顧每日首答。可以選「純練習」再試；「錯題修行」會在到期後出現不同句子。重作不會重複發放獎勵。「間隔複習」依首答安排 1、3、7、14、30 天的回顧；答錯回到隔天，答對才延長，不扣資源、不必天天登入。</p></article>
     <article class="v3-panel"><h3>4｜選一種能力練習</h3><p>單字、拼字、閱讀、聽力、句子重組或聽寫，每次挑一種即可。聽力使用裝置免費英文語音；若沒有聲音，可以改做其他練習。</p></article>
     <article class="v3-panel"><h3>5｜冒險與養成</h3><p>使用普通攻擊、破甲、守禦、靈術來打倒異獸；取得的素材可鍛造裝備、建設城鎮或培養靈獸。氣血不足就回家休養，打不完的怪物下次接續。</p></article>
-    <article class="v3-panel"><h3>6｜查看學習報告</h3><p>看看各教材首答、錯題與文法弱項。今天完成就可以休息，不必一直刷題或追求滿分。</p></article>
+    <article class="v3-panel"><h3>6｜查看學習報告</h3><p>看看各教材首答、錯題與優先加強項目（不含聽力、聽寫）。今天完成就可以休息，不必一直刷題或追求滿分。</p></article>
    </div>
   </div>
   <div class="academy-section"><h3>打怪與合作的小技巧</h3><div class="grid-2">
@@ -681,6 +686,19 @@ const V3_RECIPES=[
 const V3_RMAP=Object.fromEntries(V3_RECIPES.map(g=>[g.id,g]));
 const SLOT={weapon:'武器',armor:'防具',charm:'法寶',relic:'秘寶'};
 const V3_QUALITY=['凡','良','珍','極'];
+// The original recipe-craft guarantee remains independent from the per-item +4 guarantee.
+function applyGearQualityFloor(g){
+ if(!g||!Object.hasOwn(V3_RMAP,g.recipe)||!Number.isInteger(g.up)||g.up<4||g.up>5||!Number.isInteger(g.quality)||g.quality<0||g.quality>=2)return false;
+ g.quality=2;return true;
+}
+function repairGearQuality(a){
+ let changed=0;for(const g of Object.values(a?.gear||{}))if(applyGearQualityFloor(g))changed++;return changed;
+}
+function strengthenGear(p,a,key){
+ const g=a.gear[key],r=g&&V3_RMAP[g.recipe];
+ if(!r||!Number.isInteger(g.up)||g.up<0||g.up>=5||a.town.forge<r.level)throw Error('無法強化');
+ const c=upgradeCost(r,g);pay(p,c.mat,c.gold);g.up++;applyGearQualityFloor(g);
+}
 const REWARD_CAP=6,RAID_HP=420,RAID_CAP=260,RAID_MIN=160;
 function weekKey(date=TAIPEI_TODAY()){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)}
 function enemyStats(id,elite=false){const m=V3_BEAST[id];return elite?{...m,hp:Math.ceil(m.hp*1.34),armor:Math.ceil(m.armor*1.24),atk:Math.ceil(m.atk*1.12),drops:Object.fromEntries(Object.entries(m.drops).map(([k,v])=>[k,Math.ceil(v*1.5)]))}:m}
@@ -708,7 +726,7 @@ function adventure(p,id=currentUser?.id){
  const a=p.v3;
  for(const k of Object.keys(V3_BEAST))a.kills[k]=Math.max(0,Number(a.kills[k]||0));
  a.mats||={};a.gear||={};a.equipped||={};a.pets||={};a.shards||={};a.days||={};a.raid||={};a.attemptedVariants||={};a.eliteKills||={};a.crafts||={};a.achievements||={};a.hunts||={};a.journey||={};a.journey.claimed||={};a.journey.discoveries||={};a.stance||="neutral";
- return a;
+ repairGearQuality(a);return a;
 }
 function vStats(p,id=currentUser?.id){
  const a=adventure(p,id),lv=1+Math.floor(Math.sqrt(Math.max(0,a.xp)/85)),sword=id!==Object.values(PLAYERS)[1].id;
@@ -965,18 +983,42 @@ function weeklySkillReport(p,id,course,monday,today=TAIPEI_TODAY()){
  for(const [d,record] of Object.entries(p.v3?.days||{}))if(inWeek(d))for(const k of WEEK_SKILL_KEYS){
   const r=record?.skills?.[k];if(weeklySkillCount(r))out.unassigned+=Math.max(0,r.attempts-(known.get(d+'|'+k)||0));
  }
- out.focus=Object.keys(WEEK_SKILL_MODES).filter(k=>totals[k].attempts>=3&&totals[k].correct<totals[k].attempts)
+ out.focus=Object.keys(WEEK_SKILL_MODES).filter(k=>!['listening','dictation'].includes(k)&&totals[k].attempts>=3&&totals[k].correct<totals[k].attempts)
  .sort((a,b)=>totals[a].correct/totals[a].attempts-totals[b].correct/totals[b].attempts||(totals[b].attempts-totals[b].correct)-(totals[a].attempts-totals[a].correct)||a.localeCompare(b)).slice(0,2);
  return out;
 }
 function weeklySkillHtml(p,id,course,monday,today){
  const s=weeklySkillReport(p,id,course,monday,today),format=r=>r.attempts?r.correct+'/'+r.attempts:'尚無紀錄';
  return '<section class="weekly-skill-panel" data-course="'+esc(course)+'" data-week="'+esc(monday)+'"><h5>六項選修能力（答對／作答）</h5><div class="weekly-skill-grid">'+
- Object.entries(WEEK_SKILL_MODES).map(([k,label])=>{const r=s.totals[k],focus=s.focus.includes(k);return '<div class="weekly-skill-cell'+(focus?' skill-focus':'')+'" data-mode="'+k+'"><small>'+label+'</small><strong>'+format(r)+'</strong>'+(r.attempts?'<small>錯 '+(r.attempts-r.correct)+' 題'+(focus?' · 可優先複習':r.attempts<3?' · 樣本較少':'')+'</small>':'')+'</div>'}).join('')+
- '</div><p class="weekly-skill-note">'+(s.focus.length?'可優先複習：'+s.focus.map(k=>WEEK_SKILL_MODES[k]).join('、')+'。每項至少三筆已記錄作答才建議弱項。':'目前尚無足夠的錯題紀錄可判定優先複習能力（每項至少三筆作答）。')+'</p>'+
+ Object.entries(WEEK_SKILL_MODES).map(([k,label])=>{const r=s.totals[k],focus=s.focus.includes(k);return '<div class="weekly-skill-cell'+(focus?' skill-focus':'')+'" data-mode="'+k+'"><small>'+label+'</small><strong>'+format(r)+'</strong>'+(r.attempts?'<small>錯 '+(r.attempts-r.correct)+' 題'+(focus?' · 優先加強':r.attempts<3?' · 樣本較少':'')+'</small>':'')+'</div>'}).join('')+
+ '</div><p class="weekly-skill-note">'+(s.focus.length?'可優先複習：'+s.focus.map(k=>WEEK_SKILL_MODES[k]).join('、')+'。排除聽力、聽寫；每項至少三筆已記錄作答才建議弱項。':'目前未判定優先加強項目（每項至少三筆作答，排除聽力、聽寫）。')+'</p>'+
  '<p class="weekly-skill-note">其他正式複習：'+Object.entries(WEEK_EXTRA_MODES).map(([k,label])=>label+' '+format(s.totals[k])).join(' · ')+'；與每日首答、間隔複習及週末活動分開。</p>'+
  (s.legacy||s.unassigned?'<p class="weekly-skill-note">歷史資料：本教材 '+s.legacy+' 筆由舊解析補計；此角色本週 '+s.unassigned+' 筆舊合計無法分教材，不列入各教材正確率。</p>':'')+
  '<p class="weekly-skill-note">只統計已保存的作答；舊解析最多保留80筆，缺少紀錄不等於未學習。純練習不列入，選修不必全做。</p></section>';
+}
+// Personalized, course-scoped recommendations across this and the previous Taiwan week.
+const PRIORITY_MODES={daily:'文法／教材應用',vocab:'單字',reading:'閱讀',spell:'拼字',order:'句子重組'};
+function learningPriority(p,id,course,today=TAIPEI_TODAY()){
+ const totals=Object.fromEntries(Object.keys(PRIORITY_MODES).map(k=>[k,{attempts:0,correct:0}]));
+ if(!allowedCourses(id).includes(course)||!academyCalendarDate(today))return {totals,focus:[]};
+ const monday=weekKey(today);
+ for(const week of [monday,academyDateShift(monday,-7)]){
+  const skills=weeklySkillReport(p,id,course,week,today),daily=memoryWeekly(fullBank,p,id,course,week,today);
+  totals.daily.attempts+=daily.first;totals.daily.correct+=daily.right;
+  for(const k of ['vocab','reading','spell','order']){
+   totals[k].attempts+=skills.totals[k].attempts;totals[k].correct+=skills.totals[k].correct;
+  }
+ }
+ const focus=Object.keys(PRIORITY_MODES).filter(k=>totals[k].attempts>=3&&totals[k].correct<totals[k].attempts)
+ .sort((a,b)=>totals[a].correct/totals[a].attempts-totals[b].correct/totals[b].attempts||(totals[b].attempts-totals[b].correct)-(totals[a].attempts-totals[a].correct)||a.localeCompare(b)).slice(0,2);
+ return {totals,focus};
+}
+function learningPriorityHtml(p,id,course,today=TAIPEI_TODAY(),compact=false){
+ const {totals,focus}=learningPriority(p,id,course,today);
+ return '<section class="learning-priority" data-priority-course="'+esc(course)+'"><h4>優先加強 · '+esc(COURSE_NAMES[course])+'</h4>'+
+ (focus.length?'<div class="priority-list">'+focus.map(k=>{const r=totals[k];return '<span class="priority-chip" data-priority-mode="'+k+'">'+PRIORITY_MODES[k]+' · '+r.correct+'/'+r.attempts+'（'+Math.round(r.correct/r.attempts*100)+'%）</span>'}).join('')+'</div>':'<p>目前沒有足夠錯題可判定優先項目。</p>')+
+ (compact?'':'<div class="weekly-skill-grid">'+Object.entries(totals).map(([k,r])=>'<div class="weekly-skill-cell'+(focus.includes(k)?' skill-focus':'')+'" data-priority-stat="'+k+'"><small>'+PRIORITY_MODES[k]+'</small><strong>'+(r.attempts?r.correct+'/'+r.attempts:'尚無紀錄')+'</strong><small>'+(focus.includes(k)?'優先加強':r.attempts&&r.attempts<3?'樣本較少':r.attempts?'已記錄':'')+'</small></div>').join('')+'</div>')+
+ '<small>本週及上週已保存的作答；各項至少 3 題，依正確率、錯題數挑選最多 2 項。聽力、聽寫不列入建議；缺席不算錯。</small></section>';
 }
 function memoryPanel(p,id){
  const today=TAIPEI_TODAY(),monday=weekKey(today);
@@ -984,7 +1026,7 @@ function memoryPanel(p,id){
  allowedCourses(id).map(course=>{
   const plan=memoryPlan(fullBank,p,id,course,today),due=plan.items.filter(x=>x.due).length,done=plan.items.filter(x=>x.complete).length;
   const next=plan.items.filter(x=>!x.complete&&!x.due).map(x=>x.next).sort()[0];
-  return '<div class="v3-panel"><h4>'+esc(COURSE_NAMES[course])+'</h4><p>待複習 '+due+' 題 · 五階段完成 '+done+' 題'+(next?' · 下批 '+esc(next):'')+(plan.paused?' · '+plan.paused+' 題來源已變更或不足，暫停安排':'')+'</p>'+
+  return '<div class="v3-panel"><h4>'+esc(COURSE_NAMES[course])+'</h4>'+learningPriorityHtml(p,id,course,today)+'<p>待複習 '+due+' 題 · 五階段完成 '+done+' 題'+(next?' · 下批 '+esc(next):'')+(plan.paused?' · '+plan.paused+' 題來源已變更或不足，暫停安排':'')+'</p>'+
   [monday,academyDateShift(monday,-7)].map((week,i)=>{
    const s=memoryWeekly(fullBank,p,id,course,week,today);
    return '<details class="academy-detail" '+(i===0?'open':'')+'><summary>'+ (i===0?'本週（截至今日）':'上週')+' '+esc(week)+' ～ '+esc(academyDateShift(week,6))+'</summary><p>每日首答：'+(s.first?s.right+'/'+s.first:'尚無紀錄')+' · 間隔複習：'+(s.review?s.reviewRight+'/'+s.review:'尚無紀錄')+'</p>'+
@@ -1096,7 +1138,9 @@ function getRunContext(p){
  return {run:null,it:null,index:-1,token:''};
 }
 function renderMissionStatus(p){
- const set=(el,m,base)=>{if(!el)return;const st=missionState(m,p);el.textContent=base+(st.label?' · '+st.label:'');el.title=st.message||'尚有 '+st.refs.length+' 道可用題目';el.classList.toggle('lesson-complete',st.completed===true);};
+ const {focus}=learningPriority(p,currentUser.id,activeCourse);
+ $('learningPriorityHome').innerHTML=learningPriorityHtml(p,currentUser.id,activeCourse,TAIPEI_TODAY(),true);
+ const set=(el,m,base)=>{if(!el)return;const st=missionState(m,p),priority=focus.includes(m);el.textContent=base+(st.label?' · '+st.label:'')+(priority?' · 優先加強':'');el.title=st.message||'尚有 '+st.refs.length+' 道可用題目';el.classList.toggle('lesson-complete',st.completed===true);el.classList.toggle('priority-mission',priority);};
  set($('startDayBtn'),'daily',dailyBattleAvailable(p)?'今日十題':'今日十題（學習紀錄）');set($('startBossBtn'),'raid','協力首領');set($('startRevengeBtn'),'revenge','錯題修行');
  document.querySelectorAll('[data-act="start"]').forEach(b=>{const m=b.dataset.key;if(m==='memory'&&b.closest('.mission-row')){const n=memoryPlan(fullBank,p,currentUser.id,activeCourse).items.filter(x=>x.due).length;b.textContent='間隔複習 · '+n+' 題到期';b.title='每趟最多 5 題；1／3／7／14／30 天間隔，不影響戰鬥或首答。';return;}if(MODE_NAMES[m]&&b.closest('.mission-row'))set(b,m,({review:'探索複習',vocab:'單字',spell:'拼字',reading:'閱讀',listening:'聽力',order:'句子重組',dictation:'聽寫'})[m]||MODE_NAMES[m])});
 }
@@ -1275,9 +1319,9 @@ function renderBattle(){
 function renderMap(){const p=getP(),a=adventure(p);$('mapContent').innerHTML=V3_REGIONS.map(r=>{const open=r.req(a);return '<article class="v3-tile '+(!open?'v3-locked':'')+'">'+art(r.art,'v3-land')+'<div class="v3-tile-body"><h3>'+r.name+'</h3><p>'+r.desc+'</p><p class="muted">'+(open?'已開放':r.gate)+'</p><div class="row">'+r.mobs.map(k=>btn(MONSTERS[k].name,'hunt',r.id+'|'+k+'|normal',!open||a.hunt.id===k&&!a.hunt.elite&&a.region===r.id)+btn('精英 · '+MONSTERS[k].name,'hunt',r.id+'|'+k+'|elite',!open||a.kills[k]<2||a.hunt.id===k&&a.hunt.elite&&a.region===r.id,'gold')).join('')+'</div><p class="muted">普通討伐 2 次解鎖該獸精英；不同異獸的未完成進度各自保存。</p></div></article>'}).join('')}
 
 function renderMonsters(){const a=adventure(getP());$('monsterDex').innerHTML=Object.entries(V3_BEAST).map(([id,m])=>'<article class="v3-tile">'+monsterSvg(id)+'<div class="v3-tile-body"><h3>'+MONSTERS[id].name+'</h3>'+badgeText('普通 '+a.kills[id]+' 次 · 精英 '+(a.eliteKills[id]||0)+' 次')+'<p>氣血 '+m.hp+' · 護甲 '+m.armor+' · 攻擊 '+m.atk+'</p><p>'+m.lore+'</p><p class="muted">掉落 '+matText(m.drops)+'、靈印</p></div></article>').join('')}
-function renderGear(){const p=getP(),a=adventure(p),s=vStats(p);$('gearSummary').innerHTML='<div class="v3-panel"><strong>裝備總覽 · 攻擊 '+s.atk+' / 防禦 '+s.def+' / 氣血 '+s.hp+'</strong><p>'+Object.entries(SLOT).map(([k,v])=>v+'：'+(a.gear[a.equipped[k]]?V3_RMAP[a.gear[a.equipped[k]].recipe].name:'未裝備')).join('　')+'</p><small>同一圖紙每第 4 次保底珍品；分解未裝備物品可回收部分素材。舊版裝備 '+(p.ownedGear||[]).length+' 件保存於傳承收藏，提供有限傳承攻擊 '+(a.legacy?.atk||0)+'；不會刪除。</small></div>';
- $('gearContent').innerHTML=V3_RECIPES.map(g=>'<article class="v3-tile v3-item">'+art(g.art)+'<div class="v3-tile-body"><h3>'+g.name+'</h3>'+badgeText(g.set+'套裝 · '+SLOT[g.slot])+'<p>攻 +'+g.atk+' · 防 +'+g.def+' · 氣血 +'+g.hp+'</p><p class="muted">工坊 Lv.'+g.level+' · '+g.gold+' 兩 · '+matText(g.mat)+'</p>'+btn('鍛造（品質保底）','craft',g.id,a.town.forge<g.level||!canPay(p,g.mat,g.gold),'')+'</div></article>').join('');
- $('gearOwned').innerHTML=Object.entries(a.gear).map(([id,g])=>{const r=V3_RMAP[g.recipe],eq=a.equipped[r.slot]===id,cost=upgradeCost(r,g);return '<article class="v3-tile v3-item">'+art(r.art)+'<div class="v3-tile-body"><h3>'+r.name+' <span class="v3-quality q'+g.quality+'">'+V3_QUALITY[g.quality]+'品 +'+g.up+'</span></h3>'+btn(eq?'已裝備':'佩戴','equip',id,eq)+btn('強化 '+(g.up+1)+' · '+cost.gold+' 兩','upgrade',id,g.up>=5||a.town.forge<r.level||!canPay(p,cost.mat,cost.gold))+btn('分解','salvage',id,eq)+'<p class="muted">'+matText(cost.mat)+'</p></div></article>'}).join('')||'<p class="muted">尚未鍛造新裝備。先打倒溪谷異獸取得素材。</p>';
+function renderGear(){const p=getP(),a=adventure(p),s=vStats(p);$('gearSummary').innerHTML='<div class="v3-panel"><strong>裝備總覽 · 攻擊 '+s.atk+' / 防禦 '+s.def+' / 氣血 '+s.hp+'</strong><p>'+Object.entries(SLOT).map(([k,v])=>v+'：'+(a.gear[a.equipped[k]]?V3_RMAP[a.gear[a.equipped[k]].recipe].name:'未裝備')).join('　')+'</p><small>同一圖紙每第 4 次鍛造至少珍品；同一件裝備強化至 +4 也至少珍品（極品不降級）。分解未裝備物品可回收部分素材。舊版裝備 '+(p.ownedGear||[]).length+' 件保存於傳承收藏，提供有限傳承攻擊 '+(a.legacy?.atk||0)+'；不會刪除。</small></div>';
+ $('gearContent').innerHTML=V3_RECIPES.map(g=>'<article class="v3-tile v3-item">'+art(g.art)+'<div class="v3-tile-body"><h3>'+g.name+'</h3>'+badgeText(g.set+'套裝 · '+SLOT[g.slot])+'<p>攻 +'+g.atk+' · 防 +'+g.def+' · 氣血 +'+g.hp+'</p><p class="muted">工坊 Lv.'+g.level+' · '+g.gold+' 兩 · '+matText(g.mat)+'</p>'+'<p class="muted">鍛造保底：再 '+(4-(Number(a.crafts[g.id]||0)%4))+' 次</p>'+btn('鍛造（品質保底）','craft',g.id,a.town.forge<g.level||!canPay(p,g.mat,g.gold),'')+'</div></article>').join('');
+ $('gearOwned').innerHTML=Object.entries(a.gear).map(([id,g])=>{const r=V3_RMAP[g.recipe],eq=a.equipped[r.slot]===id,cost=upgradeCost(r,g);return '<article class="v3-tile v3-item">'+art(r.art)+'<div class="v3-tile-body"><h3>'+r.name+' <span class="v3-quality q'+g.quality+'">'+V3_QUALITY[g.quality]+'品 +'+g.up+'</span></h3>'+btn(eq?'已裝備':'佩戴','equip',id,eq)+btn(g.up>=5?'已滿級':('強化 +'+(g.up+1)+(g.up===3&&g.quality<2?'（必升珍品）':'')+' · '+cost.gold+' 兩'),'upgrade',id,g.up>=5||a.town.forge<r.level||!canPay(p,cost.mat,cost.gold))+btn('分解','salvage',id,eq)+'<p class="muted">'+(g.quality>=2?'已達珍品以上':('強化保底：再 '+(4-g.up)+' 次至 +4'))+(g.up<5?' · '+matText(cost.mat):'')+'</p></div></article>'}).join('')||'<p class="muted">尚未鍛造新裝備。先打倒溪谷異獸取得素材。</p>';
 }
 function townCost(a,k){const lv=a.town[k];return {mat:{[V3_TOWN[k].mat]:2+lv*2,wood:3+lv*2,...(lv>=3?{jade:lv-1}:{}),...(lv>=4?{essence:lv-2}:{})},gold:40+lv*30}}
 function renderTown(){const p=getP(),a=adventure(p),dr=dayRecord(a);$('townContent').innerHTML=Object.entries(V3_TOWN).map(([k,t])=>{const c=townCost(a,k),lv=a.town[k];return '<article class="v3-tile">'+art(t.art,'v3-land')+'<div class="v3-tile-body"><h3>'+t.name+' · Lv.'+lv+'</h3><p>'+t.desc+'</p><p class="muted">升級 '+c.gold+' 兩 · '+matText(c.mat)+'</p>'+btn(lv>=5?'已滿級':'建設 Lv.'+(lv+1),'build',k,lv>=5||!canPay(p,c.mat,c.gold),'')+'</div></article>'}).join('');$('townSupply').innerHTML='<div class="v3-panel"><h3>每日家園產出</h3><p>靈木 '+a.town.home+'、青藥 '+a.town.sanctuary+'、雲絲 '+a.town.academy+'、墨鐵 '+a.town.forge+'。每日收成一次；免費完整休養一次，氣血耗盡時仍有緊急復原。</p>'+btn(dr.checks.home?'今日已領取':'收取家園物資','house','',!!dr.checks.home,'')+' '+btn(dr.checks.rest?'緊急休養（倒下時）':'免費回城休養','rest','',!!dr.checks.rest&&a.health>0)+'</div>'}
@@ -1285,7 +1329,7 @@ function renderPets(){const p=getP(),a=adventure(p);$('petContent').innerHTML=Ob
 function renderShop(){const p=getP(),a=adventure(p),d=dayRecord(a);$('materials').innerHTML=Object.keys(V3_MATS).map(k=>'<div class="v3-material"><span>'+V3_MATS[k]+'</span><strong>'+numText(a.mats[k])+'</strong></div>').join('');const offers=[['wood','靈木',12],['ore','墨鐵',16],['silk','雲絲',15],['herb','青藥',12]];$('shopContent').innerHTML=offers.map(([k,name,c])=>'<article class="v3-panel"><h3>'+name+' ×1</h3><p>'+c+' 兩 · 今日剩餘 '+(3-(d.supply[k]||0))+'/3</p>'+btn('購買','buy',k,p.gold<c||(d.supply[k]||0)>=3,'')+'</article>').join('')+'<article class="v3-panel"><h3>回春丹</h3><p>每顆補 30 氣血 · 今日限購 1 次</p>'+btn('購買 30 兩','buy','potion',p.gold<30||!!d.supply.potion,'')+' '+btn('使用丹丸 ('+(p.inventory.potion||0)+')','potion','',!(p.inventory.potion>0))+'</article><article class="v3-panel"><h3>聚墨露</h3><p>恢復 25 墨氣 · 每日限購一次</p>'+btn('購買 25 兩','buy','ether',p.gold<25||!!d.supply.ether,'')+' '+btn('使用聚墨露 ('+(p.inventory.ether||0)+')','ether','',!(p.inventory.ether>0))+'</article><article class="v3-panel"><h3>素材交換</h3><p>3 靈木換 1 墨鐵、雲絲或青藥。每日 2 次。</p>'+['ore','silk','herb'].map(k=>btn('換取 '+V3_MATS[k],'trade',k,(a.mats.wood||0)<3||(d.supply.trade||0)>=2)).join('')+'</article><article class="v3-panel"><h3>商會收購</h3><p>僅收普通素材，出售 3 塊靈木可換 11 兩。每日限 2 次。</p>'+btn('出售靈木','sell','wood',(a.mats.wood||0)<3||(d.supply.sell||0)>=2)+'</article>'}
 function renderAchievements(){const p=getP(),a=adventure(p);$('achievementContent').innerHTML=ACHIEVEMENTS.map(q=>'<article class="v3-panel"><h3>'+esc(q.name)+'</h3><p>'+esc(q.desc)+'</p><p>任務獎勵 '+q.gold+' 兩 · '+matText(q.mats)+'</p>'+btn(a.achievements[q.id]?'已領取':q.ready(a)?'領取里程碑':'尚未達成','achievement',q.id,!!a.achievements[q.id]||!q.ready(a),'gold')+'</article>').join('')+'<p class="muted">里程碑獎勵每角色只能領取一次，不能刷題重領。</p>'}
 function renderRaid(){const p=getP(),r=raidStatus(p);$('raidContent').innerHTML=renderWeekendBoss(p)+'<div class="v3-raid-hero">'+monsterSvg('dragon')+'<div><h3>赤霄龍王 · 週共同試煉</h3><p>週期 '+weekKey()+' 起 · 合力 '+Math.min(RAID_HP,r.total)+' / '+RAID_HP+'</p>'+bar(r.total,RAID_HP,'enemy')+'<p>'+esc(p.name)+'：'+r.own.damage+' / '+RAID_CAP+'　'+esc(r.otherName)+'：'+r.other.damage+' / '+RAID_CAP+'</p><p>兩人各至少 '+RAID_MIN+' 戰果，且合力達 '+RAID_HP+'。每日複習戰果上限共用，不能一人代打通關。</p>'+btn('進入共同首領','start','raid',r.won||r.own.damage>=RAID_CAP,'')+' '+btn(r.own.claimed?'本週已領獎':'領取協力寶箱','claim','',!r.won||r.own.claimed,'gold')+'</div></div><p class="muted">非即時連線競技；兩人可在不同裝置、不同時間完成各自回合。雲端同步以各自的原有角色存檔為準。</p>'}
-function renderReport(){const p=getP(),a=adventure(p),days=Object.keys(a.days).sort().reverse().slice(0,14),grammar={};for(const d of days)for(const [k,v] of Object.entries(a.days[d].study||{})){const g=grammar[k]||(grammar[k]={attempts:0,correct:0});g.attempts+=v.attempts;g.correct+=v.correct}const weak=Object.entries(grammar).sort(([,a],[,b])=>a.correct/Math.max(1,a.attempts)-b.correct/Math.max(1,b.attempts));const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>文法弱項（近期實際作答）</h3>'+weak.map(([k,v])=>'<div class="v3-report-row"><span>'+esc(k)+'</span>'+bar(v.correct,v.attempts,'hp')+'<strong>'+v.correct+'/'+v.attempts+'</strong></div>').join('')+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'+memoryPanel(p,currentUser.id)+renderAnswerHistory(p)}
+function renderReport(){const p=getP(),a=adventure(p);const daily=Object.entries(p.dailyProgress||{}).sort(([x],[y])=>y.localeCompare(x)).slice(0,14);$('reportContent').innerHTML='<div class="v3-panel"><h3>各教材首答紀錄</h3>'+allowedCourses().map(k=>{const all=Object.values(p.dailyProgress||{}).flatMap(d=>Object.entries(d.answers||{})).filter(([id,v])=>(v.course||(id.startsWith('studio-')?'studio':'lets_talk'))===k),ok=all.filter(([,v])=>v.firstCorrect===true).length;return '<p>'+COURSE_NAMES[k]+'：'+all.length+' 題 · 首答 '+ok+'/'+all.length+'</p>';}).join('')+'</div><div class="v3-panel"><h3>'+esc(p.name)+' · 近 14 次學習日期</h3><div class="v3-report-grid"><div><small>已掌握錯題</small><strong>'+Object.keys(p.mastered).length+'</strong></div><div><small>待複習</small><strong>'+Object.keys(p.revenge).length+'</strong></div><div><small>有效討伐</small><strong>'+Object.values(a.kills).reduce((s,v)=>s+v,0)+'</strong></div></div>'+btn('匯出學習 CSV','export','',false)+' <small>只顯示目前登入角色；切換兒童代碼可查看另一位。</small></div><h3>每日首答表現</h3><div class="table-wrap"><table><thead><tr><th>教材日</th><th>作答題數</th><th>首答正確</th><th>累計嘗試</th></tr></thead><tbody>'+daily.map(([d,v])=>{const r=Object.values(v.answers||{}),c=r.filter(x=>x.firstCorrect===true).length;return '<tr><td>'+esc(d)+'</td><td>'+r.length+'</td><td>'+c+'/'+r.length+'</td><td>'+numText(v.attempts)+'</td></tr>'}).join('')+'</tbody></table></div>'+learningSkillSummary(a)+'<h3>待複習題目</h3>'+Object.keys(p.revenge).slice(0,30).map(k=>{const q=[...courseDataset(fullBank,'lets_talk').days,...(allowedCourses().includes('studio')?courseDataset(fullBank,'studio').days:[])].filter(d=>!isCalendarId(d.id)||d.id<=TAIPEI_TODAY()).flatMap(d=>d.questions).find(q=>q.id===k);return '<div class="v3-panel"><strong>'+esc(q?.grammar||k)+'</strong><p>'+esc(q?.prompt||'尚未載入原題')+'</p><small>連續複習 '+(p.revenge[k].streak||0)+'/2 · '+((p.revenge[k].unlockAt||0)<=Date.now()?'可複習':'隔日解鎖')+'</small></div>'}).join('')+'<p class="muted">這是目前角色的個人學習報告。管理及歸零功能請回登入頁進入家長後台。</p>'+memoryPanel(p,currentUser.id)+renderAnswerHistory(p)}
 async function mutate(f,msg=''){if(!currentUser||saving||inFlight)return;inFlight=true;try{const p=getP();f(p,adventure(p));await saveProfile(p);if(msg)feedback=esc(msg);}catch(e){feedback='<span class="v3-error">'+esc(e.message)+'</span>';alert(e.message)}finally{inFlight=false;renderAllV3()}}
 function practiceButton(mode){
  return '<div class="row" style="margin-top:10px">'+btn('純練習此主題','practice',mode,false,'secondary')+'</div>';
@@ -1385,7 +1429,7 @@ async function action(act,key){
  build:(p,a)=>{if(!V3_TOWN[key]||a.town[key]>=5)throw Error('無法升級');const c=townCost(a,key);pay(p,c.mat,c.gold);a.town[key]++},
  craft:(p,a)=>{const r=V3_RMAP[key];if(!r||a.town.forge<r.level)throw Error('工坊等級不足');if(Object.keys(a.gear).length>=80)throw Error('裝備收藏已滿');pay(p,r.mat,r.gold);const x=Math.random(),count=(a.crafts[key]||0)+1;let quality=x>.97?3:x>.82?2:x>.48?1:0;if(count%4===0)quality=Math.max(2,quality);a.crafts[key]=count;const id='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.gear[id]={recipe:key,quality,up:0};if(!a.equipped[r.slot])a.equipped[r.slot]=id},
  equip:(p,a)=>{const g=a.gear[key];if(!g)throw Error('未擁有');a.equipped[V3_RMAP[g.recipe].slot]=key},
- upgrade:(p,a)=>{const g=a.gear[key];if(!g||g.up>=5||a.town.forge<V3_RMAP[g.recipe].level)throw Error('無法強化');const c=upgradeCost(V3_RMAP[g.recipe],g);pay(p,c.mat,c.gold);g.up++},
+ upgrade:(p,a)=>strengthenGear(p,a,key),
  salvage:(p,a)=>{const g=a.gear[key],r=g&&V3_RMAP[g.recipe];if(!r||a.equipped[r.slot]===key)throw Error('只能分解未佩戴裝備');addMats(a,salvageYield(r));delete a.gear[key]},
  trade:(p,a)=>{const d=dayRecord(a);if(!['ore','silk','herb'].includes(key)||(d.supply.trade||0)>=2)throw Error('今日交易上限');pay(p,{wood:3},0);addMats(a,{[key]:1});d.supply.trade=(d.supply.trade||0)+1},
  achievement:(p,a)=>{const q=ACHIEVEMENTS.find(x=>x.id===key);if(!q||a.achievements[key]||!q.ready(a))throw Error('尚未達成或已領取');a.achievements[key]=true;p.gold+=q.gold;addMats(a,q.mats)},
@@ -1411,6 +1455,14 @@ async function action(act,key){
         if(!cloudReady){currentUser=null;throw Error("雲端尚未同步");}
         if(!profiles[currentUser.id])await saveProfile(createDefaultProfile(currentUser.id,currentUser.name));
       } else if(!profiles[currentUser.id]) { profiles[currentUser.id]=createDefaultProfile(currentUser.id,currentUser.name);commitLocal(); }
+      const saved=profiles[currentUser.id];
+      if(saved?.v3?.schema===3){
+        const corrected=copy(saved);
+        if(repairGearQuality(corrected.v3)){
+          try{await saveProfile(corrected,{strictLocal:true});}
+          catch(e){console.warn('裝備保底補正待下次正常存檔',e.message);}
+        }
+      }
       document.body.classList.add("signed-in");
       document.getElementById("pinInput").value="";
       document.getElementById("loginBox").style.display="none";
