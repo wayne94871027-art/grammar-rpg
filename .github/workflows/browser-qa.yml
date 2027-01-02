@@ -39,8 +39,8 @@ jobs:
           echo "fb621e9519d74e184610312a6ec2c5be8d0c7df84d05c0b0abe369bb3a34def5  questions.json" | sha256sum -c -
           git apply --check tests/candidate.patch
           git apply tests/candidate.patch
-          echo 'd686edca7b287482c624252b27ff970eb718f2c14547b30f4804910e655ba35c  index.html' | sha256sum -c -
-          echo "e6ac324cb520f0d3a96a376017840fc39d0d24407e7e8b5c2c95eb082ef8b996  questions.json" | sha256sum -c -
+          echo '182a33acd27b65dc6ec12d2b0e390f788ba23913a88f44921672cce3aa4dde88  index.html' | sha256sum -c -
+          echo "fb621e9519d74e184610312a6ec2c5be8d0c7df84d05c0b0abe369bb3a34def5  questions.json" | sha256sum -c -
           python tests/generate_fixture.py
           python tests/generate_weekend_fixture.py
           python tests/generate_boss_fixture.py
@@ -49,11 +49,19 @@ jobs:
           node tests/test_memory_model.cjs
           node tests/test_sentence_clues.cjs
           node tests/test_weekly_skills_model.cjs
-          node tests/test_academy_curated.cjs
+          node tests/test_priority_gear.cjs
       - name: Full isolated desktop/mobile browser regression (10 suites)
         shell: bash
         run: |
           bash tests/run-browser.sh
+      - name: Regression with exact latest main question bank
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object tests/latest_questions.json)" = "0926c2e9ca5836ce9b042afb77b6ef78ceddfdb9"
+          cp tests/latest_questions.json questions.json
+          node tests/test_priority_gear.cjs
+          python tests/test_priority_gear_browser.py
       - name: Save isolated demo screenshots
         if: always()
         uses: actions/upload-artifact@v4

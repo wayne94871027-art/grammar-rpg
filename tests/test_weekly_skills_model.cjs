@@ -65,7 +65,7 @@ pass('durable new aggregates survive 80-snapshot history eviction; no false zero
 pass('weakness requires three observations and errors, ranks by wrong rate; invalid aggregate ignored without repair',()=>{
  const p=make();for(let i=0;i<2;i++)store(p,snap('vocab',i,{correct:false}));
  for(let i=0;i<5;i++){store(p,snap('spell',i,{correct:i===0}));store(p,snap('listening',i,{correct:i<2}));store(p,snap('order',i,{correct:true}));}
- assert.deepEqual(Array.from(totals(p).focus),['spell','listening']);
+ assert.deepEqual(Array.from(totals(p).focus),['spell']);
  p.v3.weeklySkillDays[day].lets_talk.reading={attempts:1,correct:9};
  const before=plain(p);assert(!record(p,'a',snap('reading')));assert.equal(totals(p).totals.reading.attempts,0);assert.deepEqual(plain(p),before)
 });

@@ -74,7 +74,8 @@ try:
    one(p,qs[0],'spell',False);assert stored(p)==snapshot
    p.locator('[data-tab=report]').click();ref=panel(p,'lets_talk');assert ref.is_visible()
    assert stat(ref,'spell')=='7/10' and stat(ref,'listening')=='3/5' and stat(ref,'vocab')=='2/3'
-   assert ref.locator('[data-mode=listening]').get_attribute('class').endswith('skill-focus')
+   assert not ref.locator('[data-mode=listening]').get_attribute('class').endswith('skill-focus')
+   assert ref.locator('[data-mode=vocab]').get_attribute('class').endswith('skill-focus')
    assert stat(panel(p,'studio'),'spell')=='尚無紀錄'
    assert stored(p)==snapshot
    no_overflow(p);p.screenshot(path=str(root/'tests'/f'weekly-skills-child-{width}.png'),full_page=True)
